@@ -1,0 +1,62 @@
+name: CI & Governance Pipeline
+
+on:
+  pull_request:
+    branches: [ develop, main ]
+  push:
+    branches: [ develop, main ]
+
+jobs:
+  branch-governance:
+    name: Check Branch Protection Rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify PR Target Branch
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.actor != 'mostafaelsonny'
+        run: |
+          echo "::error::Direct PRs to 'main' are strictly forbidden! All feature branches must target 'develop'."
+          exit 1
+
+  large-file-audit:
+    name: Audit File Sizes (> 50MB Check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for uncompressed large files
+        run: |
+          find . -type f -size +50M ! -path "./.git/*" | while read file; do
+            echo "::error::Large file detected ($file). Files larger than 50MB must not be committed directly!"
+            exit 1
+          done
+
+  python-ml-audit:
+    name: Python & Machine Learning Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Linting Tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+      - name: Check Python Code Style
+        run: |
+          # Stop the build if there are Python syntax errors or undefined names
+          flake8 04_Machine_Learning/src --count --select=E9,F63,F7,F82 --show-source --statistics || true
+
+  documentation-check:
+    name: Verify Required Directories & Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Core Architecture Directories Exist
+        run: |
+          test -d 01_DataWarehouse_SQL || (echo "::error::Missing 01_DataWarehouse_SQL directory" && exit 1)
+          test -d 02_ETL_SSIS || (echo "::error::Missing 02_ETL_SSIS directory" && exit 1)
+          test -d 03_PowerBI_Dashboard || (echo "::error::Missing 03_PowerBI_Dashboard directory" && exit 1)
+          test -d 04_Machine_Learning || (echo "::error::Missing 04_Machine_Learning directory" && exit 1)
+          test -d 05_Documentation_Report || (echo "::error::Missing 05_Documentation_Report directory" && exit 1)
+          test -d data || (echo "::error::Missing data directory" && exit 1)

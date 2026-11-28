@@ -1,0 +1,15 @@
+# ==========================================
+# GitHub Codeowners Configuration
+# ==========================================
+
+# By default, Mostafa Elsonny (Team Leader) owns and oversees everything
+* @mostafaelsonny
+
+# Specialized Reviewers per Module Architecture
+/01_DataWarehouse_SQL/        @mostafaelsonny
+/02_ETL_SSIS/                 @mostafaelsonny
+/03_PowerBI_Dashboard/        @mostafaelsonny
+/04_Machine_Learning/         @mostafaelsonny
+/05_Documentation_Report/     @mostafaelsonny
+/data/                        @mostafaelsonny
+/.github/                     @mostafaelsonny

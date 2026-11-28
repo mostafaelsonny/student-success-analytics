@@ -1,0 +1,54 @@
+// =======================================================================
+// File: 01_core_measures.dax
+// Module: 03_PowerBI_Dashboard
+// Responsible Engineer: Rovan (Power BI Developer & DAX Specialist)
+// =======================================================================
+
+// 1. Total Student Enrollments
+Total Enrollments = COUNTROWS('FactEnrollment')
+
+// 2. Passed Students Count (Pass + Distinction)
+Passed Students = 
+CALCULATE(
+    COUNTROWS('FactEnrollment'),
+    'FactEnrollment'[final_result] IN {"Pass", "Distinction"}
+)
+
+// 3. Failed Students Count
+Failed Students = 
+CALCULATE(
+    COUNTROWS('FactEnrollment'),
+    'FactEnrollment'[final_result] = "Fail"
+)
+
+// 4. Withdrawn Students Count
+Withdrawn Students = 
+CALCULATE(
+    COUNTROWS('FactEnrollment'),
+    'FactEnrollment'[final_result] = "Withdrawn"
+)
+
+// 5. Official Pass Rate %
+Pass Rate % = 
+DIVIDE([Passed Students], [Total Enrollments], 0)
+
+// 6. Attrition / Dropout Rate % (Non-passing rate: 52.8% baseline)
+Dropout & Failure Rate % = 
+DIVIDE([Failed Students] + [Withdrawn Students], [Total Enrollments], 0)
+
+// 7. Total VLE Clicks (Aggregated Activity)
+Total Clicks = SUM('FactStudentActivity'[sum_click])
+
+// 8. Early Clicks (Before Day 0 - Registration Engagement)
+Early Clicks = 
+CALCULATE(
+    SUM('FactStudentActivity'[sum_click]),
+    'FactStudentActivity'[is_before_day_0] = TRUE()
+)
+
+// 9. Day 28 Engagement Clicks (Cutoff Window)
+Day 28 Clicks = 
+CALCULATE(
+    SUM('FactStudentActivity'[sum_click]),
+    'FactStudentActivity'[is_before_day_28] = TRUE()
+)

@@ -1,0 +1,23 @@
+{
+  "name": "StudentAnalyticsEnterpriseLight",
+  "dataColors": [
+    "#0284c7",
+    "#10b981",
+    "#f59e0b",
+    "#ef4444",
+    "#8b5cf6",
+    "#06b6d4",
+    "#64748b",
+    "#1e293b"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0284c7",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspace": [{ "color": { "solid": { "color": "#F8FAFC" } } }]
+      }
+    }
+  }
+}

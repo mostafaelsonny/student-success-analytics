@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برج مراقبة قائد المشروع — Student Success Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              800: '#0c4a6e',
+              900: '#082f49',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+    }
+    .badge-pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .5; }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen custom-scrollbar antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ========================================== -->
+  <!-- TOP HEADER / CONTROL TOWER COCKPIT         -->
+  <!-- ========================================== -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 card-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- TITLE & BADGE -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-700 via-brand-600 to-indigo-600 flex items-center justify-center shadow-md shadow-brand-500/20 text-white font-black text-2xl">
+            🏛️
+          </div>
+          <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-xl font-black text-slate-900 tracking-tight">برج مراقبة قائد المشروع (Team Leader Cockpit)</h1>
+              <span class="px-2.5 py-0.5 text-xs rounded-full bg-brand-50 text-brand-700 border border-brand-200 font-bold font-mono">
+                👑 مصطفى • Mostafa Elsonny
+              </span>
+              <span class="px-2.5 py-0.5 text-xs rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 badge-pulse"></span>
+                Sprint 1 Active • 10-Day Execution Plan
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              نظام ذكاء الأعمال والتحليلات التنبؤية لنجاح الطلاب (OULAD) • إدارة أوركسترا الفريق ومراقبة خطوط الأنابيب والتكامل الشامل
+            </p>
+          </div>
+        </div>
+
+        <!-- QUICK KPI METRICS PILLS -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+            <span class="text-slate-500">حجم البيانات:</span>
+            <span class="font-bold text-slate-900 font-mono">10.65M Clicks</span>
+            <span class="text-slate-400">|</span>
+            <span class="font-bold text-slate-900 font-mono">32.6K Enrollments</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+            <span class="text-slate-500">فريق العمل:</span>
+            <span class="font-bold text-indigo-700 font-mono">6 مهندسين</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+            <span class="text-slate-500">المهام المعتمدة:</span>
+            <span class="font-bold text-emerald-700 font-mono">55 مهمة + 3 Backlog</span>
+          </div>
+          <a href="https://trello.com/b/goOPhJgz/student-success-analytics-bi-predictive-system" target="_blank" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 font-bold flex items-center gap-1.5 transition-all shadow-sm shadow-brand-500/20">
+            <span>🔗 فتح تريلو</span>
+            <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-mono">Trello Board</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex space-x-reverse space-x-2 mt-3 pt-2.5 border-t border-slate-100 overflow-x-auto custom-scrollbar">
+        <button onclick="switchTab('orchestra')" id="tab-btn-orchestra" class="tab-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 bg-brand-50 text-brand-700 border border-brand-200 shadow-sm">
+          <span>🎻</span>
+          <span>أوركسترا تدفق العمل والتوازي (Workflow & Execution Engine)</span>
+        </button>
+        <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent">
+          <span>📅</span>
+          <span>جدول الاستلام الزمني والتسلسل (Timeline & Delivery Schedule)</span>
+        </button>
+        <button onclick="switchTab('handover')" id="tab-btn-handover" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent">
+          <span>📦</span>
+          <span>دليل الاستلام ومعايير الجودة الفنية (Handover & QA Inspection)</span>
+        </button>
+        <button onclick="switchTab('dependencies')" id="tab-btn-dependencies" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent">
+          <span>🔗</span>
+          <span>شبكة الاعتماديات ومين مستني مين (Dependency Matrix)</span>
+        </button>
+        <button onclick="switchTab('playbook')" id="tab-btn-playbook" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent">
+          <span>🛡️</span>
+          <span>خطة إدارة الأزمات والمناقشة الشفوية (Lead Playbook & Mock Defense)</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT CONTAINER                     -->
+  <!-- ========================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ============================================================== -->
+    <!-- TAB 1: WORKFLOW ORCHESTRA (أوركسترا تدفق العمل والتوازي)       -->
+    <!-- ============================================================== -->
+    <section id="tab-orchestra" class="tab-content block space-y-6">
+      
+      <!-- HERO STRATEGY BANNER -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 p-6 card-shadow">
+        <div class="max-w-4xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">
+            <span>🎼 الرؤية البانورامية للمشروع كأوركسترا سمفونية</span>
+            <span>•</span>
+            <span>القائد يوجه الإيقاع ويعرف متى يعزف الجميع معاً ومتى ينتظر كل عازف إشارة زميله</span>
+          </div>
+          <h2 class="text-2xl font-black text-slate-900 leading-tight">
+            كيف يتحرك الـ 6 مهندسين في تناغم تام دون تصادم أو انتظار عاطل؟
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            السر الهندسي لنجاح هذا المشروع يكمن في التمييز الحاسم بين مسارات <strong class="text-emerald-700 font-bold">العمل المتوازي (Parallel Execution)</strong> التي تمنع إهدار الوقت، وبين محطات <strong class="text-amber-700 font-bold">التسليم المتسلسل الإلزامي (Strict Sequential Handshakes)</strong> التي تمنع بناء أنظمة فوق بيانات وهمية أو مشوهة.
+          </p>
+        </div>
+      </div>
+
+      <!-- PARALLEL VS SEQUENTIAL RULE CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- PARALLEL PRINCIPLE -->
+        <div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 card-shadow space-y-3">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-base">⚡</span>
+              <h3 class="font-bold text-slate-900 text-base">قواعد العمل المتوازي (Parallel Tracks)</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-mono">Maximum Throughput</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            العمل المتوازي يعني أن المهندس لا ينتظر اكتمال خط الأنابيب بالكامل ليبدأ، بل يبدأ عمله فوراً بناءً على <strong class="text-slate-800">العقود البرمجية المتفق عليها (Schema Contracts)</strong> أو البيانات الموضعية (Local Staged Sample Data):
+          </p>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+            <li><strong class="text-slate-900">إبراهيم (التوثيق والاستكشاف):</strong> يعمل بالتوازي المستمر من Day 1 لـ Day 9 في تحليل الشواذ وإعداد المسودات.</li>
+            <li><strong class="text-slate-900">فيبرونيو (التعلم الآلي):</strong> يبدأ هندسة الميزات ونمذجة Day 28 محلياً من ملفات CSV مباشرة بالتوازي مع بناء منذر وآية للـ DW.</li>
+            <li><strong class="text-slate-900">روڤان (Power BI):</strong> تبدأ تصميم القوالب البصرية وهيكل الصفحات والألوان بالتوازي قبل اكتمال تحميل الـ 10 ملايين صف.</li>
+          </ul>
+        </div>
+
+        <!-- SEQUENTIAL PRINCIPLE -->
+        <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 card-shadow space-y-3">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black text-base">🛑</span>
+              <h3 class="font-bold text-slate-900 text-base">بوابات التسلسل الإلزامي (Sequential Gates)</h3>
+            </div>
+            <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200 font-mono">Strict Hard Gates</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            هي نقاط تسليم حاسمة <strong class="text-rose-700">ممنوع فيها التجاوز إطلاقاً</strong>؛ لأن أي عمل يتم بعدها دون استلام المخرج الصحيح سيعتبر عملاً تالفاً وسيعاد بناؤه بالكامل:
+          </p>
+          <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+            <li><strong class="text-slate-900">بوابة 1:</strong> آية لا يمكنها ضخ البيانات إلا في الجداول التي أنشأها منذر (DDL Sign-off).</li>
+            <li><strong class="text-slate-900">بوابة 2:</strong> روڤان لا يمكنها اعتماد أرقام ومقاييس DAX إلا بعد اكتمال Full SSIS Run وتطابق صفوف الـ DW.</li>
+            <li><strong class="text-slate-900">بوابة 3:</strong> روڤان لا يمكنها بناء صفحة التنبؤ (Page 4) إلا بعد تسليم فيبرونيو لجدول احتمالات الخطر.</li>
+            <li><strong class="text-slate-900">بوابة 4:</strong> تجميد الميزات (Feature Freeze) في Day 7 هو جدار ناري يمنع أي تعديل في الـ Schema.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- THE 5 STAGES OF THE FACTORY PIPELINE -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>🏭</span>
+              <span>خريطة المراحل الخمس لخط الإنتاج الصناعي للمشروع</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">تتبع حركة تدفق البيانات من ملفات الـ CSV الخام وحتى تسليم ملف التخرج النهائي</p>
+          </div>
+          <span class="text-xs font-mono font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg">Pipeline 1.0</span>
+        </div>
+
+        <!-- 5 STAGE CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          
+          <!-- STAGE 1 -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5 hover:border-brand-300 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 font-mono">Day 1 - 2</span>
+              <span class="text-xs">📐</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">المرحلة 1: التأسيس والتصميم</h4>
+            <p class="text-xs text-slate-600">فحص جودة البيانات OULAD، تصميم الـ Star Schema، وإنشاء بيئات التطوير.</p>
+            <div class="text-[11px] font-mono text-slate-500 bg-white p-2 rounded border border-slate-200">
+              <span class="text-brand-600 font-bold">Outputs:</span> DDL Script, Dim Tables, Profiling Report
+            </div>
+            <div class="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
+              <span>✓ طبيعة العمل:</span>
+              <span>توازي عالي (Parallel)</span>
+            </div>
+          </div>
+
+          <!-- STAGE 2 -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5 hover:border-brand-300 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 font-mono">Day 3 - 4</span>
+              <span class="text-xs">🔄</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">المرحلة 2: خطوط الأنابيب</h4>
+            <p class="text-xs text-slate-600">بناء حزم SSIS، تحميل الـ 10.6M سجل، ضبط الـ Columnstore، وهندسة ميزات الـ ML.</p>
+            <div class="text-[11px] font-mono text-slate-500 bg-white p-2 rounded border border-slate-200">
+              <span class="text-brand-600 font-bold">Outputs:</span> Fact Tables, SSIS Packages, ML Feature Store
+            </div>
+            <div class="text-[11px] text-amber-700 font-bold flex items-center gap-1">
+              <span>⚠️ طبيعة العمل:</span>
+              <span>تسلسل حرج (Sequential)</span>
+            </div>
+          </div>
+
+          <!-- STAGE 3 -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5 hover:border-brand-300 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 font-mono">Day 5 - 6</span>
+              <span class="text-xs">🧠</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">المرحلة 3: التحليلات والتنبؤ</h4>
+            <p class="text-xs text-slate-600">تدريب نماذج التعلم الآلي، وتصميم صفحات Power BI الأربع ودمج التنبؤ التفاعلي.</p>
+            <div class="text-[11px] font-mono text-slate-500 bg-white p-2 rounded border border-slate-200">
+              <span class="text-brand-600 font-bold">Outputs:</span> LightGBM Model, 4-Page PBIX, SHAP Values
+            </div>
+            <div class="text-[11px] text-indigo-700 font-bold flex items-center gap-1">
+              <span>✓ طبيعة العمل:</span>
+              <span>توازي ثم تسليم متتابع</span>
+            </div>
+          </div>
+
+          <!-- STAGE 4 -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5 hover:border-brand-300 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 font-mono">Day 7 - 8</span>
+              <span class="text-xs">🔒</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">المرحلة 4: التجميد والتدقيق</h4>
+            <p class="text-xs text-slate-600">إعلان Feature Freeze، فحص الإجهاد والمطابقة 100%، وتدقيق الـ Zero Leakage.</p>
+            <div class="text-[11px] font-mono text-slate-500 bg-white p-2 rounded border border-slate-200">
+              <span class="text-brand-600 font-bold">Outputs:</span> Freeze Snapshot, Audit Reports, Backup.bak
+            </div>
+            <div class="text-[11px] text-rose-700 font-bold flex items-center gap-1">
+              <span>⛔ طبيعة العمل:</span>
+              <span>حظر التعديل (Testing Only)</span>
+            </div>
+          </div>
+
+          <!-- STAGE 5 -->
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2.5 hover:border-brand-300 transition-all">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 font-mono">Day 9 - 10</span>
+              <span class="text-xs">🎓</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">المرحلة 5: الحزم والتسليم</h4>
+            <p class="text-xs text-slate-600">تجميع مجلدات التسليم الخمسة، تصدير التقرير النهائي، وبروفة المناقشة الشفوية.</p>
+            <div class="text-[11px] font-mono text-slate-500 bg-white p-2 rounded border border-slate-200">
+              <span class="text-brand-600 font-bold">Outputs:</span> Master ZIP, Final Report PDF, Slide Deck
+            </div>
+            <div class="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
+              <span>🏆 النتيجة:</span>
+              <span>تسليم متكامل 100%</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 2: TIMELINE & DELIVERY SCHEDULE (جدول الاستلام الزمني)      -->
+    <!-- ============================================================== -->
+    <section id="tab-schedule" class="tab-content hidden space-y-6">
+      
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">الجدول الزمني لتسليمات قائد المشروع (Day-by-Day Master Schedule)</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              إجابة مباشرة على: <strong class="text-slate-800">"أنا كـ Mostafa المفروض أستلم إيه؟ من مين؟ إمتى؟ ومين الأول ثم اللي بعده؟"</strong>
+            </p>
+          </div>
+          
+          <!-- QUICK FILTER BUTTONS -->
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="filterDay('all')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-brand-600 text-white">كل الأيام (10 Days)</button>
+            <button onclick="filterDay('phase1')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Day 1-2 (التأسيس)</button>
+            <button onclick="filterDay('phase2')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Day 3-4 (الأنابيب)</button>
+            <button onclick="filterDay('phase3')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Day 5-6 (التحليلات)</button>
+            <button onclick="filterDay('phase4')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Day 7-8 (التدقيق)</button>
+            <button onclick="filterDay('phase5')" class="day-filter-btn px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Day 9-10 (التسليم)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCORDION / CARDS CONTAINER -->
+      <div class="space-y-4" id="days-container">
+
+        <!-- ==================== DAY 1 ==================== -->
+        <div class="day-card phase1 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-black font-mono text-sm">D1</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 1: إطلاق المشروع وتأسيس المعمارية ومخطط النجمة</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-11-28 • التوازي: عالي جداً (High Parallelism)</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">Foundations & Setup</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">طبيعة التنفيذ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-01</td>
+                  <td class="p-2.5">مصفوفة استكشاف البيانات وشواذ الـ OULAD وتوثيق الـ Nulls في `date_registration` و `imd_band`.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي (مستقل)</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-03</td>
+                  <td class="p-2.5">المخطط المبدئي لنموذج النجمة (Star Schema) وتحديد أبعاد وحبيبة جداول الحقائق على مستوى الـ Enrollment.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي (مستقل)</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (ثانياً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-02</td>
+                  <td class="p-2.5">تهيئة مشروع Visual Studio SSIS وضبط الـ Flat File Connection Managers استناداً لتقرير إبراهيم.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">معتمد على إبراهيم</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (ثانياً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-05</td>
+                  <td class="p-2.5">دفتر Jupyter EDA المبدئي وإثبات صحة نافذة الـ 28 يوماً (Day 28 Cutoff) برمجياً.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي (مستقل)</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (ثانياً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-04</td>
+                  <td class="p-2.5">قالب Power BI المبدئي المعتمد على نموذج النجمة الافتراضي ولوحة ألوان الثيم (Color Theme).</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">معتمد على مخطط منذر</span></td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">3 (تسليمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-06</td>
+                  <td class="p-2.5 text-red-900">اعتماد معمارية اليوم الأول، ربط مستودع GitHub، وتفعيل تتبع مهام تريلو اليومية.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 2 ==================== -->
+        <div class="day-card phase1 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-black font-mono text-sm">D2</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 2: بناء الأبعاد، جداول الـ Staging، وتأسيس خط الـ ML</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-11-29 • التوازي: متوازن مع تسليم حرج بين منذر وآية</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 font-mono">Dimensions & Staging</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">طبيعة التنفيذ والاعتمادية</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (حرج)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-09</td>
+                  <td class="p-2.5">سكربت DDL لإنشاء جداول الأبعاد (`DimStudent`, `DimCourse`, `DimAssessment`, `DimDate`).</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">بلوكر مباشر لآية!</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (متتابع)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-08</td>
+                  <td class="p-2.5">حزم SSIS لتحميل جداول الأبعاد مع معالجة الـ Surrogate Keys والـ Type 1 SCD.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">تبدأ فور استلام سكربت منذر</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-11</td>
+                  <td class="p-2.5">سكربت تنظيف البيانات وهندسة ميزات التفاعل الأولي حتى Day 28 في بايثون.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي (مستقل)</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-10</td>
+                  <td class="p-2.5">نموذج علاقات Power BI (Star Schema Relationships) وربط الأبعاد بمفاتيح 1:Many.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي مع الأبعاد</span></td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-07</td>
+                  <td class="p-2.5">قاموس البيانات الشامل (Data Dictionary) وتوصيف كل عمود ونوعه والقيود المسموحة.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">توازي مستمر</span></td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">3 (تسليمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-12</td>
+                  <td class="p-2.5 text-red-900">مراجعة كود الـ DDL للأبعاد والتحقق من سلامة تحميل أول دفعة بيانات والتوقيع اليومي.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 3 ==================== -->
+        <div class="day-card phase2 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black font-mono text-sm">D3</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 3: عنق الزجاجة — تحميل جداول الحقائق الكبرى والـ 10.6M نقرة</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-11-30 • التوازي: منخفض جداً — مرحلة هندسة بيانات مكثفة</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 font-mono">Heavy ETL Loading</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">إرشادات الفحص الصارم للقائد</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-15</td>
+                  <td class="p-2.5">إنشاء جداول الحقائق الثلاثة (`FactEnrollment`, `FactStudentAssessment`, `FactStudentActivity`).</td>
+                  <td class="p-2.5 text-slate-600 font-mono text-[11px]">تأكد من عدم تفعيل الـ Indexes لتسريع التحميل!</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (حرج جداً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-14</td>
+                  <td class="p-2.5">تنفيذ باكدج SSIS السريعة (Fast Load + Buffer 50MB) لإدخال 10,655,280 صف نشاط.</td>
+                  <td class="p-2.5 text-slate-600 font-mono text-[11px]">راقب استهلاك الرام وسرعة الإدخال (Rows/sec).</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">3 (متتابع)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-15</td>
+                  <td class="p-2.5">بناء الـ Clustered Columnstore Index فور انتهاء آية من الإدخال لضغط الحجم 10 أضعاف.</td>
+                  <td class="p-2.5 text-slate-600 font-mono text-[11px]">ممنوع يبدأ غير بعد انتهاء آية 100%.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-17</td>
+                  <td class="p-2.5">إعداد الـ Baseline Model (Logistic Regression) وحساب مقاييس الـ AUC و Recall الأولية.</td>
+                  <td class="p-2.5 text-slate-600 font-mono text-[11px]">تأكد من تحديد random_state=42.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-16</td>
+                  <td class="p-2.5">صياغة مقاييس الـ DAX الأساسية (إجمالي الطلاب، معدل الرسوب، متوسط الدرجات الموزونة).</td>
+                  <td class="p-2.5 text-slate-600 font-mono text-[11px]">مراجعة كود DAX لتجنب Iterators بطيئة.</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">4 (تسليمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-18</td>
+                  <td class="p-2.5 text-red-900">تشغيل استعلام فحص عدد السجلات ومطابقة الـ 10,655,280 صف واعتماد سلامة الـ DW.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 4 ==================== -->
+        <div class="day-card phase2 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black font-mono text-sm">D4</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 4: تحسين استعلامات الـ DW، مقاييس الـ DAX المتقدمة، وFeature Selection</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-01 • التوازي: متوسط — إطلاق يد روڤان وفيبرونيو على البيانات</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 font-mono">Analytics Enablement</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">أثر التسليم على باقي الفريق</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-21</td>
+                  <td class="p-2.5">إنشاء Views مجمعة في الـ SQL Server لتسريع تغذية الـ Power BI وميزات التعلم الآلي.</td>
+                  <td class="p-2.5 text-slate-600">يوفر على روڤان كتابة مقاييس معقدة بالـ DAX.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-22</td>
+                  <td class="p-2.5">إنجاز الصفحة الأولى بالـ Power BI (Executive KPI & Demographic Overview).</td>
+                  <td class="p-2.5 text-slate-600">تسليم أول لقطات شاشة لإبراهيم للتقرير.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-23</td>
+                  <td class="p-2.5">تطبيق تقنيات اختيار الميزات (Feature Selection) ومقارنة Random Forest مع XGBoost.</td>
+                  <td class="p-2.5 text-slate-600">تحديد أهم 10 ميزات مؤثرة في رسوب الطالب.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-20</td>
+                  <td class="p-2.5">تطبيق معالجة الأخطاء (Error Handling & Logging) في SSIS وسجلات الـ Rejection.</td>
+                  <td class="p-2.5 text-slate-600">ضمان استقرار التحميل التلقائي المستقبلي.</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">2 (تسليمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-24</td>
+                  <td class="p-2.5 text-red-900">مراجعة الصفحة الأولى في Power BI والتحقق من تطابق مؤشرات النجاح والرسوب مع الـ SQL.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 5 ==================== -->
+        <div class="day-card phase3 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-black font-mono text-sm">D5</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 5: بناء لوحات السلوك والتقييمات وضبط عتبة الـ Recall في الـ ML</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-02 • التوازي: عالي جداً — إنتاج مكثف للوحات والنماذج</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 font-mono">Advanced Intelligence</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">معيار القبول الفني (Pass/Fail)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-28</td>
+                  <td class="p-2.5">إنجاز الصفحة الثانية (VLE Engagement) والصفحة الثالثة (Assessment Performance).</td>
+                  <td class="p-2.5 text-slate-600">عمل كافة الـ Slicers والـ Drill-through بانسيابية.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-29</td>
+                  <td class="p-2.5">تدريب LightGBM وضبط الـ Threshold لرفع Recall الطلاب المتعثرين لأكثر من 72%.</td>
+                  <td class="p-2.5 text-slate-600">AUC-ROC > 0.75 و Recall > 0.70 على فئة الخطر.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-27</td>
+                  <td class="p-2.5">فحص سرعة استعلامات الـ DAX وتطبيق Non-Clustered Indexes مساعدة على الـ FKs.</td>
+                  <td class="p-2.5 text-slate-600">زمن استجابة الاستعلام أقل من ثانية واحدة.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-25</td>
+                  <td class="p-2.5">كتابة فصل تحليل الأعمال ومنهجية الـ Cutoff في تقرير المشروع الموحد.</td>
+                  <td class="p-2.5 text-slate-600">اكتمال 60% من متن التقرير الشامل.</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">تسليمك</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-30</td>
+                  <td class="p-2.5 text-red-900">مراجعة منحنى الـ ROC ومصفوفة الالتباس مع فيبرونيو واعتماد مخرجات اللوحات 2 و 3.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 6 ==================== -->
+        <div class="day-card phase3 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-black font-mono text-sm">D6</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 6: حلقة الوصل الكبرى — دمج نتائج التنبؤ (ML) في الـ Power BI وتفسير SHAP</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-03 • التسليم: تسليم تتابعي حرج بين فيبرونيو وروڤان</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200 font-mono">Predictive Integration</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">أثر التسليم والعقد البرمجي</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (حرج)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-35</td>
+                  <td class="p-2.5">تصدير جدول احتمالات التنبؤ لكل طالب (`student_id`, `risk_score`, `risk_tier`, `top_reasons`).</td>
+                  <td class="p-2.5 font-bold text-purple-700">تسليمه لمنذر لإدراجه في الـ DW ولروڤان!</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">2 (متتابع)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-34</td>
+                  <td class="p-2.5">بناء الصفحة الرابعة (Early Warning & Predictive Intervention Console) بربط جدول التنبؤات.</td>
+                  <td class="p-2.5 text-slate-600">لوحة تحكم تفاعلية للمرشد الأكاديمي.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-35</td>
+                  <td class="p-2.5">توليد رسومات تفسير الذكاء الاصطناعي (SHAP Summary Plots & Feature Importance).</td>
+                  <td class="p-2.5 text-slate-600">تسليم الرسوم عالية الدقة لإبراهيم.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-33</td>
+                  <td class="p-2.5">إنشاء جدول `FactStudentPredictions` واستيراد نتائج الموديل داخل الـ DW لضمان مركزية البيانات.</td>
+                  <td class="p-2.5 text-slate-600">أرشفة التنبؤات داخل قاعدة البيانات.</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">3 (تسليمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-36</td>
+                  <td class="p-2.5 text-red-900">اختبار الصفحة الرابعة والتأكد من تطابق احتمالية خطر الطالب مع مخرجات بايثون بنسبة 100%.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">بوابة الاعتماد والتوقيع</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 7 ==================== -->
+        <div class="day-card phase4 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-black font-mono text-sm">D7</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 7: تجميد الميزات رسمياً (Feature Freeze) والاستقرار والنسخ الاحتياطي</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-04 • قرار إداري صارم: حظر أي إضافة أعمدة أو ميزات جديدة تماماً</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 font-mono">Feature Freeze Gate</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">معيار القبول الصارم</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-37</td>
+                  <td class="p-2.5">النسخة الإنتاجية النهائية لحزم الـ SSIS وتصدير ملف الـ Deployment المجمع `StudentAnalytics_ETL.ispac`.</td>
+                  <td class="p-2.5 font-mono text-slate-600">تشغيل كامل 100% بدون أي أخطاء.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-38</td>
+                  <td class="p-2.5">ملف النسخ الاحتياطي الكامل والمضغوط لقاعدة البيانات `StudentDW_Final_Backup.bak` وسكربت الاسترجاع.</td>
+                  <td class="p-2.5 font-mono text-slate-600">نجاح فحص RESTORE VERIFYONLY.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-39</td>
+                  <td class="p-2.5">تثبيت وتنسيق الصفحات الأربع في Power BI وتحسين معادلات الـ DAX عبر DAX Studio وحفظ النسخة المستقرة.</td>
+                  <td class="p-2.5 font-mono text-slate-600">زمن استجابة اللوحات < 1 ثانية.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-40</td>
+                  <td class="p-2.5">تثبيت النموذج النهائي وتصديره كـ `.joblib` مع ملف `requirements.txt` وسكربت `inference_test.py`.</td>
+                  <td class="p-2.5 font-mono text-slate-600">إعادة التشغيل مطابقة بنسبة 100%.</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (أولاً)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-41</td>
+                  <td class="p-2.5">المسودة الأولى المجمعة للتقرير النهائي الشامل `Project_Report_Draft_v1.pdf`.</td>
+                  <td class="p-2.5 font-mono text-slate-600">تغطية كافة فصول ومحاور المشروع.</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">2 (قرارك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-42</td>
+                  <td class="p-2.5 text-red-900">إعلان وثيقة تجميد الميزات رسمياً وأخذ Snapshot كامل لكل أصول المشروع على GitHub و Drive.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">إعلان التجميد الصارم</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 8 ==================== -->
+        <div class="day-card phase4 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-black font-mono text-sm">D8</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 8: يوم الاختبارات الصارمة وضمان الجودة (Stress Testing & Audit Day)</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-05 • التركيز: اختبارات الإجهاد، تسرب البيانات، ومطابقة الأرقام بنسبة 100%</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 font-mono">Full Quality Audit</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">ماذا تستلم منه بالضبط؟ (Exact Deliverable)</th>
+                  <th class="p-2.5 w-44">أمر أو استعلام الفحص (Verification)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-43</td>
+                  <td class="p-2.5">تقرير مطابقة السجلات المليونية واختبار إعادة تشغيل الـ ETL دون تكرار (Idempotency).</td>
+                  <td class="p-2.5 font-mono text-[11px] text-slate-600">Reconciliation = 100.00%</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-44</td>
+                  <td class="p-2.5">استعلامات فحص التكامل المرجعي (خلو الـ Facts من أي Orphan Records تماماً) وسلامة القيود.</td>
+                  <td class="p-2.5 font-mono text-[11px] text-slate-600">SELECT WHERE FK IS NULL -> 0</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-45</td>
+                  <td class="p-2.5">محضر تدقيق الـ DAX وتأكيد عدم وجود فراغات أو أخطاء حسابية عند الفلترة المتقاطعة (Cross-filtering).</td>
+                  <td class="p-2.5 font-mono text-[11px] text-slate-600">Cross-filter Audit Sign-off</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-46</td>
+                  <td class="p-2.5">تقرير إثبات انعدام تسرب البيانات (Zero Data Leakage Audit) وخلو الـ Test Set من أي طلاب تدريب.</td>
+                  <td class="p-2.5 font-mono text-[11px] text-slate-600">set(train) & set(test) == empty</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">توازي</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-47</td>
+                  <td class="p-2.5">تدقيق مطابقة كافة الأرقام الواردة في متن التقرير مع أرقام SQL و Power BI بنسبة 100%.</td>
+                  <td class="p-2.5 font-mono text-[11px] text-slate-600">Zero Metrics Discrepancy</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">اختبارك</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-48</td>
+                  <td class="p-2.5 text-red-900">تنفيذ محاكاة التدفق الكامل (End-to-End Test): من ملف CSV -> لـ SSIS -> لـ DW -> لـ Power BI & ML.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">شهادة صلاحية النظام الشامل</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 9 ==================== -->
+        <div class="day-card phase5 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black font-mono text-sm">D9</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 9: تجميع حزم التسليم النهائية وتصدير التقرير الرسمي الشامل</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-06 • دورك كقائد: استلام المجلدات المنظمة وتجهيز الـ Master Archive</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">Master Packaging</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-y border-slate-200">
+                <tr>
+                  <th class="p-2.5 w-16">الترتيب</th>
+                  <th class="p-2.5 w-36">المسؤول (Who)</th>
+                  <th class="p-2.5 w-28">كود المهمة</th>
+                  <th class="p-2.5">المجلد أو الملف الذي تستلمه على الفلاشة / Drive</th>
+                  <th class="p-2.5 w-44">المسار داخل حزمة الماستر</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (استلام)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> منذر (Monzer)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-50</td>
+                  <td class="p-2.5 font-mono font-bold text-slate-800">01_DataWarehouse_SQL.zip (DDL + ERD + Backup.bak + Restore.sql)</td>
+                  <td class="p-2.5 font-mono text-slate-500">/01_DataWarehouse_SQL/</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (استلام)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> آية (Aya)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-49</td>
+                  <td class="p-2.5 font-mono font-bold text-slate-800">02_ETL_SSIS.zip (Solution + .ispac + dtsx packages + README)</td>
+                  <td class="p-2.5 font-mono text-slate-500">/02_ETL_SSIS/</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (استلام)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-yellow-500"></span> روڤان (Rovan)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-51</td>
+                  <td class="p-2.5 font-mono font-bold text-slate-800">03_PowerBI_Dashboard.zip (StudentSuccess_BI_Final.pbix + Screenshots + DAX Dict)</td>
+                  <td class="p-2.5 font-mono text-slate-500">/03_PowerBI_Dashboard/</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (استلام)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-500"></span> فيبرونيو (Febronio)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-52</td>
+                  <td class="p-2.5 font-mono font-bold text-slate-800">04_Machine_Learning.zip (Notebook .ipynb + .joblib + requirements.txt)</td>
+                  <td class="p-2.5 font-mono text-slate-500">/04_Machine_Learning/</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2.5 font-bold font-mono text-brand-700">1 (استلام)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> إبراهيم (Ebrahim)</td>
+                  <td class="p-2.5 font-mono font-semibold">BI-53</td>
+                  <td class="p-2.5 font-mono font-bold text-slate-800">05_Documentation_Report.zip (Student_Success_Final_Report.pdf & .docx)</td>
+                  <td class="p-2.5 font-mono text-slate-500">/05_Documentation_Report/</td>
+                </tr>
+                <tr class="bg-red-50/60 font-semibold">
+                  <td class="p-2.5 font-bold font-mono text-red-700">2 (حزمك)</td>
+                  <td class="p-2.5 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-600"></span> مصطفى (أنت)</td>
+                  <td class="p-2.5 font-mono font-bold text-red-700">BI-54</td>
+                  <td class="p-2.5 text-red-900">كتابة README_Project_Overview.md وحزم الملف الرئيسي `BI_Project_Final_Submission.zip`.</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-red-200 text-red-900 font-bold">إنشاء الأرشيف الرئيسي المعتمد</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== DAY 10 ==================== -->
+        <div class="day-card phase5 bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black font-mono text-sm">D10</span>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">اليوم 10: التسليم الأكاديمي النهائي وبروفة المناقشة الشفوية (Defense Readiness)</h3>
+                <p class="text-xs text-slate-500 font-mono">Due: 2026-12-07 • تتويج رحلة الـ 10 أيام واقتناص الدرجة النهائية الكاملة 🎓🚀</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">Defense & Sign-off</span>
+          </div>
+
+          <div class="space-y-3 text-xs text-slate-700">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+                <span>🎯</span>
+                <span>مهام مصطفى (قائد المشروع) في اليوم الأخير [BI-55]:</span>
+              </h4>
+              <ul class="space-y-1.5 list-disc list-inside text-slate-700">
+                <li><strong class="text-slate-900">التسليم الرسمي على المنصة الأكاديمية:</strong> رفع الأرشيف المضغوط والتقرير الرسمي قبل الموعد النهائي وحفظ إيصال التسليم.</li>
+                <li><strong class="text-slate-900">تجهيز ملف العرض التقديمي (Slide Deck):</strong> 15-20 شريحة احترافية تلخص: المشكلة، معمارية النجمة، خط الـ SSIS، لوحات Power BI، نموذج التنبؤ، والعائد الأكاديمي.</li>
+                <li><strong class="text-slate-900">إجراء محاكاة المناقشة الشفوية (Mock Defense):</strong> توجيه الأسئلة الفنية المتوقعة لكل عضو لتدريبه على الرد المقنع والواثق.</li>
+                <li><strong class="text-slate-900">إغلاق الـ Sprint على Trello:</strong> نقل كافة البطاقات الـ 55 إلى قائمة <code class="font-mono bg-emerald-100 text-emerald-800 px-1 rounded font-bold">Done</code> بنجاح 100%!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 3: HANDOVER & QA INSPECTION (دليل الاستلام والمعايير)      -->
+    <!-- ============================================================== -->
+    <section id="tab-handover" class="tab-content hidden space-y-6">
+      
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+        <div>
+          <h2 class="text-xl font-black text-slate-900">دليل الفحص والتحقق الفني لقائد المشروع (QA & Inspection Playbook)</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            "إزاي أتأكد بنسبة 100% إن اللي سلمهولي العضو صح وخالي من العيوب؟" — استخدم هذه الاستعلامات والأوامر وعلامات الخطر لرفض أو قبول العمل.
+          </p>
+        </div>
+
+        <!-- MEMBER FILTER BUTTONS -->
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+          <button onclick="filterMemberQa('all')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white">الكل (All Roles)</button>
+          <button onclick="filterMemberQa('monzer')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">منذر (SQL & DW)</button>
+          <button onclick="filterMemberQa('aya')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">آية (SSIS & ETL)</button>
+          <button onclick="filterMemberQa('rovan')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">روڤان (Power BI & DAX)</button>
+          <button onclick="filterMemberQa('febronio')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">فيبرونيو (Machine Learning)</button>
+          <button onclick="filterMemberQa('ebrahim')" class="qa-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">إبراهيم (Profiling & Docs)</button>
+        </div>
+      </div>
+
+      <!-- QA CARDS CONTAINER -->
+      <div class="space-y-4" id="qa-cards-container">
+        
+        <!-- QA CARD: MONZER -->
+        <div class="qa-card monzer bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 font-black flex items-center justify-center text-sm font-mono">
+                DW
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">منذر (Monzer) — مهندس مستودع البيانات وقواعد البيانات</h3>
+                <p class="text-xs text-slate-500 font-mono">Track: Blue • SQL Server 2022 & Star Schema Architecture</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">Data Architecture</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-brand-600">📦</span>
+                <span>المفروض تستلم منه إيه بالظبط؟</span>
+              </h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                <li>سكربت DDL كامل لقاعدة البيانات ينشئ جداول الأبعاد والحقائق مع الـ Constraints والـ Surrogate Keys.</li>
+                <li>مخطط الـ ERD عالي الدقة (Star Schema Diagram) يوضح علاقات 1:N بدقة.</li>
+                <li>سكربت الفهارس: Clustered Columnstore على جداول النشاط، و Non-Clustered على الـ Foreign Keys.</li>
+                <li>ملف النسخ الاحتياطي النهائي <code class="font-mono bg-slate-100 px-1 text-slate-800">StudentDW_Submission.bak</code> مع سكربت الاسترجاع.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-emerald-700">🧪</span>
+                <span>طريقة الفحص الصارمة (Test Queries):</span>
+              </h4>
+              <div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] space-y-2">
+                <p class="text-slate-400">-- 1. فحص خلو جداول الحقائق من الـ Orphan Records:</p>
+                <div class="text-emerald-400">
+                  SELECT COUNT(*) FROM FactEnrollment f<br>
+                  LEFT JOIN DimStudent s ON f.StudentKey = s.StudentKey<br>
+                  WHERE s.StudentKey IS NULL; -- النتيجة لازم 0!
+                </div>
+                <p class="text-slate-400">-- 2. التحقق من سلامة ملف النسخ الاحتياطي:</p>
+                <div class="text-cyan-400">RESTORE VERIFYONLY FROM DISK = 'C:\...\StudentDW_Final_Backup.bak';</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+            <span class="font-bold text-rose-700">⛔ Red Flag (ارفض الاستلام فوراً لو لقيت ده):</span>
+            <span>لو جعل حبيبة جدول الحقائق على مستوى الطالب فقط وليس (الطالب + المادة + الفصل `id_student + code_module + code_presentation`) لأن ذلك يدمر إمكانية تتبع إعادة التسجيل!</span>
+          </div>
+        </div>
+
+        <!-- QA CARD: AYA -->
+        <div class="qa-card aya bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-black flex items-center justify-center text-sm font-mono">
+                ETL
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">آية (Aya) — مهندسة خطوط أنابيب البيانات و SSIS</h3>
+                <p class="text-xs text-slate-500 font-mono">Track: Orange • SSIS 2022 & High-Throughput Bulk Pipelines</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Data Engineering</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-brand-600">📦</span>
+                <span>المفروض تستلم منها إيه بالظبط؟</span>
+              </h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                <li>مشروع SSIS كامل (.sln, .dtproj, .dtsx) منظم بتدفقات Control Flow و Data Flow منفصلة.</li>
+                <li>ملف النشر المجمع للإنتاج <code class="font-mono bg-slate-100 px-1 text-slate-800">StudentAnalytics_ETL.ispac</code>.</li>
+                <li>جدول `ETL_Log` يسجل كل تشغيل: وقت البدء، وقت الانتهاء، عدد الصفوف المقروءة والمدرجة، وحالة النجاح.</li>
+                <li>تقرير المطابقة الإحصائية <code class="font-mono bg-slate-100 px-1 text-slate-800">ETL_Data_Reconciliation_Report.md</code>.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-emerald-700">🧪</span>
+                <span>طريقة الفحص الصارمة (Verification Tests):</span>
+              </h4>
+              <div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] space-y-2">
+                <p class="text-slate-400">-- 1. مطابقة أعداد السجلات الدقيقة 100%:</p>
+                <div class="text-emerald-400">
+                  SELECT COUNT(*) FROM FactStudentActivity; -- بالضبط 10,655,280<br>
+                  SELECT COUNT(*) FROM FactEnrollment;      -- بالضبط 32,593
+                </div>
+                <p class="text-slate-400">-- 2. اختبار عدم التكرار عند إعادة التشغيل (Idempotency):</p>
+                <div class="text-cyan-400">شغل باكدج الـ SSIS مرتين متتاليتين، وتأكد أن عدد السجلات لا يتضاعف!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+            <span class="font-bold text-rose-700">⛔ Red Flag (ارفض الاستلام فوراً لو لقيت ده):</span>
+            <span>لو قامت بتحميل ملف الـ 10.6 مليون سجل بدون استخدام خيار (Fast Load / Bulk Insert) مما يجعل التشغيل يستغرق ساعات بدلاً من دقيقتين، أو لو رفضت السجلات ذات الـ Nulls بصمت دون تسجيلها!</span>
+          </div>
+        </div>
+
+        <!-- QA CARD: ROVAN -->
+        <div class="qa-card rovan bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-yellow-100 text-yellow-800 font-black flex items-center justify-center text-sm font-mono">
+                PBI
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">روڤان (Rovan) — مطورة لوحات Power BI وخبيرة الـ DAX</h3>
+                <p class="text-xs text-slate-500 font-mono">Track: Yellow • Power BI Desktop, DAX Studio, & UI/UX</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-50 text-yellow-800 border border-yellow-200">Business Intelligence</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-brand-600">📦</span>
+                <span>المفروض تستلم منها إيه بالظبط؟</span>
+              </h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                <li>ملف Power BI مستقل <code class="font-mono bg-slate-100 px-1 text-slate-800">StudentSuccess_BI_Final.pbix</code> يحتوي على الصفحات الأربع كاملة.</li>
+                <li>قاموس موثق لكافة معادلات الـ DAX المستخدمة ومبرراتها الرياضية.</li>
+                <li>4 لقطات شاشة عالية الدقة (1080p) للصفحات الأربع مأخوذة في حالة نظيفة (Clean Default State).</li>
+                <li>تقرير أداء DAX Studio يثبت خلو اللوحات من مقاييس تستهلك الذاكرة.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-emerald-700">🧪</span>
+                <span>طريقة الفحص الصارمة (Visual & DAX Audit):</span>
+              </h4>
+              <div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] space-y-2">
+                <p class="text-slate-400">1. فحص تطابق مقياس Pass Rate %:</p>
+                <div class="text-emerald-400">
+                  قارن رقم Pass Rate في الصفحة الأولى مع استعلام SQL:<br>
+                  SELECT (COUNT(CASE WHEN final_result IN ('Pass','Distinction') THEN 1 END)*100.0)/COUNT(*)<br>
+                  FROM FactEnrollment; -- لازم يتطابق مع Power BI بنسبة 100%!
+                </div>
+                <p class="text-slate-400">2. فحص الـ Performance Analyzer:</p>
+                <div class="text-cyan-400">افتح Performance Analyzer في Desktop، واضغط Refresh: زمن أي Visual يجب ألا يتعدى 1000ms!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+            <span class="font-bold text-rose-700">⛔ Red Flag (ارفض الاستلام فوراً لو لقيت ده):</span>
+            <span>لو استخدمت علاقات ثنائية الاتجاه (Bi-directional Cross Filtering) أو مصفوفات Many-to-Many دون مبرر هندسي قاطع، أو ظهور أخطاء `(Blank)` في الكروت التوضيحية عند فلترة الفصول الدراسية!</span>
+          </div>
+        </div>
+
+        <!-- QA CARD: FEBRONIO -->
+        <div class="qa-card febronio bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 font-black flex items-center justify-center text-sm font-mono">
+                ML
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">فيبرونيو (Febronio) — مهندس التعلم الآلي والتحليلات التنبؤية</h3>
+                <p class="text-xs text-slate-500 font-mono">Track: Purple • Scikit-Learn, LightGBM, SHAP & Predictive AI</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">Predictive Modeling</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-brand-600">📦</span>
+                <span>المفروض تستلم منه إيه بالظبط؟</span>
+              </h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                <li>دفتر الأكواد المنظم <code class="font-mono bg-slate-100 px-1 text-slate-800">Student_Early_Warning_ML.ipynb</code> متضمناً جدول المقارنة والرسوم البيانية.</li>
+                <li>ملف النموذج المحفوظ <code class="font-mono bg-slate-100 px-1 text-slate-800">early_warning_model.joblib</code> وملف الـ Scaler.</li>
+                <li>ملف المتطلبات <code class="font-mono bg-slate-100 px-1 text-slate-800">requirements.txt</code> وسكربت الاستدلال <code class="font-mono bg-slate-100 px-1 text-slate-800">inference_test.py</code>.</li>
+                <li>جدول تنبؤات الطلاب المصدر كمدخل لـ Power BI و SQL Server.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-emerald-700">🧪</span>
+                <span>طريقة الفحص الصارمة (Leakage & Reproducibility):</span>
+              </h4>
+              <div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] space-y-2">
+                <p class="text-slate-400">1. كود فحص انعدام تسرب البيانات الزمني:</p>
+                <div class="text-emerald-400">
+                  assert X_train['date_interaction'].max() &lt;= 28, "CARDIAC LEAKAGE: Features post day 28 found!"
+                </div>
+                <p class="text-slate-400">2. فحص تسرب هوية الطلاب بين التدريب والاختبار:</p>
+                <div class="text-cyan-400">
+                  assert len(set(train_students).intersection(set(test_students))) == 0, "IDENTITY LEAKAGE!"
+                </div>
+                <p class="text-slate-400">3. فحص إعادة الإنتاج (Reproducibility):</p>
+                <div class="text-amber-400">Restart Kernel & Run All: يجب أن تخرج نفس أرقام الـ Test بالضبط!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+            <span class="font-bold text-rose-700">⛔ Red Flag (ارفض الاستلام فوراً لو لقيت ده):</span>
+            <span>لو استخدم علامات أو درجات امتحانات تمت بعد اليوم 28 كمدخلات، أو لو ركز على مقياس الـ Accuracy بدلاً من الـ Recall و AUC-ROC لأن دقة التنبؤ بالمتعثرين (Minimizing False Negatives) هي الهدف الأكاديمي الحقيقي!</span>
+          </div>
+        </div>
+
+        <!-- QA CARD: EBRAHIM -->
+        <div class="qa-card ebrahim bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-black flex items-center justify-center text-sm font-mono">
+                DOC
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-base">إبراهيم (Ebrahim) — مسؤول جودة البيانات والتوثيق الأكاديمي</h3>
+                <p class="text-xs text-slate-500 font-mono">Track: Green • Data Profiling, Business Analysis, & Technical Writing</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Quality & Documentation</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-brand-600">📦</span>
+                <span>المفروض تستلم منه إيه بالظبط؟</span>
+              </h4>
+              <ul class="space-y-1.5 text-slate-700 list-disc list-inside">
+                <li>مستند التقرير النهائي الأكاديمي المطبوع والإلكتروني بصيغة PDF و Word المفتوح.</li>
+                <li>فهارس المحتويات والأشكال والجداول المنظمة بروابط داخلية تعمل بانسيابية.</li>
+                <li>توثيق دقيق لكافة قواعد الأعمال وقاموس البيانات وتوصيف عينة OULAD.</li>
+                <li>قائمة المراجع الأكاديمية المنسقة بنظام APA العلمي.</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span class="text-emerald-700">🧪</span>
+                <span>طريقة الفحص الصارمة (Editorial & Metric Audit):</span>
+              </h4>
+              <div class="bg-slate-900 text-slate-100 p-3 rounded-xl font-mono text-[11px] space-y-2">
+                <p class="text-slate-400">1. مطابقة الأرقام بنسبة 100%:</p>
+                <div class="text-emerald-400">
+                  افتح فصل النتائج في التقرير: طابق أرقام معدلات النجاح ومقاييس الموديل وعدد الطلاب حرفياً مع مخرجات باقي الأعضاء.
+                </div>
+                <p class="text-slate-400">2. فحص جودة المخططات والرسومات:</p>
+                <div class="text-cyan-400">
+                  تأكد أن صورة الـ ERD ولقطات الـ Power BI نقية 100% ومقروءة الخطوط عند الطباعة بحجم A4.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2">
+            <span class="font-bold text-rose-700">⛔ Red Flag (ارفض الاستلام فوراً لو لقيت ده):</span>
+            <span>وجود أي نصوص مؤقتة (Lorem Ipsum) أو تضارب بين الأرقام المذكورة في المقدمة وتلك الموجودة في الجداول النهائية، أو غياب شرح دور اليوم 28 كعنصر ابتكار في المشروع!</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 4: DEPENDENCY MATRIX (شبكة الاعتماديات ومين مستني مين)      -->
+    <!-- ============================================================== -->
+    <section id="tab-dependencies" class="tab-content hidden space-y-6">
+      
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+        <div>
+          <h2 class="text-xl font-black text-slate-900">مصفوفة الاعتماديات والمسار الحرج (Critical Path & Blocker Matrix)</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            "مين ما يقدرش يشتغل غير لما زميله يخلّص؟" — خريطة التدفق التي تضمن عدم حدوث بطالة فنية أو تعطل في خطوط الإنتاج.
+          </p>
+        </div>
+
+        <!-- DEPENDENCY TABLE -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
+            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <tr>
+                <th class="p-3">العضو المنتظر (Receiver)</th>
+                <th class="p-3">ينتظر من (Provider)</th>
+                <th class="p-3">المخرج المطلوب (Handover Artifact)</th>
+                <th class="p-3">السبب وأثر التعطيل (Impact)</th>
+                <th class="p-3">مستوى الخطورة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700 bg-white">
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-amber-700">آية (Aya - SSIS)</td>
+                <td class="p-3 font-bold text-blue-700">منذر (Monzer - DW)</td>
+                <td class="p-3 font-mono">DDL Scripts & Schema Creation</td>
+                <td class="p-3">لا يمكن لـ SSIS كتابة صف واحد بدون وجود الجداول المهيأة مسبقاً في SQL Server.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">P0 - بلوكر مباشر</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-blue-700">منذر (Monzer - DW)</td>
+                <td class="p-3 font-bold text-amber-700">آية (Aya - SSIS)</td>
+                <td class="p-3 font-mono">Full Data Population Sign-off</td>
+                <td class="p-3">لا يمكن بناء الـ Clustered Columnstore Indexes إلا بعد اكتمال ضخ الـ 10.6M سجل.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">P0 - بلوكر مباشر</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-yellow-700">روڤان (Rovan - PBI)</td>
+                <td class="p-3 font-bold text-purple-700">فيبرونيو (Febronio - ML)</td>
+                <td class="p-3 font-mono">Predicted Risk Scores & Tiers Table</td>
+                <td class="p-3">لا يمكن بناء الصفحة الرابعة (Early Warning Console) بدون أعمدة احتمالات الخطر الصادرة من الموديل.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">P0 - بلوكر مباشر</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-yellow-700">روڤان (Rovan - PBI)</td>
+                <td class="p-3 font-bold text-blue-700">منذر (Monzer - DW)</td>
+                <td class="p-3 font-mono">Final Views & Columnstore Indexing</td>
+                <td class="p-3">لوحات Power BI ستعاني من بطء شديد أثناء الاستعلام إذا لم تكن الـ Indexes والـ Views جاهزة.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold font-mono">P1 - أداء واستقرار</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-emerald-700">إبراهيم (Ebrahim - Docs)</td>
+                <td class="p-3 font-bold text-slate-800">كافة أعضاء الفريق (All)</td>
+                <td class="p-3 font-mono">Final Metrics, Screenshots, & ERD</td>
+                <td class="p-3">لا يمكن إغلاق التقرير النهائي بدون أرقام مدققة ومخططات ولقطات الشاشة النهائية.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">P0 - تسليم نهائي</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-red-700">مصطفى (Mostafa - PM)</td>
+                <td class="p-3 font-bold text-slate-800">كافة أعضاء الفريق (All)</td>
+                <td class="p-3 font-mono">Zip Folders & Verification Sign-offs</td>
+                <td class="p-3">لا يمكن حزم الماستر أرشيف أو التسليم على بوابة الكلية قبل استلام المجلدات الخمسة المعتمدة.</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold font-mono">P0 - إغلاق المشروع</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 5: LEAD PLAYBOOK & MOCK DEFENSE (خطة القائد والمناقشة)     -->
+    <!-- ============================================================== -->
+    <section id="tab-playbook" class="tab-content hidden space-y-6">
+      
+      <!-- HERO -->
+      <div class="bg-gradient-to-r from-red-50 via-slate-50 to-indigo-50 border border-red-200 rounded-2xl p-6 card-shadow space-y-2">
+        <h2 class="text-xl font-black text-slate-900">دليل القيادة الميدانية وبروتوكول إدارة الأزمات (Tech Lead Playbook)</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          القائد الناجح لا ينتظر وقوع المشاكل ليحلها، بل يضع مسبقاً خطط الطوارئ (Contingency Plans) ويدرب فريقه على أسئلة لجنة التحكيم لضمان الحصول على أعلى درجة ممكنة.
+        </p>
+      </div>
+
+      <!-- CRISIS MANAGEMENT CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- CRISIS 1 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-3">
+          <div class="flex items-center gap-2 text-rose-700 font-bold text-sm">
+            <span>🚨</span>
+            <h4>أزمة 1: بطء تحميل الـ SSIS</h4>
+          </div>
+          <p class="text-xs text-slate-600">
+            <strong class="text-slate-800">السيناريو:</strong> باكدج النشاط تأخذ أكثر من 30 دقيقة أو تقف عند السجل 2 مليون.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-1">
+            <p class="font-bold text-slate-900">قرار القائد الفوري:</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>تأكد من اختيار <strong>Fast Load</strong> في OLE DB Destination.</li>
+              <li>رفع DefaultBufferMaxRows لـ 100,000 و MaxBufferSize لـ 50MB.</li>
+              <li>تعطيل كافة الـ Indexes والـ Constraints أثناء الإدخال ثم إعادة بنائها بعد الانتهاء.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CRISIS 2 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-3">
+          <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+            <span>⚡</span>
+            <h4>أزمة 2: تضارب الأرقام (Discrepancy)</h4>
+          </div>
+          <p class="text-xs text-slate-600">
+            <strong class="text-slate-800">السيناريو:</strong> نسبة الرسوب في Power BI تختلف عن استعلام SQL أو المذكور في التقرير!
+          </p>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-1">
+            <p class="font-bold text-slate-900">قرار القائد الفوري:</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>اعتماد <strong>SQL Server DW كمرجع حاسم وحيد (Single Source of Truth)</strong>.</li>
+              <li>فحص مقياس الـ DAX مع روڤان للتأكد من حساب الطلاب المنسحبين (`Withdrawn`) ضمن غير الناجحين.</li>
+              <li>إلزام إبراهيم بتحديث أرقام التقرير فوراً وفق استعلام SQL المعتمد.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CRISIS 3 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 card-shadow space-y-3">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <span>🛡️</span>
+            <h4>أزمة 3: اتهام بتسرب البيانات (Leakage)</h4>
+          </div>
+          <p class="text-xs text-slate-600">
+            <strong class="text-slate-800">السيناريو:</strong> الدكتور يسأل: "كيف تدعون التنبؤ المبكر وأنتم تستخدمون درجات نهاية الفصل؟"
+          </p>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-1">
+            <p class="font-bold text-slate-900">رد الفريق الجاهز والواثق:</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>عرض كود بايثون: إثبات أن <strong>الحد الأقصى لتاريخ أي ميزة هو Day 28</strong>.</li>
+              <li>إظهار أن الـ Assessments المستخدمة هي فقط التقييمات المبكرة جداً (TMA01 إن وجدت قبل Day 28).</li>
+              <li>إبراز مصفوفة GroupKFold لإثبات عدم تسرب هوية الطلاب.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MOCK DEFENSE DRILL SECTION -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 card-shadow space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span>🎓</span>
+            <span>بروفة أسئلة المناقشة الشفوية المتوقعة لكل عضو (Mock Defense Questions)</span>
+          </h3>
+          <p class="text-xs text-slate-500 mt-1">درب كل مهندس في فريقك على الإجابة عن هذه الأسئلة الفنية الصعبة لضمان التألق الكامل أمام اللجنة</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
+            <span class="font-bold text-blue-800">سؤال منذر (SQL Server & DW Architect):</span>
+            <p class="text-slate-700">"لماذا اخترتم الـ Clustered Columnstore Index تحديداً لجدول النشاط؟ وما الفرق بينه وبين الـ B-Tree التقليدي في هذا الحجم؟"</p>
+            <p class="text-blue-900 font-semibold bg-white p-2 rounded border border-blue-100">
+              <strong class="text-blue-700">الإجابة النموذجية:</strong> "لأن جدول النشاط يتجاوز 10.6 مليون صف، واستعلامات Power BI تجميعية (Aggregations). الـ Columnstore يضغط البيانات عمودياً بنسبة تصل لـ 10 أضعاف، ويقرأ فقط الأعمدة المطلوبة للاستعلام في الذاكرة متفادياً قراءة ملايين الصفوف الكاملة."
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+            <span class="font-bold text-amber-800">سؤال آية (SSIS Pipeline Engineer):</span>
+            <p class="text-slate-700">"كيف تعاملتِ مع الطلاب الذين قاموا بإلغاء تسجيلهم (date_unregistration)؟ وكيف ضمنتِ عدم انهيار الحزمة عند وجود Nulls؟"</p>
+            <p class="text-amber-900 font-semibold bg-white p-2 rounded border border-amber-100">
+              <strong class="text-amber-700">الإجابة النموذجية:</strong> "استخدمت Derived Column Transformation لتحويل الـ Nulls في تواريخ التسجيل لقيم افتراضية معبرة، وتم تصنيف أي طالب يمتلك تاريخ انسحاب صريح كـ `Withdrawn`، مع تحويل مسار أي صف شاذ لجدول الـ Rejection دون إيقاف الـ Batch."
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-yellow-50/60 border border-yellow-200 space-y-2">
+            <span class="font-bold text-yellow-800">سؤال روڤان (Power BI & DAX Specialist):</span>
+            <p class="text-slate-700">"لماذا اخترتم تقسيم اللوحات إلى 4 صفحات بدلاً من صفحة واحدة مكدسة؟ وكيف بنيتِ مقياس المخاطرة المتعدد؟"</p>
+            <p class="text-yellow-900 font-semibold bg-white p-2 rounded border border-yellow-100">
+              <strong class="text-yellow-700">الإجابة النموذجية:</strong> "اتبعنا مبدأ التدرج المعرفي: صفحة 1 للقيادة (Executive Overview)، صفحة 2 للسلوك الرقمي (VLE)، صفحة 3 للتقييمات، وصفحة 4 تشغيلية للمرشد (Intervention Console)، واستخدمت مقاييس DAX مدعومة بـ KEEPFILTERS لعزل سياق التصفية ومنع البطء."
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-2">
+            <span class="font-bold text-purple-800">سؤال فيبرونيو (Machine Learning Engineer):</span>
+            <p class="text-slate-700">"لماذا فضلتم خوارزمية LightGBM على باقي الموديلات؟ وما هي أهم ميزة كشفها تحليل SHAP؟"</p>
+            <p class="text-purple-900 font-semibold bg-white p-2 rounded border border-purple-100">
+              <strong class="text-purple-700">الإجابة النموذجية:</strong> "LightGBM أظهر أعلى توازن بين سرعة التدريب والـ Recall (73%) على فئة الطلاب المتعثرين متفوقاً على Logistic Regression، وكشف تحليل SHAP أن `total_clicks_before_day_0` و `date_unregistration_flag` كانتا أكثر الميزات حساسية للتنبؤ المبكر."
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT LOGIC                           -->
+  <!-- ========================================== -->
+  <script>
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-50', 'text-brand-700', 'border-brand-200', 'shadow-sm', 'active');
+        btn.classList.add('text-slate-600', 'border-transparent');
+      });
+
+      const activeContent = document.getElementById('tab-' + tabId);
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+
+      if (activeContent) activeContent.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-brand-50', 'text-brand-700', 'border-brand-200', 'shadow-sm', 'active');
+        activeBtn.classList.remove('text-slate-600', 'border-transparent');
+      }
+    }
+
+    // Day Filter in Tab 2
+    function filterDay(phaseKey) {
+      const cards = document.querySelectorAll('.day-card');
+      const buttons = document.querySelectorAll('.day-filter-btn');
+
+      buttons.forEach(b => {
+        b.classList.remove('bg-brand-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      event.target.classList.add('bg-brand-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+
+      cards.forEach(card => {
+        if (phaseKey === 'all' || card.classList.contains(phaseKey)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // QA Member Filter in Tab 3
+    function filterMemberQa(memberKey) {
+      const cards = document.querySelectorAll('.qa-card');
+      const buttons = document.querySelectorAll('.qa-filter-btn');
+
+      buttons.forEach(b => {
+        b.classList.remove('bg-brand-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+
+      event.target.classList.add('bg-brand-600', 'text-white');
+      event.target.classList.remove('bg-slate-100', 'text-slate-700');
+
+      cards.forEach(card => {
+        if (memberKey === 'all' || card.classList.contains(memberKey)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
