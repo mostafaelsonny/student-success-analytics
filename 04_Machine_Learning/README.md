@@ -10,21 +10,34 @@
 ## 🗂️ هيكل المجلد
 - `notebooks/`: دفاتر الأكواد الاستكشافية والتدريبية:
   - [`01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb): الاستكشاف الشامل وتوزيع الـ Target وحساب نسب الـ 52.8% وتأكيد عازل Day 28.
+  - [`02_baseline_model.ipynb`](notebooks/02_baseline_model.ipynb): تدريب وتقييم نموذج خط الأساس (Dummy Classifier & Logistic Regression) وحساب مقاييس الـ AUC و Recall الأولية [BI-17].
 - `reports/`:
+  - [`baseline_model_report.md`](reports/baseline_model_report.md): التقرير الشامل لتقييم نموذج خط الأساس وتوثيق مقاييس المقارنة وتحليل الأخطاء.
+  - `baseline_model_metrics.json`: ملف JSON الحاوي لكافة المقاييس الرقمية بدقة.
   - `figures/`: الرسوم البيانية الإحصائية المعتمدة للمشروع:
     - [`target_distribution.png`](reports/figures/target_distribution.png): توزيع فئات الـ Target الأربع والتصنيف الثنائي.
     - [`withdrawal_timing_day28.png`](reports/figures/withdrawal_timing_day28.png): توزيع توقيت الانسحابات وبرهان نافذة Day 28.
     - [`demographics_by_target.png`](reports/figures/demographics_by_target.png): تباين النتائج حسب التعليم والعمر والإعاقة.
     - [`early_assessments_day28.png`](reports/figures/early_assessments_day28.png): التقييمات المبكرة المستحقة خلال أول 28 يوماً.
+    - [`baseline_roc_curve.png`](reports/figures/baseline_roc_curve.png): منحنى ROC لمقارنة الانحدار اللوجستي بالنموذج الساذج (AUC = 0.80).
+    - [`baseline_pr_curve.png`](reports/figures/baseline_pr_curve.png): منحنى الدقة والاستدعاء (PR-AUC = 0.84).
+    - [`baseline_confusion_matrix.png`](reports/figures/baseline_confusion_matrix.png): مصفوفتي الارتباك للقطع القياسي (0.50) وتدخل الإنذار المبكر (0.40).
+    - [`baseline_feature_coefficients.png`](reports/figures/baseline_feature_coefficients.png): معاملات الانحدار اللوجستي ونسب الأرجحية (Odds Ratios).
 - `src/`: كود الإنتاج النظيف:
   - `feature_engineering.py`: خط أنابيب استخراج الميزات المبكرة مع فرض عازل اليوم 28 ومنع تسرب البيانات تماماً.
   - `prepare_day28_dataset.py`: سكربت تنفيذي لتنظيف البيانات، تطبيق العازل الزمني، وتوليد مصفوفة الخصائص المعتمدة.
+  - `baseline_model.py`: خط أنابيب تدريب وتقييم نموذج خط الأساس (Dummy vs Logistic Regression) وتصدير المقاييس والرسوم.
   - `train.py`: التدريب باستخدام GroupKFold لمنع تسرب الهوية عبر الفصول.
   - `inference.py`: استخراج التنبؤات وفئات الخطورة.
 - `tests/`: حزمة الاختبارات الآلية وفحص تسرب البيانات:
+  - `test_baseline_model.py`: اختبارات معيارية لنموذج خط الأساس، عزل التدريب، ثبات random_state، ومناعة تسرب الهوية.
   - `test_feature_leakage.py`: فحص برمجي صارم لعوازل اليوم 28، منع تسرب الـ Target، وعزل هوية الطلاب في الـ CV.
-- `data/processed/`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة (`day28_feature_matrix.csv`).
-- `models/`: أوزان النماذج المحفوظة (`.joblib`).
+- `data/`:
+  - `interim/`: مصفوفة الخصائص الأولية على مستوى التسجيل (`baseline_features.csv`).
+  - `processed/`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة (`day28_feature_matrix.csv`).
+- `models/`: أوزان النماذج المحفوظة بصيغة الإنتاج:
+  - `baseline_logistic_regression.joblib`: نموذج الانحدار اللوجستي المعتمد.
+  - `baseline_dummy_classifier.joblib`: نموذج خط الأساس الساذج للمقارنة.
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
 
 ---

@@ -1,0 +1,115 @@
+{
+    "dummy_most_frequent": {
+        "model_name": "Dummy (most_frequent)",
+        "threshold": 0.5,
+        "accuracy": 0.5279950912716674,
+        "balanced_accuracy": 0.5,
+        "precision": 0.5279950912716674,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1_score": 0.6910952715590805,
+        "roc_auc": 0.5,
+        "pr_auc": 0.5279950912716674,
+        "confusion_matrix": {
+            "tn": 0,
+            "fp": 3077,
+            "fn": 0,
+            "tp": 3442
+        },
+        "total_samples": 6519
+    },
+    "dummy_stratified": {
+        "model_name": "Dummy (stratified)",
+        "threshold": 0.5,
+        "accuracy": 0.5016106764841234,
+        "balanced_accuracy": 0.49994858858917834,
+        "precision": 0.5279467130031856,
+        "recall": 0.5296339337594422,
+        "specificity": 0.4702632434189145,
+        "f1_score": 0.528788977519942,
+        "roc_auc": 0.49994858858917834,
+        "pr_auc": 0.5279694684990229,
+        "confusion_matrix": {
+            "tn": 1447,
+            "fp": 1630,
+            "fn": 1619,
+            "tp": 1823
+        },
+        "total_samples": 6519
+    },
+    "dummy_uniform": {
+        "model_name": "Dummy (uniform)",
+        "threshold": 0.5,
+        "accuracy": 0.5279950912716674,
+        "balanced_accuracy": 0.5,
+        "precision": 0.5279950912716674,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1_score": 0.6910952715590805,
+        "roc_auc": 0.5,
+        "pr_auc": 0.5279950912716674,
+        "confusion_matrix": {
+            "tn": 0,
+            "fp": 3077,
+            "fn": 0,
+            "tp": 3442
+        },
+        "total_samples": 6519
+    },
+    "logistic_regression_tau_50": {
+        "model_name": "Logistic Regression (\u03c4=0.50)",
+        "threshold": 0.5,
+        "accuracy": 0.7217364626476453,
+        "balanced_accuracy": 0.728718980601894,
+        "precision": 0.8217391304347826,
+        "recall": 0.6040092969203951,
+        "specificity": 0.8534286642833929,
+        "f1_score": 0.6962491627595445,
+        "roc_auc": 0.7998163824230948,
+        "pr_auc": 0.8396616572402322,
+        "confusion_matrix": {
+            "tn": 2626,
+            "fp": 451,
+            "fn": 1363,
+            "tp": 2079
+        },
+        "total_samples": 6519
+    },
+    "logistic_regression_tau_40": {
+        "model_name": "Logistic Regression (\u03c4=0.40)",
+        "threshold": 0.4,
+        "accuracy": 0.7163675410339009,
+        "balanced_accuracy": 0.7145020023540667,
+        "precision": 0.7240506329113924,
+        "recall": 0.747821034282394,
+        "specificity": 0.6811829704257394,
+        "f1_score": 0.7357438902386737,
+        "roc_auc": 0.7998163824230948,
+        "pr_auc": 0.8396616572402322,
+        "confusion_matrix": {
+            "tn": 2096,
+            "fp": 981,
+            "fn": 868,
+            "tp": 2574
+        },
+        "total_samples": 6519
+    },
+    "cross_validation": {
+        "stratified_cv": {
+            "mean_auc": 0.7928738298392701,
+            "std_auc": 0.007401575169108267,
+            "mean_recall": 0.5875184757211336,
+            "std_recall": 0.0117180838217368,
+            "mean_precision": 0.8175822640208624,
+            "std_precision": 0.010089620885053007
+        },
+        "group_cv": {
+            "mean_auc": 0.7929041913007232,
+            "std_auc": 0.008806529823340853,
+            "mean_recall": 0.5894305592214665,
+            "std_recall": 0.009259968512780764,
+            "mean_precision": 0.8180928858360119,
+            "std_precision": 0.007092552460396869
+        }
+    }
+}
