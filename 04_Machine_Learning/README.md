@@ -17,15 +17,20 @@
     - [`demographics_by_target.png`](reports/figures/demographics_by_target.png): تباين النتائج حسب التعليم والعمر والإعاقة.
     - [`early_assessments_day28.png`](reports/figures/early_assessments_day28.png): التقييمات المبكرة المستحقة خلال أول 28 يوماً.
 - `src/`: كود الإنتاج النظيف:
-  - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28.
+  - `feature_engineering.py`: خط أنابيب استخراج الميزات المبكرة مع فرض عازل اليوم 28 ومنع تسرب البيانات تماماً.
+  - `prepare_day28_dataset.py`: سكربت تنفيذي لتنظيف البيانات، تطبيق العازل الزمني، وتوليد مصفوفة الخصائص المعتمدة.
   - `train.py`: التدريب باستخدام GroupKFold لمنع تسرب الهوية عبر الفصول.
   - `inference.py`: استخراج التنبؤات وفئات الخطورة.
+- `tests/`: حزمة الاختبارات الآلية وفحص تسرب البيانات:
+  - `test_feature_leakage.py`: فحص برمجي صارم لعوازل اليوم 28، منع تسرب الـ Target، وعزل هوية الطلاب في الـ CV.
+- `data/processed/`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة (`day28_feature_matrix.csv`).
 - `models/`: أوزان النماذج المحفوظة (`.joblib`).
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
 
 ---
 
 ## 📑 الوثائق الاستراتيجية المرتبطة:
+- 📖 [وثيقة مواصفات النموذج والخصائص (docs/ml_specification.md)](../docs/ml_specification.md)
 - 📖 [وثيقة صياغة مشكلة تعلم الآلة (docs/ml_problem_formulation.md)](../docs/ml_problem_formulation.md)
 - 📊 [تقرير توزيع الـ Target وقواعد التدخل](../05_Documentation_Report/Business_Rules/Academic_Intervention_Logic.md)
 
