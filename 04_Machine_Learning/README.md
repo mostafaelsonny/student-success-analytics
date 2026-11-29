@@ -8,13 +8,26 @@
 ---
 
 ## 🗂️ هيكل المجلد
-- `notebooks/`: دفاتر الأكواد الاستكشافية والتدريبية (EDA, Baselines, Final LightGBM).
+- `notebooks/`: دفاتر الأكواد الاستكشافية والتدريبية:
+  - [`01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb): الاستكشاف الشامل وتوزيع الـ Target وحساب نسب الـ 52.8% وتأكيد عازل Day 28.
+- `reports/`:
+  - `figures/`: الرسوم البيانية الإحصائية المعتمدة للمشروع:
+    - [`target_distribution.png`](reports/figures/target_distribution.png): توزيع فئات الـ Target الأربع والتصنيف الثنائي.
+    - [`withdrawal_timing_day28.png`](reports/figures/withdrawal_timing_day28.png): توزيع توقيت الانسحابات وبرهان نافذة Day 28.
+    - [`demographics_by_target.png`](reports/figures/demographics_by_target.png): تباين النتائج حسب التعليم والعمر والإعاقة.
+    - [`early_assessments_day28.png`](reports/figures/early_assessments_day28.png): التقييمات المبكرة المستحقة خلال أول 28 يوماً.
 - `src/`: كود الإنتاج النظيف:
   - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28.
   - `train.py`: التدريب باستخدام GroupKFold لمنع تسرب الهوية عبر الفصول.
   - `inference.py`: استخراج التنبؤات وفئات الخطورة.
 - `models/`: أوزان النماذج المحفوظة (`.joblib`).
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
+
+---
+
+## 📑 الوثائق الاستراتيجية المرتبطة:
+- 📖 [وثيقة صياغة مشكلة تعلم الآلة (docs/ml_problem_formulation.md)](../docs/ml_problem_formulation.md)
+- 📊 [تقرير توزيع الـ Target وقواعد التدخل](../05_Documentation_Report/Business_Rules/Academic_Intervention_Logic.md)
 
 ---
 
