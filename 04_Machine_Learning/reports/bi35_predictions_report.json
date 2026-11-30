@@ -1,0 +1,16 @@
+{
+  "task": "BI-35",
+  "total_scored": 32593,
+  "threshold_used": 0.37,
+  "tier_distribution": {
+    "Safe": 15005,
+    "Critical Risk": 8838,
+    "Moderate Risk": 8750
+  },
+  "intervention_required": 19266,
+  "predictions_csv": "d:\\student-success-analytics\\04_Machine_Learning\\data\\processed\\student_risk_predictions.csv",
+  "shap_plots": [
+    "d:\\student-success-analytics\\04_Machine_Learning\\reports\\figures\\bi35_shap_summary_beeswarm.png",
+    "d:\\student-success-analytics\\04_Machine_Learning\\reports\\figures\\bi35_shap_feature_importance_bar.png"
+  ]
+}

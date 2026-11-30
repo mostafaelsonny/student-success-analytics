@@ -1,0 +1,9 @@
+{
+  "task": "BI-40",
+  "final_model_path": "d:\\student-success-analytics\\04_Machine_Learning\\models\\early_warning_model_final.joblib",
+  "threshold": 0.37,
+  "feature_count": 36,
+  "reproducibility_check": "PASSED",
+  "sample_tested": 100,
+  "inference_test_script": "d:\\student-success-analytics\\04_Machine_Learning\\src\\inference_test.py"
+}
