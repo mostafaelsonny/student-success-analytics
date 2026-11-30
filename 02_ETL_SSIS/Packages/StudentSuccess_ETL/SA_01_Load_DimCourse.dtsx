@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 2:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{56625972-F18F-4AC8-B257-772DCA398198}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="SA_01_Load_DimCourse" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{97E0C459-6C46-4541-BD8F-AFDF07730DF8}">
+  <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
+  <ns0:ConnectionManagers>
+    <ns0:ConnectionManager ns0:refId="Package.ConnectionManagers[OLEDB_DW]" ns0:CreationName="OLEDB" ns0:DTSID="{D2B68374-581B-4494-B463-1C70ECEBCC3D}" ns0:ObjectName="OLEDB_DW">
+      <ns0:ObjectData>
+        <ns0:ConnectionManager ns0:ConnectionString="Data Source=localhost;Initial Catalog=StudentAnalytics_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;" />
+      </ns0:ObjectData>
+    </ns0:ConnectionManager>
+    <ns0:ConnectionManager ns0:refId="Package.ConnectionManagers[FF_Source_CM]" ns0:CreationName="FLATFILE" ns0:DTSID="{07F7659A-DE60-4AA5-8D91-C47660212B3E}" ns0:ObjectName="FF_Source_CM">
+      <ns0:ObjectData>
+        <ns0:ConnectionManager ns0:Format="Delimited" ns0:LocaleID="1033" ns0:ColumnNamesInFirstDataRow="True" ns0:RowDelimiter="" ns0:TextQualifier="_x0022_" ns0:CodePage="65001" ns0:ConnectionString="d:\student-success-analytics\data\raw\courses.csv">
+          <ns0:FlatFileColumns><ns0:FlatFileColumn ns0:ColumnType="Delimited" ns0:ColumnDelimiter="_x002C_" ns0:MaximumWidth="20" ns0:DataType="130" ns0:TextQualified="True" ns0:ObjectName="code_module" ns0:DTSID="{B94980AE-0C69-45E2-BD7A-2DEEC10B8162}" ns0:CreationName="" /><ns0:FlatFileColumn ns0:ColumnType="Delimited" ns0:ColumnDelimiter="_x002C_" ns0:MaximumWidth="20" ns0:DataType="130" ns0:TextQualified="True" ns0:ObjectName="code_presentation" ns0:DTSID="{67C03C30-0A19-4EBC-8C5E-1A65EB076BBB}" ns0:CreationName="" /><ns0:FlatFileColumn ns0:ColumnType="Delimited" ns0:ColumnDelimiter="_x000D__x000A_" ns0:MaximumWidth="20" ns0:DataType="3" ns0:TextQualified="True" ns0:ObjectName="module_presentation_length" ns0:DTSID="{850D8D25-D400-48C7-97F8-F0DAF231E5C8}" ns0:CreationName="" /></ns0:FlatFileColumns>
+        </ns0:ConnectionManager>
+      </ns0:ObjectData>
+    </ns0:ConnectionManager>
+  </ns0:ConnectionManagers>
+  <ns0:Variables />
+  <ns0:Executables>
+    <ns0:Executable ns0:refId="Package\SQL_Truncate" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:DTSID="{7ED148D2-6949-43B1-B400-B43A2336D7EC}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:ObjectName="SQL_Truncate">
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="Package.ConnectionManagers[OLEDB_DW]" ns1:SqlStatementSource="TRUNCATE TABLE [stg].[DimCourse];" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\DFT_Load" ns0:CreationName="Microsoft.Pipeline" ns0:DTSID="{0213BED4-21A7-4D3A-BFAB-AF636F8088F4}" ns0:ExecutableType="Microsoft.Pipeline" ns0:ObjectName="DFT_Load" ns0:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <ns0:ObjectData>
+        <pipeline defaultBufferMaxRows="100000" defaultBufferSize="52428800" version="1">
+          <components>
+            <component refId="Package\DFT_Load\FF_Source" name="FF_Source" componentClassID="Microsoft.FlatFileSource" contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" localeId="1033" usesDispositions="true" version="1">
+              <properties><property dataType="System.Boolean" name="RetainNulls">false</property><property dataType="System.String" name="FileNameColumnName" /></properties>
+              <connections>
+                <connection refId="Package\DFT_Load\FF_Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="Package.ConnectionManagers[FF_Source_CM]" connectionManagerRefId="Package.ConnectionManagers[FF_Source_CM]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns><outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" name="code_module" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" /><outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" name="code_presentation" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" /><outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" name="module_presentation_length" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[module_presentation_length]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" /></outputColumns>
+                  <externalMetadataColumns isUsed="True"><externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" /><externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" name="code_presentation" dataType="wstr" length="20" /><externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[module_presentation_length]" name="module_presentation_length" dataType="i4" /></externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT_Load\DC_Transform" name="DC_Transform" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" usesDispositions="true" version="0">
+              <inputs>
+                <input refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns><inputColumn refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input].Columns[code_presentation]" cachedDataType="wstr" cachedLength="20" cachedName="code_presentation" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" /></inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" name="Derived Column Output" exclusionGroup="1" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns><outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_year]" name="presentation_year" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_year]"><properties><property dataType="System.String" name="Expression" containsID="true">(DT_I4)SUBSTRING(code_presentation,1,4)</property><property dataType="System.String" name="FriendlyExpression" containsID="true">(DT_I4)SUBSTRING(code_presentation,1,4)</property></properties></outputColumn><outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_session]" name="presentation_session" dataType="wstr" length="10" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_session]"><properties><property dataType="System.String" name="Expression" containsID="true">SUBSTRING(code_presentation,5,1)</property><property dataType="System.String" name="FriendlyExpression" containsID="true">SUBSTRING(code_presentation,5,1)</property></properties></outputColumn></outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output]" name="Derived Column Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT_Load\OLE_Dest" name="OLE_Dest" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.String" name="OpenRowset">[stg].[DimCourse]</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">true</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">100000</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT_Load\OLE_Dest.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="Package.ConnectionManagers[OLEDB_DW]" connectionManagerRefId="Package.ConnectionManagers[OLEDB_DW]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true" errorRowDisposition="FailComponent">
+                  <inputColumns><inputColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].Columns[code_module]" cachedDataType="wstr" cachedLength="20" cachedName="code_module" externalMetadataColumnId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" /><inputColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].Columns[code_presentation]" cachedDataType="wstr" cachedLength="20" cachedName="code_presentation" externalMetadataColumnId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" /><inputColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].Columns[module_presentation_length]" cachedDataType="i4" cachedName="module_presentation_length" externalMetadataColumnId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[module_presentation_length]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" /><inputColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].Columns[presentation_year]" cachedDataType="i4" cachedName="presentation_year" externalMetadataColumnId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[presentation_year]" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_year]" /><inputColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].Columns[presentation_session]" cachedDataType="wstr" cachedLength="10" cachedName="presentation_session" externalMetadataColumnId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[presentation_session]" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_session]" /></inputColumns>
+                  <externalMetadataColumns isUsed="True"><externalMetadataColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" /><externalMetadataColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[code_presentation]" name="code_presentation" dataType="wstr" length="20" /><externalMetadataColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[module_presentation_length]" name="module_presentation_length" dataType="i4" /><externalMetadataColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[presentation_year]" name="presentation_year" dataType="i4" /><externalMetadataColumn refId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input].ExternalColumns[presentation_session]" name="presentation_session" dataType="wstr" length="10" /></externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\OLE_Dest.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\OLE_Dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\OLE_Dest.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\OLE_Dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\OLE_Dest.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\DFT_Load.Paths[FF to DC]" name="FF to DC" startId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" endId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" />
+<path refId="Package\DFT_Load.Paths[DC to Dest]" name="DC to Dest" startId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" endId="Package\DFT_Load\OLE_Dest.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\SQL_Merge" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:DTSID="{51FE468A-67D4-453A-AD07-255FA24A3E67}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:ObjectName="SQL_Merge">
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="Package.ConnectionManagers[OLEDB_DW]" ns1:SqlStatementSource="MERGE dbo.DimCourse AS T USING stg.DimCourse AS S ON T.code_module=S.code_module AND T.code_presentation=S.code_presentation WHEN MATCHED AND (ISNULL(T.module_presentation_length,-1)&lt;&gt;ISNULL(S.module_presentation_length,-1) OR ISNULL(T.presentation_year,-1)&lt;&gt;ISNULL(S.presentation_year,-1) OR ISNULL(T.presentation_session,'')&lt;&gt;ISNULL(S.presentation_session,'')) THEN UPDATE SET T.module_presentation_length=S.module_presentation_length,T.presentation_year=S.presentation_year,T.presentation_session=S.presentation_session WHEN NOT MATCHED BY TARGET THEN INSERT(code_module,code_presentation,module_presentation_length,presentation_year,presentation_session) VALUES(S.code_module,S.code_presentation,S.module_presentation_length,S.presentation_year,S.presentation_session);" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+  </ns0:Executables>
+  <ns0:PrecedenceConstraints>
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Trunc_to_DFT]" ns0:CreationName="" ns0:DTSID="{5F0F6E8A-55B8-4440-B9C8-C1ABA3D24E72}" ns0:From="Package\SQL_Truncate" ns0:LogicalAnd="True" ns0:ObjectName="Trunc_to_DFT" ns0:To="Package\DFT_Load" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[DFT_to_Merge]" ns0:CreationName="" ns0:DTSID="{3460ADF4-EC07-4D3E-98CA-CC72915111A2}" ns0:From="Package\DFT_Load" ns0:LogicalAnd="True" ns0:ObjectName="DFT_to_Merge" ns0:To="Package\SQL_Merge" />
+  </ns0:PrecedenceConstraints>
+</ns0:Executable>

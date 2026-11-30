@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 1:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{D2000000-0000-0000-0004-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="04_Load_DimStudent" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D2000000-0000-0000-0004-0000000000099}">
+  <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
+  <ns0:Variables />
+  <ns0:Executables>
+    <ns0:Executable ns0:refId="Package\SQL_Truncate_Staging" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Truncate staging table for idempotency" ns0:DTSID="{D2000000-0000-0000-0004-0000000000011}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Truncate_Staging" ns0:ThreadHint="0">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="TRUNCATE TABLE [stg].[DimStudent];" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\DFT_Load" ns0:CreationName="Microsoft.Pipeline" ns0:Description="Extract CSV, clean '?' nulls, and Fast Load into staging" ns0:DTSID="{D2000000-0000-0000-0004-0000000000012}" ns0:ExecutableType="Microsoft.Pipeline" ns0:LocaleID="-1" ns0:ObjectName="DFT_Load" ns0:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <pipeline defaultBufferMaxRows="100000" defaultBufferSize="52428800" version="1">
+          <components>
+            <component refId="Package\DFT_Load\FF_Source" name="FF_Source" componentClassID="Microsoft.FlatFileSource" contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Source" localeId="1033" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              <property dataType="System.String" name="FileNameColumnName" /></properties>
+              <connections>
+                <connection refId="Package\DFT_Load\FF_Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000005}" connectionManagerRefId="Project.ConnectionManagers[FF_StudentInfo]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" name="code_module" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" name="code_presentation" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_student]" name="id_student" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[id_student]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_student]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[gender]" name="gender" dataType="wstr" length="10" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[gender]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[gender]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[region]" name="region" dataType="wstr" length="100" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[region]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[region]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[highest_education]" name="highest_education" dataType="wstr" length="100" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[highest_education]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[highest_education]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]" name="imd_band" dataType="wstr" length="50" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[imd_band]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[age_band]" name="age_band" dataType="wstr" length="50" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[age_band]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[age_band]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[num_of_prev_attempts]" name="num_of_prev_attempts" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[num_of_prev_attempts]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[num_of_prev_attempts]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[studied_credits]" name="studied_credits" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[studied_credits]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[studied_credits]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[disability]" name="disability" dataType="wstr" length="10" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[disability]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[disability]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[final_result]" name="final_result" dataType="wstr" length="50" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[final_result]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[final_result]" />
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" name="code_presentation" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[id_student]" name="id_student" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[gender]" name="gender" dataType="wstr" length="10" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[region]" name="region" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[highest_education]" name="highest_education" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[imd_band]" name="imd_band" dataType="wstr" length="50" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[age_band]" name="age_band" dataType="wstr" length="50" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[num_of_prev_attempts]" name="num_of_prev_attempts" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[studied_credits]" name="studied_credits" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[disability]" name="disability" dataType="wstr" length="10" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[final_result]" name="final_result" dataType="wstr" length="50" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="65001" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT_Load\DC_Transform" name="DC_Transform" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Clean '?' nulls and derive dimension attributes" usesDispositions="true" version="0">
+              <inputs>
+                <input refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input].Columns[imd_band]" cachedDataType="wstr" cachedLength="50" cachedName="imd_band" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" name="Derived Column Output" exclusionGroup="1" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[imd_band_clean]" name="imd_band_clean" dataType="wstr" length="50" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[imd_band_clean]">
+                      <properties>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(imd_band) == "?" || TRIM(imd_band) == "" ? NULL(DT_WSTR, 50) : TRIM(imd_band)</property>
+                        <property dataType="System.String" name="FriendlyExpression" containsID="true">TRIM(imd_band) == "?" || TRIM(imd_band) == "" ? NULL(DT_WSTR, 50) : TRIM(imd_band)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output]" name="Derived Column Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+                <component refId="Package\DFT_Load\Sort_Deduplicate" name="Sort_Deduplicate" componentClassID="Microsoft.Sort" contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Deduplicate business key before staging" version="1">
+                  <properties>
+                    <property dataType="System.Boolean" name="EliminateDuplicates">true</property>
+                    <property dataType="System.Int32" name="MaximumThreads">-1</property>
+                  </properties>
+                  <inputs>
+                    <input refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input]" name="Sort Input">
+                      <inputColumns>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[id_student]" cachedDataType="i4" cachedName="id_student" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_student]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[gender]" cachedDataType="wstr" cachedLength="10" cachedName="gender" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[gender]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[region]" cachedDataType="wstr" cachedLength="100" cachedName="region" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[region]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[highest_education]" cachedDataType="wstr" cachedLength="100" cachedName="highest_education" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[highest_education]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[imd_band_clean]" cachedDataType="wstr" cachedLength="50" cachedName="imd_band_clean" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[imd_band_clean]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[age_band]" cachedDataType="wstr" cachedLength="50" cachedName="age_band" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[age_band]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[num_of_prev_attempts]" cachedDataType="i4" cachedName="num_of_prev_attempts" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[num_of_prev_attempts]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[studied_credits]" cachedDataType="i4" cachedName="studied_credits" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[studied_credits]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn refId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[disability]" cachedDataType="wstr" cachedLength="10" cachedName="disability" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[disability]">
+                      <properties>
+                        <property dataType="System.Int32" name="NewComparisonFlags">0</property>
+                        <property dataType="System.Int32" name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output]" name="Sort Output" isSorted="true">
+                      <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[id_student]" name="id_student" dataType="i4" sortKeyPosition="1" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[id_student]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[id_student]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[gender]" name="gender" dataType="wstr" length="10" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[gender]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[gender]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[region]" name="region" dataType="wstr" length="100" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[region]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[region]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[highest_education]" name="highest_education" dataType="wstr" length="100" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[highest_education]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[highest_education]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[imd_band_clean]" name="imd_band_clean" dataType="wstr" length="50" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[imd_band_clean]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[imd_band_clean]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[age_band]" name="age_band" dataType="wstr" length="50" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[age_band]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[age_band]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[num_of_prev_attempts]" name="num_of_prev_attempts" dataType="i4" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[num_of_prev_attempts]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[num_of_prev_attempts]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[studied_credits]" name="studied_credits" dataType="i4" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[studied_credits]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[studied_credits]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[disability]" name="disability" dataType="wstr" length="10" sortKeyPosition="0" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[disability]">
+                      <properties>
+                        <property dataType="System.Int32" name="SortColumnId">Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input].Columns[disability]</property>
+                      </properties>
+                    </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+            <component refId="Package\DFT_Load\OLEDB_Dest_Staging" name="OLEDB_Dest_Staging" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination Fast Load" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.String" name="OpenRowset">[stg].[DimStudent]</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">true</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">100000</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT_Load\OLEDB_Dest_Staging.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000001}" connectionManagerRefId="Project.ConnectionManagers[OLEDB_StudentAnalytics_DW]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true" errorRowDisposition="FailComponent">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[id_student]" cachedDataType="i4" cachedName="id_student" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[id_student]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[id_student]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[gender]" cachedDataType="wstr" cachedLength="10" cachedName="gender" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[gender]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[gender]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[region]" cachedDataType="wstr" cachedLength="100" cachedName="region" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[region]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[region]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[highest_education]" cachedDataType="wstr" cachedLength="100" cachedName="highest_education" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[highest_education]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[highest_education]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[imd_band]" cachedDataType="wstr" cachedLength="50" cachedName="imd_band_clean" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[imd_band]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[imd_band_clean]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[age_band]" cachedDataType="wstr" cachedLength="50" cachedName="age_band" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[age_band]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[age_band]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[num_of_prev_attempts]" cachedDataType="i4" cachedName="num_of_prev_attempts" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[num_of_prev_attempts]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[num_of_prev_attempts]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[studied_credits]" cachedDataType="i4" cachedName="studied_credits" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[studied_credits]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[studied_credits]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[disability]" cachedDataType="wstr" cachedLength="10" cachedName="disability" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[disability]" lineageId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output].Columns[disability]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[id_student]" name="id_student" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[gender]" name="gender" dataType="wstr" length="10" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[region]" name="region" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[highest_education]" name="highest_education" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[imd_band]" name="imd_band" dataType="wstr" length="50" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[age_band]" name="age_band" dataType="wstr" length="50" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[num_of_prev_attempts]" name="num_of_prev_attempts" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[studied_credits]" name="studied_credits" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[disability]" name="disability" dataType="wstr" length="10" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+
+                <path refId="Package\DFT_Load.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" endId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" />
+                <path refId="Package\DFT_Load.Paths[Derived Column Output]" name="Derived Column Output" startId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" endId="Package\DFT_Load\Sort_Deduplicate.Inputs[Sort Input]" />
+                <path refId="Package\DFT_Load.Paths[Sort Output]" name="Sort Output" startId="Package\DFT_Load\Sort_Deduplicate.Outputs[Sort Output]" endId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\SQL_Merge_Type1_SCD" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Type 1 SCD MERGE into Dimension table (generates Surrogate Keys)" ns0:DTSID="{D2000000-0000-0000-0004-0000000000013}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Merge_Type1_SCD" ns0:ThreadHint="0">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="MERGE dbo.DimStudent AS target USING stg.DimStudent AS source   ON target.id_student = source.id_student WHEN MATCHED AND (     ISNULL(target.gender, '') &lt;&gt; ISNULL(source.gender, '')     OR ISNULL(target.region, '') &lt;&gt; ISNULL(source.region, '')     OR ISNULL(target.highest_education, '') &lt;&gt; ISNULL(source.highest_education, '')     OR ISNULL(target.imd_band, '') &lt;&gt; ISNULL(source.imd_band, '')     OR ISNULL(target.age_band, '') &lt;&gt; ISNULL(source.age_band, '')     OR target.num_of_prev_attempts &lt;&gt; source.num_of_prev_attempts     OR target.studied_credits &lt;&gt; source.studied_credits     OR ISNULL(target.disability, '') &lt;&gt; ISNULL(source.disability, '') ) THEN     UPDATE SET         target.gender = source.gender,         target.region = source.region,         target.highest_education = source.highest_education,         target.imd_band = source.imd_band,         target.age_band = source.age_band,         target.num_of_prev_attempts = source.num_of_prev_attempts,         target.studied_credits = source.studied_credits,         target.disability = source.disability WHEN NOT MATCHED BY TARGET THEN     INSERT (id_student, gender, region, highest_education, imd_band, age_band, num_of_prev_attempts, studied_credits, disability)     VALUES (source.id_student, source.gender, source.region, source.highest_education, source.imd_band, source.age_band, source.num_of_prev_attempts, source.studied_credits, source.disability);" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+  </ns0:Executables>
+  <ns0:PrecedenceConstraints>
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Trunc_To_DFT]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0004-0000000000021}" ns0:From="Package\SQL_Truncate_Staging" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Trunc_To_DFT" ns0:To="Package\DFT_Load" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_DFT_To_Merge]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0004-0000000000022}" ns0:From="Package\DFT_Load" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_DFT_To_Merge" ns0:To="Package\SQL_Merge_Type1_SCD" />
+  </ns0:PrecedenceConstraints>
+</ns0:Executable>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 12:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{D1000000-0000-0000-0000-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="00_Connection_Test" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D1000000-0000-0000-0000-000000000002}">
+  <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
+  <ns0:Variables />
+  <ns0:Executables>
+    <ns0:Executable ns0:refId="Package\SQL_Health_Check" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Starter task to verify SSIS package structure and DW connection" ns0:DTSID="{D1000000-0000-0000-0000-000000000003}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Health_Check" ns0:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" ns0:ThreadHint="0">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="SELECT 1 AS SSIS_HealthCheck;" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+  </ns0:Executables>
+  <ns0:DesignTimeProperties>&lt;?xml version="1.0"?&gt;
+&lt;Objects Version="8"&gt;
+  &lt;Package
+    design-time-name="Package"&gt;
+    &lt;LayoutInfo&gt;
+      &lt;GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph"&gt;
+        &lt;NodeLayout
+          Size="176,42"
+          Id="Package\SQL_Health_Check"
+          TopLeft="120,80" /&gt;
+      &lt;/GraphLayout&gt;
+    &lt;/LayoutInfo&gt;
+  &lt;/Package&gt;
+&lt;/Objects&gt;</ns0:DesignTimeProperties>
+</ns0:Executable>
