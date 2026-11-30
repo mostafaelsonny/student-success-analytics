@@ -1,0 +1,34 @@
+{
+  "audit_timestamp": "2026-11-30T18:44:17.650577",
+  "checks": {
+    "forbidden_columns": {
+      "passed": true,
+      "details": "Meta/label cols present (expected): ['final_result', 'raw_final_result']. No leaking feature cols."
+    },
+    "train_test_overlap": {
+      "passed": true,
+      "train_size": 23028,
+      "test_size": 5757,
+      "overlap": 0
+    },
+    "vle_day_boundary": {
+      "passed": true,
+      "details": "No column references day > 28."
+    },
+    "selected_features": {
+      "passed": true,
+      "top10_features": []
+    },
+    "label_distribution": {
+      "passed": true,
+      "counts": {
+        "1": 17208,
+        "0": 15385
+      },
+      "at_risk_pct": 52.8
+    }
+  },
+  "overall_passed": true,
+  "total_checks": 5,
+  "passed_checks": 5
+}
