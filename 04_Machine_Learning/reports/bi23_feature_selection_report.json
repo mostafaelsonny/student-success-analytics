@@ -1,0 +1,127 @@
+{
+  "task": "BI-23",
+  "random_forest": {
+    "model": "RandomForest",
+    "mean_auc": 0.8116926786940291,
+    "std_auc": 0.006357713763079635,
+    "mean_recall": 0.6039647002065701,
+    "std_recall": 0.011305620475235699,
+    "mean_precision": 0.8374787892354381,
+    "std_precision": 0.009907308353548075,
+    "mean_f1": 0.7017400410099314,
+    "std_f1": 0.009027502244044605,
+    "top10_features": [
+      [
+        "early_assessment_submission_rate",
+        0.24515324881403708
+      ],
+      [
+        "early_assessment_mean_score",
+        0.22015420886351464
+      ],
+      [
+        "early_submission_delay_mean",
+        0.09586617299418414
+      ],
+      [
+        "early_assessments_submitted",
+        0.08777082301217944
+      ],
+      [
+        "has_early_assessment",
+        0.04567944287108846
+      ],
+      [
+        "early_assessment_total_weight",
+        0.044284259508316964
+      ],
+      [
+        "early_assessments_due",
+        0.03645376108571572
+      ],
+      [
+        "imd_band",
+        0.03275032133979931
+      ],
+      [
+        "studied_credits",
+        0.03085437780938659
+      ],
+      [
+        "days_registered_before_start",
+        0.030446942228415194
+      ]
+    ]
+  },
+  "xgboost": {
+    "model": "XGBoost",
+    "mean_auc": 0.81318031683731,
+    "std_auc": 0.006034616213264733,
+    "mean_recall": 0.6399359604023059,
+    "std_recall": 0.008224892280370434,
+    "mean_precision": 0.8098334639050332,
+    "std_precision": 0.011109707860997027,
+    "mean_f1": 0.7148778157734186,
+    "std_f1": 0.007224743973201782,
+    "top10_features": [
+      [
+        "early_assessment_submission_rate",
+        0.8706721663475037
+      ],
+      [
+        "education_ordinal",
+        0.01531987451016903
+      ],
+      [
+        "early_assessment_mean_score",
+        0.015295412391424179
+      ],
+      [
+        "early_assessment_total_weight",
+        0.010396331548690796
+      ],
+      [
+        "num_of_prev_attempts",
+        0.009045027196407318
+      ],
+      [
+        "early_submission_delay_mean",
+        0.00891458336263895
+      ],
+      [
+        "total_clicks_day28",
+        0.005841124337166548
+      ],
+      [
+        "imd_band",
+        0.005200773477554321
+      ],
+      [
+        "disability",
+        0.004760589450597763
+      ],
+      [
+        "age_band",
+        0.004365520551800728
+      ]
+    ]
+  },
+  "selected_features_for_lgbm": [
+    "early_assessment_submission_rate",
+    "early_assessment_mean_score",
+    "early_submission_delay_mean",
+    "early_assessments_submitted",
+    "has_early_assessment",
+    "early_assessment_total_weight",
+    "early_assessments_due",
+    "imd_band",
+    "studied_credits",
+    "days_registered_before_start",
+    "education_ordinal",
+    "num_of_prev_attempts",
+    "total_clicks_day28",
+    "disability",
+    "age_band"
+  ],
+  "winner": "XGBoost"
+}
