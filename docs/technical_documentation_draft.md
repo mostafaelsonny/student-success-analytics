@@ -23,7 +23,7 @@ The decision supported is prioritization of advisor outreach and learning suppor
 
 OULAD is a structured set of CSV tables describing seven selected Open University modules and their presentations, student enrollment and background, assessment activity, VLE resources, and student interactions with those resources. `data/raw/OULAD.names` is the source description bundled in the project. Its reference counts include 32,593 enrollments, 22 module presentations, 6,364 VLE resources, 206 assessments, 173,912 assessment records, and 10,655,280 VLE interaction records.
 
-The local project copy has the six complete files `courses.csv`, `assessments.csv`, `vle.csv`, `studentInfo.csv`, `studentRegistration.csv`, and `studentAssessment.csv`. The full `studentVle.csv` is available at `data/samples/studentVle.csv`; it contains 10,655,280 rows and was profiled for missing values, date/click ranges, repeated rows/keys, and orphan enrollment/resource keys. Repeated activity rows require an agreed source-grain rule before any ETL deduplication.
+The local project copy has the seven complete files `courses.csv`, `assessments.csv`, `vle.csv`, `studentInfo.csv`, `studentRegistration.csv`, `studentAssessment.csv`, and `studentVle.csv` under `data/raw/`. The full activity file contains 10,655,280 rows and was profiled for missing values, date/click ranges, repeated rows/keys, and orphan enrollment/resource keys. Repeated activity rows require an agreed source-grain rule before any ETL deduplication.
 
 ## 4. Data model and analysis grain
 
@@ -31,7 +31,7 @@ The central enrollment key is `(code_module, code_presentation, id_student)`. St
 
 ## 5. Data preparation notes
 
-The source uses `?` to mark missing values in several columns. Convert this marker to SQL NULL before type conversion, preserve source values for traceability, and do not treat missing dates or scores as zero. Day values are relative to the start of each presentation. The profiling report documents measured missingness, candidate keys, and the limitation caused by the absent complete interaction file.
+The source uses `?` to mark missing values in several columns. Convert this marker to SQL NULL before type conversion, preserve source values for traceability, and do not treat missing dates or scores as zero. Day values are relative to the start of each presentation. For `studentVle`, the full profile found repeated full rows and repeated proposed keys; agree the source grain with the ETL and warehouse owners before imposing uniqueness or deduplicating.
 
 The project assignment specifies SSIS for ETL, SQL Server as the destination, and Power BI for reporting. Detailed transformations, staging tables, model relationships, DAX measures, and model evaluation should be completed by their respective owners and added here as those implementations are finalized.
 

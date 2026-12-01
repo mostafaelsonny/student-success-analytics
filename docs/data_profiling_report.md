@@ -5,7 +5,7 @@
 
 ## Scope and evidence
 
-The seven OULAD CSV tables are `courses`, `assessments`, `vle`, `studentInfo`, `studentRegistration`, `studentAssessment`, and `studentVle`. The six tables other than `studentVle` are under `data/raw/`. The complete activity file is available at `data/samples/studentVle.csv` (453,836,331 bytes). All seven tables were profiled for row counts and missing values. The full activity file was additionally checked for date/click ranges and orphan enrollment/resource keys.
+The seven OULAD CSV tables are `courses`, `assessments`, `vle`, `studentInfo`, `studentRegistration`, `studentAssessment`, and `studentVle`. All seven complete files are under `data/raw/`; `data/samples/sample_studentVle_10k.csv` remains available for quick pipeline testing. The complete activity file is 453,836,331 bytes. All seven tables were profiled for row counts and missing values. The full activity file was additionally checked for date/click ranges and orphan enrollment/resource keys.
 
 The files were inspected locally with PowerShell CSV parsing. Empty strings and the source missing-value marker `?` were counted as missing. Exact duplicate rows and candidate natural-key duplicates were counted separately. `OULAD.names` and the project notes supplied the source field meanings and expected reference counts. No source files were changed.
 
@@ -19,7 +19,7 @@ The files were inspected locally with PowerShell CSV parsing. Empty strings and 
 | `studentInfo.csv` | 32,593 | 12 | `imd_band`: 1,111 (`?`) | 0 | 0 (enrollment key) |
 | `studentRegistration.csv` | 32,593 | 5 | `date_registration`: 45 (`?`); `date_unregistration`: 22,521 (`?`) | 0 | 0 (enrollment key) |
 | `studentAssessment.csv` | 173,912 | 5 | `score`: 173 (`?`) | 0 | 0 (`id_assessment`, `id_student`) |
-| `studentVle.csv` (`data/samples/studentVle.csv`) | 10,655,280 | 6 | None | 787,170 repeated rows | 2,195,960 repeated proposed keys |
+| `studentVle.csv` (`data/raw/studentVle.csv`) | 10,655,280 | 6 | None | 787,170 repeated rows | 2,195,960 repeated proposed keys |
 
 All seven row counts agree with the reference counts recorded in `data/raw/OULAD.names`, including the locally available full `studentVle.csv`.
 
@@ -55,14 +55,14 @@ The repository frames the project as an education student-success and early-warn
 
 ## Handoff notes
 
-- **Aya / SSIS:** parse `?` to NULL; retain integer day offsets; preserve source files and log rejected conversions. Full `studentVle.csv` is needed for complete-volume profiling and load reconciliation.
+- **Aya / SSIS:** parse `?` to NULL; retain integer day offsets; preserve source files and log rejected conversions. Full-volume profiling confirmed 10,655,280 `studentVle` rows, no missing values or orphan enrollment/resource references, date range -25 to 269, and 39,605,099 total clicks. Review the 787,170 repeated full rows and 2,195,960 repeated proposed keys with the source grain before loading or deduplicating.
 - **Monzer / warehouse:** use the enrollment composite key for the enrollment fact and as the bridge grain. Keep assessment and activity facts at their own lower grains. Avoid storing `num_of_prev_attempts`, `studied_credits`, or `age_band` only in `DimStudent` keyed by `id_student`; they vary by enrollment. Align documentation to the actual SQL names `StudentAnalytics_DW`, `DimAssessment.date_due`, and `date_relative` in `stg.studentVle` / `FactStudentActivity`.
 - **Febronio / ML:** use `final_result` as the candidate outcome source, and observe the day-28 feature cutoff. Avoid treating missing scores as zero.
 - **Rovan / Power BI:** label enrollment counts distinctly from unique student counts; avoid double-counting enrollments when joining one-to-many assessment or activity facts.
 
 ## Limitations and next profiling pass
 
-This is a local-source audit of the files present in the project directory. The full `studentVle.csv` was available under `data/samples/` and its row count, missing values, date/click ranges, duplicate fingerprints, and enrollment/resource references were checked. Review the repeated activity rows with the source/ETL owner before imposing a unique constraint, aggregating, or deduplicating them. Confirm the large file remains excluded from Git.
+This is a local-source audit of the files present in the project directory. The full `studentVle.csv` under `data/raw/` was profiled for row count, missing values, date/click ranges, duplicate fingerprints, and enrollment/resource references. Review the repeated activity rows with the source/ETL owner before imposing a unique constraint, aggregating, or deduplicating them. The large file remains excluded from Git by the existing `.gitignore` rule.
 
 ## Source
 

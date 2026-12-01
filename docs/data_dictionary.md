@@ -20,7 +20,7 @@ These are warehouse aliases; the CSV headers remain `date`.
 
 ## File format, encoding, and SSIS sizing notes
 
-- **Encoding and delimiters (inspected CSVs):** The six complete CSV files under `data/raw/` use ASCII-compatible bytes without a BOM, comma `,` column delimiters, and double quotes `"` as text qualifiers around every field. Configure SSIS Flat File Connection Managers with UTF-8 (code page 65001), `,` delimiter, and `"` text qualifier, and convert literal `?` strings to `NULL` before numeric casting.
+- **Encoding and delimiters (inspected CSVs):** The seven complete CSV files under `data/raw/` use ASCII-compatible bytes without a BOM, comma `,` column delimiters, and double quotes `"` as text qualifiers around every field. Configure SSIS Flat File Connection Managers with UTF-8 (code page 65001), `,` delimiter, and `"` text qualifier, and convert literal `?` strings to `NULL` before numeric casting.
 - **Numeric precision note:** `assessments.weight` contains 14 non-integer decimal values in the inspected file despite being described as integer in `OULAD.names`; map it to `DECIMAL(5,2)` rather than `INT`. Non-missing `studentAssessment.score` values are whole integers in `0–100` (`DECIMAL(5,2)` or `INT` are both safe).
 - **Observed maximum string lengths (inspected CSVs):** `code_module` (3), `code_presentation` (5), `assessment_type` (4), `activity_type` (14), `gender` (1), `region` (20), `highest_education` (27), `imd_band` (7), `age_band` (5), `disability` (1), `final_result` (11). Leave comfortable SQL buffer lengths (e.g., `NVARCHAR(20)`–`NVARCHAR(100)`) in staging/dimension tables.
 
@@ -93,7 +93,7 @@ These are warehouse aliases; the CSV headers remain `date`.
 
 ## `studentVle.csv` — 10,655,280 rows, 6 columns
 
-The full file at `data/samples/studentVle.csv` was profiled locally. It has no observed missing values; `date` ranges from -25 to 269 and `sum_click` from 1 to 6,977 (total 39,605,099). No orphan enrollment or resource references were found. A streaming fingerprint scan found 787,170 repeated full rows and 2,195,960 repeated occurrences of the proposed five-column key. Review source grain before deduplicating or imposing uniqueness; repeated keys may have different `sum_click` values.
+The full file at `data/raw/studentVle.csv` was profiled locally. It has no observed missing values; `date` ranges from -25 to 269 and `sum_click` from 1 to 6,977 (total 39,605,099). No orphan enrollment or resource references were found. A streaming fingerprint scan found 787,170 repeated full rows and 2,195,960 repeated occurrences of the proposed five-column key. Review source grain before deduplicating or imposing uniqueness; repeated keys may have different `sum_click` values.
 
 | Column | Source type | Meaning | Quality / handling |
 |---|---|---|---|

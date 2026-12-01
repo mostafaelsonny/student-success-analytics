@@ -43,7 +43,7 @@ The project's database is `StudentAnalytics_DW`. SQL aliases differ from the CSV
 
 ## Join safety
 
-Assessment and activity tables are one-to-many from enrollment. Joining both raw child tables directly can multiply rows and inflate scores or click counts. Aggregate each fact to the desired reporting grain before combining them. The full studentVle file is not present in this checkout, and its local sample has repeated proposed interaction keys; validate the complete source and target fact grain with the ETL owner before adding uniqueness constraints.
+Assessment and activity tables are one-to-many from enrollment. Joining both raw child tables directly can multiply rows and inflate scores or click counts. Aggregate each fact to the desired reporting grain before combining them. The full `data/raw/studentVle.csv` file (10,655,280 rows) was profiled and contains 787,170 repeated full rows and 2,195,960 repeated proposed interaction keys. Validate the source aggregation rule and target fact grain with the ETL owner before adding uniqueness constraints or deduplicating.
 
 For `studentAssessment`, existence of `id_assessment` and `id_student` separately is not enough to prove the record belongs to the correct enrollment. Resolve the assessment to its module/presentation, then validate the full `(code_module, code_presentation, id_student)` enrollment key.
 

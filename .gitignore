@@ -4,7 +4,6 @@
 
 # Large Datasets (> 50MB) - GitHub 100MB Hard Limit
 data/raw/studentVle.csv
-data/samples/studentVle.csv
 *.csv.gz
 *.csv.zip
 *.parquet
