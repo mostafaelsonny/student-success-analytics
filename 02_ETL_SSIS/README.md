@@ -1,22 +1,23 @@
-# 🔄 02_ETL_SSIS (Aya)
+# 🔄 02_ETL_SSIS (Febronia Adel)
 
 ## 📌 المسار الفني والمسؤولة
-- **المهندسة المسؤولة:** آية (Aya)
+- **المهندسة المسؤولة:** فيبرونيا عادل (Febronia Adel)
 - **الدور:** مهندسة خطوط أنابيب البيانات و SSIS (SSIS & ETL Pipeline Engineer)
 - **لون التتبع في Trello:** 🟠 برتقالي (Orange)
 
 ---
 
 ## 🗂️ هيكل المجلد
-- `Packages/`: ملفات حزم الـ SSIS (.dtsx) وملف الـ Solution (`.sln`).
-- `Staging/`: سكربتات إنشاء جداول الـ Staging المؤقتة لتسريع الاستيراد.
-- `Config/`: قوالب إعدادات الاتصال ومعايير الـ Buffering.
-- `Documentation/`: دليل معمارية تدفق البيانات ونظام تسجيل الأخطاء (Logging).
+- `Packages/`: ملفات حزم الـ SSIS (`.dtsx`)، المشروع (`.dtproj`)، والـ Solution (`.sln`) بما في ذلك `Master_ETL_Orchestrator.dtsx`.
+- `Staging/`: سكربتات جداول الـ Staging (`01_create_staging_tables.sql`) وقوالب التفريغ الآمن (`03_truncate_staging_template.sql`).
+- `Config/`: قوالب إعدادات الاتصال، قواعد معالجة الـ Nulls (`DerivedColumn_NullRules.md`)، وجدول المراقبة `01_create_etl_log_table.sql`.
+- `ETL_Python_Fallback/`: أدوات التحقق المحلية لبيانات CSV وقواعد الـ Nulls وسكربتات الفحص المستقلة.
+- `Documentation/`: مصفوفة التحويل (`etl_mapping_matrix.md`) ودليل النشر (`README_ETL_Deployment.md`).
 
 ---
 
-## 🚀 قواعد هندسية صارمة لـ Aya:
-1. **استخدام Fast Load دائماً:** في وجهة OLE DB Destination عند تحميل `studentVle.csv`.
+## 🚀 قواعد هندسية صارمة لمسار الـ ETL:
+1. **استخدام Fast Load دائماً:** في وجهة OLE DB Destination عند تحميل `studentVle.csv` (`10,655,280` صف) مع تفعيل `Table lock`.
 2. **Buffer Tuning:** ضبط `DefaultBufferMaxRows = 100,000` و `DefaultBufferSize = 52,428,800` (50MB).
-3. **معالجة الـ Nulls:** استخدام Derived Column لتبديل أي Null في تاريخ التسجيل بقيم افتراضية لتفادي فشل الحزمة.
-4. **Idempotency:** التأكد من تفريغ جداول الـ Staging (TRUNCATE) قبل كل تشغيل لمنع تكرار البيانات.
+3. **معالجة الـ `"?"` و الـ Nulls:** استخدام Derived Column لتحويل `"?"` إلى `NULL` أو القيم المعتمدة لتفادي فشل التحويل الرقمي.
+4. **Idempotency:** تنفيذ `TRUNCATE TABLE stg.<table_name>` قبل كل تحميل لضمان عدم تكرار البيانات عند إعادة التشغيل.

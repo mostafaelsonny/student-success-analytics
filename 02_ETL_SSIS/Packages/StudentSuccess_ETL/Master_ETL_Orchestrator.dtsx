@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/SSIS"
+  DTS:refId="Package"
+  DTS:CreationDate="12/01/2026 04:30:00 AM"
+  DTS:CreatorName="Febronia Adel"
+  DTS:Description="BI-25: Master ETL Orchestrator executing idempotent staging truncation, core loads, and heavy ingestion with OnError logging"
+  DTS:DTSID="{A2500000-0000-0000-0000-000000000001}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Master_ETL_Orchestrator"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{A2500000-0000-0000-0000-000000000002}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SEQ_01_Truncate_Staging"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Step 1: Idempotent TRUNCATE TABLE pre-tasks (03_truncate_staging_template.sql)"
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000010}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:ObjectName="SEQ_01_Truncate_Staging">
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_01_Truncate_Staging\SQL_Truncate_All_Staging"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Truncates staging tables if present so rerun is 100% idempotent"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000011}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:ObjectName="SQL_Truncate_All_Staging">
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"
+              SQLTask:Connection="OLEDB_StudentAnalytics_DW.conmgr"
+              SQLTask:SqlStatementSource="IF OBJECT_ID('stg.courses','U') IS NOT NULL TRUNCATE TABLE stg.courses; IF OBJECT_ID('stg.assessments','U') IS NOT NULL TRUNCATE TABLE stg.assessments; IF OBJECT_ID('stg.vle','U') IS NOT NULL TRUNCATE TABLE stg.vle; IF OBJECT_ID('stg.studentInfo','U') IS NOT NULL TRUNCATE TABLE stg.studentInfo; IF OBJECT_ID('stg.studentRegistration','U') IS NOT NULL TRUNCATE TABLE stg.studentRegistration; IF OBJECT_ID('stg.studentAssessment','U') IS NOT NULL TRUNCATE TABLE stg.studentAssessment; IF OBJECT_ID('stg.studentVle','U') IS NOT NULL TRUNCATE TABLE stg.studentVle;" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+
+    <DTS:Executable
+      DTS:refId="Package\SEQ_02_Core_Staging_Loads"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Step 2 (BI-13): Core reference staging loads (requires Monzer staging DDL)"
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000020}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:ObjectName="SEQ_02_Core_Staging_Loads">
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_02_Core_Staging_Loads\EPT_Load_Courses"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000021}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_Courses">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_Courses.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_02_Core_Staging_Loads\EPT_Load_Assessments"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000022}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_Assessments">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_Assessments.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_02_Core_Staging_Loads\EPT_Load_Vle"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000023}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_Vle">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_Vle.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_02_Core_Staging_Loads\EPT_Load_StudentInfo"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000024}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_StudentInfo">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_StudentInfo.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+
+    <DTS:Executable
+      DTS:refId="Package\SEQ_03_Heavy_Staging_Loads"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Step 3 (BI-19): Registration, studentAssessment, and 10.65M studentVle fast load"
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000030}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:ObjectName="SEQ_03_Heavy_Staging_Loads">
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_03_Heavy_Staging_Loads\EPT_Load_StudentRegistration"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000031}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_StudentRegistration">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_StudentRegistration.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_03_Heavy_Staging_Loads\EPT_Load_StudentAssessment"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000032}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_StudentAssessment">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_StudentAssessment.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ_03_Heavy_Staging_Loads\EPT_Load_StudentVle"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000033}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:ObjectName="EPT_Load_StudentVle">
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>Load_StudentVle.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+  </DTS:Executables>
+
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_Truncate_To_Core]"
+      DTS:CreationName=""
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000040}"
+      DTS:From="Package\SEQ_01_Truncate_Staging"
+      DTS:ObjectName="Constraint_Truncate_To_Core"
+      DTS:To="Package\SEQ_02_Core_Staging_Loads" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint_Core_To_Heavy]"
+      DTS:CreationName=""
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000041}"
+      DTS:From="Package\SEQ_02_Core_Staging_Loads"
+      DTS:ObjectName="Constraint_Core_To_Heavy"
+      DTS:To="Package\SEQ_03_Heavy_Staging_Loads" />
+  </DTS:PrecedenceConstraints>
+
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{A2500000-0000-0000-0000-000000000050}"
+      DTS:EventID="0"
+      DTS:EventName="OnError">
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL_Log_Error"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Logs package/task errors into dbo.ETL_Log via dbo.sp_LogETLEvent"
+          DTS:DTSID="{A2500000-0000-0000-0000-000000000051}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:ObjectName="SQL_Log_Error">
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask"
+              SQLTask:Connection="OLEDB_StudentAnalytics_DW.conmgr"
+              SQLTask:SqlStatementSource="EXEC dbo.sp_LogETLEvent @PackageName='Master_ETL_Orchestrator', @EventType='ERROR', @ErrorCode=-1, @ErrorDescription='SSIS OnError triggered — inspect SSISDB/Event context';" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>
