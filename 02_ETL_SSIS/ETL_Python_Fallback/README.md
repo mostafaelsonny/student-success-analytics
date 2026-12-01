@@ -51,7 +51,7 @@ Connected ✓
 ============================
   dbo.DimCourse        :       22 rows
   dbo.DimAssessment    :      206 rows
-  dbo.DimVleResource   :   10,655 rows
+  dbo.DimVleResource   :    6,364 rows
   dbo.DimStudent       :   28,785 rows
 
 ✅ All dimensions loaded successfully!

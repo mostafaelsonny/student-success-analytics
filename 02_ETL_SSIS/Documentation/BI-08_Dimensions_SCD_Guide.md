@@ -40,7 +40,7 @@ dbo.Dim*  (جدول البُعد النهائي بـ Surrogate Key)
 
 ## 2. تفاصيل كل حزمة بُعد
 
-### 📦 SA_01_Load_DimCourse.dtsx
+### 📦 01_Load_DimCourse.dtsx
 
 **المصدر:** `data/raw/courses.csv`  
 **الجدول المستهدف:** `dbo.DimCourse`
@@ -50,7 +50,7 @@ dbo.Dim*  (جدول البُعد النهائي بـ Surrogate Key)
 | العمود الجديد | التعبير | الغرض |
 |--------------|---------|-------|
 | `presentation_year` | `(DT_I4)SUBSTRING(code_presentation,1,4)` | استخراج السنة من `code_presentation` (مثال: `2013J` → `2013`) |
-| `presentation_session` | `SUBSTRING(code_presentation,5,1)` | استخراج الفصل (`J`=January, `B`=February) |
+| `presentation_session` | `SUBSTRING(code_presentation,5,1)` | استخراج الفصل (`J`=October, `B`=February حسب `OULAD.names`) |
 
 **MERGE Logic:**
 ```sql
@@ -74,7 +74,7 @@ WHEN NOT MATCHED BY TARGET
 
 ---
 
-### 📦 SA_02_Load_DimAssessment.dtsx
+### 📦 02_Load_DimAssessment.dtsx
 
 **المصدر:** `data/raw/assessments.csv`  
 **الجدول المستهدف:** `dbo.DimAssessment`
@@ -91,7 +91,7 @@ WHEN NOT MATCHED BY TARGET
 
 ---
 
-### 📦 SA_03_Load_DimVleResource.dtsx
+### 📦 03_Load_DimVleResource.dtsx
 
 **المصدر:** `data/raw/vle.csv`  
 **الجدول المستهدف:** `dbo.DimVleResource`
@@ -107,7 +107,7 @@ WHEN NOT MATCHED BY TARGET
 
 ---
 
-### 📦 SA_04_Load_DimStudent.dtsx
+### 📦 04_Load_DimStudent.dtsx
 
 **المصدر:** `data/raw/studentInfo.csv`  
 **الجدول المستهدف:** `dbo.DimStudent`
@@ -116,11 +116,14 @@ WHEN NOT MATCHED BY TARGET
 
 | العمود | التعبير | الحالة |
 |--------|---------|--------|
-| `imd_band` | `TRIM(imd_band) == "?" ? NULL(DT_WSTR,50) : imd_band` | 1,111 صفاً تحتوي على `"?"` |
+| `imd_band` | `TRIM(imd_band) == "?" ? NULL(DT_WSTR,50) : TRIM(imd_band)` | 1,111 صفاً تحتوي على `"?"` |
 
-**إزالة التكرار (Sort Component):**
-- `studentInfo.csv` يحتوي على أكثر من تسجيل لنفس `id_student` (نفس الطالب في مادة/فصل مختلف).
-- يُستخدم **Sort** مع `EliminateDuplicates=true` على `id_student` قبل التحميل إلى `stg.DimStudent`.
+**إزالة التكرار (Sort Component) والتنبيه المعماري (`BI-06`):**
+- `studentInfo.csv` يمثل مستوى **التسجيل (`Enrollment`)** (`32,593` صف مقابل `28,785` طالباً فريداً).
+- يُستخدم **Sort** مع `EliminateDuplicates=true` على `id_student` لإخراج صف واحد لكل طالب بما يتوافق مع الفهرس الفريد `UX_DimStudent_Id`.
+- ⚠️ **تنبيه هام بالتنسيق مع منذر (وفق مخرجات `BI-06` في `docs/data_dictionary.md`):**
+  أثبت الفحص أن أعمدة **`num_of_prev_attempts`** (`1,474` اختلافاً)، **`studied_credits`** (`1,199` اختلافاً)، و **`age_band`** (`73` اختلافاً) **تتغير لكل تسجيل لنفس الطالب**.
+  لذلك، الاعتماد على `EliminateDuplicates` (`first occurrence wins`) هنا يحمل قيداً معروفاً؛ ويجب تخزين هذه السمات الثلاث على مستوى التسجيل داخل **`FactEnrollment`** (أو إعادة هيكلة `DimStudent` بالتنسيق مع منذر) لتجنب فقدان تاريخ المحاولات والساعات في الكورسات الأخرى.
 
 **MERGE Logic:** يعتمد على `id_student` كـ Business Key؛ يُحدِّث جميع حقول السجل عند وجود فرق.
 
@@ -128,15 +131,15 @@ WHEN NOT MATCHED BY TARGET
 
 ### 📦 00_Master_Load_Dimensions.dtsx
 
-حزمة رئيسية تُشغِّل الحزم الأربعة بالتسلسل:
+حزمة رئيسية تُشغِّل الحزم الأربعة بالتسلسل عبر `PrecedenceConstraints`:
 ```
-SA_01_Load_DimCourse
+01_Load_DimCourse
         ↓
-SA_02_Load_DimAssessment
+02_Load_DimAssessment
         ↓
-SA_03_Load_DimVleResource
+03_Load_DimVleResource
         ↓
-SA_04_Load_DimStudent
+04_Load_DimStudent
 ```
 
 ---
@@ -145,13 +148,13 @@ SA_04_Load_DimStudent
 
 | الملف | الوصف |
 |-------|-------|
-| `02_ETL_SSIS/Staging/02_create_dimension_staging_tables.sql` | إنشاء جداول `stg.DimCourse`, `stg.DimAssessment`, `stg.DimVleResource`, `stg.DimStudent` |
-| `02_ETL_SSIS/Packages/StudentSuccess_ETL/SA_01_Load_DimCourse.dtsx` | حزمة SSIS لتحميل `dbo.DimCourse` |
-| `02_ETL_SSIS/Packages/StudentSuccess_ETL/SA_02_Load_DimAssessment.dtsx` | حزمة SSIS لتحميل `dbo.DimAssessment` |
-| `02_ETL_SSIS/Packages/StudentSuccess_ETL/SA_03_Load_DimVleResource.dtsx` | حزمة SSIS لتحميل `dbo.DimVleResource` |
-| `02_ETL_SSIS/Packages/StudentSuccess_ETL/SA_04_Load_DimStudent.dtsx` | حزمة SSIS لتحميل `dbo.DimStudent` مع إزالة التكرار |
+| `02_ETL_SSIS/Staging/02_create_dimension_staging_tables.sql` | إنشاء جداول `stg.DimCourse`, `stg.DimAssessment`, `stg.DimVleResource`, `stg.DimStudent` (مسودة بانتظار اعتماد منذر) |
+| `02_ETL_SSIS/Packages/StudentSuccess_ETL/01_Load_DimCourse.dtsx` | حزمة SSIS لتحميل `dbo.DimCourse` |
+| `02_ETL_SSIS/Packages/StudentSuccess_ETL/02_Load_DimAssessment.dtsx` | حزمة SSIS لتحميل `dbo.DimAssessment` |
+| `02_ETL_SSIS/Packages/StudentSuccess_ETL/03_Load_DimVleResource.dtsx` | حزمة SSIS لتحميل `dbo.DimVleResource` |
+| `02_ETL_SSIS/Packages/StudentSuccess_ETL/04_Load_DimStudent.dtsx` | حزمة SSIS لتحميل `dbo.DimStudent` مع إزالة التكرار |
 | `02_ETL_SSIS/Packages/StudentSuccess_ETL/00_Master_Load_Dimensions.dtsx` | حزمة رئيسية تُنفِّذ الأربعة بالتسلسل |
-| `02_ETL_SSIS/ETL_Python_Fallback/load_dimensions_py.py` | سكريبت Python بديل (pyodbc + pandas) لتحميل الأبعاد مباشرةً |
+| `02_ETL_SSIS/ETL_Python_Fallback/load_dimensions_py.py` | سكريبت Python بديل (`pyodbc`) لتحميل الأبعاد مباشرةً |
 
 ---
 
@@ -161,20 +164,29 @@ SA_04_Load_DimStudent
 
 ```bash
 # تثبيت المتطلبات
-pip install pyodbc pandas
+pip install pyodbc
 
-# تشغيل السكريبت
+# تشغيل التحقق المحلي بدون SQL Server
+python 02_ETL_SSIS/ETL_Python_Fallback/load_dimensions_py.py --dry-run
+
+# تشغيل السكريبت على SQL Server
 python 02_ETL_SSIS/ETL_Python_Fallback/load_dimensions_py.py
 ```
 
 **المتطلبات:**
 - Python 3.8+
 - `pyodbc` مع ODBC Driver 17 for SQL Server
-- SQL Server يعمل على `localhost` أو تعديل `SERVER_INSTANCE` في السكريبت
+- SQL Server يعمل على `localhost` أو تمرير `--server <INSTANCE>`
 
 ---
 
 ## 5. خطوات التشغيل اليدوي (SSIS)
+
+> ⚠️ **تنبيه المسارات على الأجهزة الأخرى (`Project.params`):**
+> قبل التشغيل على جهاز القائد أو أي عضو آخر في الفريق، افتح `Project.params` (و`Config/connections.template.json`) واضبط:
+> - `RawDataDirectory` ليشير إلى مجلد `data\raw\` داخل مسار الريبو على جهازك.
+> - `DW_ConnectionString` ليشير إلى اسم سيرفر SQL الفعلي.
+> وافتح `StudentSuccess_ETL.sln` في **Visual Studio 2022 (SSIS Designer)** ثم نفّذ تجربة التحقق قبل استخدام `dtexec`.
 
 ### المتطلبات الأولية
 ```sql
@@ -191,7 +203,7 @@ CREATE DATABASE StudentAnalytics_DW;
 ### تشغيل الحزم
 ```powershell
 # تشغيل حزمة واحدة
-dtexec /File "02_ETL_SSIS\Packages\StudentSuccess_ETL\SA_01_Load_DimCourse.dtsx"
+dtexec /File "02_ETL_SSIS\Packages\StudentSuccess_ETL\01_Load_DimCourse.dtsx"
 
 # تشغيل الكل دفعة واحدة
 dtexec /File "02_ETL_SSIS\Packages\StudentSuccess_ETL\00_Master_Load_Dimensions.dtsx"

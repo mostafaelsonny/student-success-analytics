@@ -60,10 +60,10 @@
 | `gender` | 1 | `DT_WSTR (10)` | `TRIM(gender)` | `gender NVARCHAR(10) NULL` | `M` / `F` |
 | `region` | 20 | `DT_WSTR (100)` | `TRIM(region)` | `region NVARCHAR(100) NULL` | المنطقة |
 | `highest_education` | 27 | `DT_WSTR (100)` | `TRIM(highest_education)` | `highest_education NVARCHAR(100) NULL` | المؤهل |
-| `imd_band` | 7 | `DT_WSTR (50)` | `TRIM(imd_band) == "?" ? NULL(DT_WSTR,50) : TRIM(imd_band)` *(أو `"Unknown"` حسب قرار التيم)* | `imd_band NVARCHAR(50) NULL` | **1,111 صفاً بقيمة `"?"`** |
-| `age_band` | 5 | `DT_WSTR (50)` | `TRIM(age_band)` | `age_band NVARCHAR(50) NULL` | الفئة العمرية |
-| `num_of_prev_attempts` | 1 | `DT_I4` | — | `num_of_prev_attempts INT NOT NULL` | محاولات سابقة |
-| `studied_credits` | 3 | `DT_I4` | — | `studied_credits INT NOT NULL` | الساعات المعتمدة |
+| `imd_band` | 7 | `DT_WSTR (50)` | `TRIM(imd_band) == "?" ? NULL(DT_WSTR,50) : TRIM(imd_band)` | `imd_band NVARCHAR(50) NULL` | **1,111 صفاً بقيمة `"?"` (`NULL` حسب `BI-06`)** |
+| `age_band` | 5 | `DT_WSTR (50)` | `TRIM(age_band)` | `age_band NVARCHAR(50) NULL` | ⚠️ **يتغير في 73 حالة عبر التسجيلات (`FactEnrollment`)** |
+| `num_of_prev_attempts` | 1 | `DT_I4` | — | `num_of_prev_attempts INT NOT NULL` | ⚠️ **يتغير في 1,474 حالة عبر التسجيلات (`FactEnrollment`)** |
+| `studied_credits` | 3 | `DT_I4` | — | `studied_credits INT NOT NULL` | ⚠️ **يتغير في 1,199 حالة عبر التسجيلات (`FactEnrollment`)** |
 | `disability` | 1 | `DT_WSTR (10)` | `TRIM(disability)` | `disability NVARCHAR(10) NULL` | `Y` / `N` |
 | `final_result` | 11 | `DT_WSTR (50)` | `TRIM(final_result)` | `final_result NVARCHAR(50) NOT NULL` | يذهب لـ `FactEnrollment` |
 
@@ -74,7 +74,7 @@
 | `code_presentation` | 5 | `DT_WSTR (20)` | `TRIM(code_presentation)` | `code_presentation NVARCHAR(20) NOT NULL` | — |
 | `id_student` | 7 | `DT_I4` | — | `id_student INT NOT NULL` | — |
 | `date_registration` | 4 | `DT_WSTR (20)` *(بسبب `"?"`)* | `TRIM(date_registration) == "?" ? NULL(DT_I4) : (DT_I4)TRIM(date_registration)` | `date_registration INT NULL` | **45 صفاً بقيمة `"?"`** |
-| `date_unregistration` | 4 | `DT_WSTR (20)` *(بسبب `"?"`)* | `TRIM(date_unregistration) == "?" ? NULL(DT_I4) : (DT_I4)TRIM(date_unregistration)` | `date_unregistration INT NULL` | **22,521 صفاً بقيمة `"?"` (طالب مستمر لم ينسحب)** |
+| `date_unregistration` | 4 | `DT_WSTR (20)` *(بسبب `"?"`)* | `TRIM(date_unregistration) == "?" ? NULL(DT_I4) : (DT_I4)TRIM(date_unregistration)` | `date_unregistration INT NULL` | **22,521 صفاً بقيمة `"?"` (`93` حالة `Withdrawn` بدون تاريخ انسحاب — استخدم `final_result` للتمييز)** |
 
 ### 2.6 `studentAssessment.csv` ➔ `stg.studentAssessment` / `dbo.FactStudentAssessment`
 | العمود في CSV | أقصى طول مُلاحظ | نوع Flat File (SSIS) | التحويل (Derived Column / Rule) | العمود والنوع في SQL Server | ملاحظات |
@@ -83,7 +83,7 @@
 | `id_student` | 7 | `DT_I4` | — | `id_student INT NOT NULL` | — |
 | `date_submitted` | 3 | `DT_I4` | — | `date_submitted INT NOT NULL` | يوم التسليم النسبي |
 | `is_banked` | 1 | `DT_BOOL` أو `DT_UI1` | `(DT_BOOL)(is_banked == "1")` | `is_banked BIT NOT NULL` | — |
-| `score` | 3 | `DT_WSTR (20)` *(بسبب `"?"`)* | **⏳ بانتظار اعتماد إبراهيم ومنذر:** `NULL(DT_NUMERIC,5,2)` أم `0`؟ | `score DECIMAL(5,2) NULL` | **173 صفاً بقيمة `"?"`** |
+| `score` | 3 | `DT_WSTR (20)` *(بسبب `"?"`)* | `TRIM(score) == "?" \|\| TRIM(score) == "" ? NULL(DT_NUMERIC,5,2) : (DT_NUMERIC,5,2)TRIM(score)` | `score DECIMAL(5,2) NULL` | ✅ **مُعتمد من `BI-06`: 173 قيمة `"?"` تُحول لـ `NULL` وليس `0`** |
 
 ### 2.7 `studentVle.csv` ➔ `stg.studentVle` (موجود في `01_create_staging_tables.sql`)
 | العمود في CSV | أقصى طول مُلاحظ | نوع Flat File (SSIS) | التحويل (Derived Column / Rule) | العمود والنوع في SQL Server | ملاحظات |
@@ -92,18 +92,20 @@
 | `code_presentation` | 5 | `DT_WSTR (20)` | `TRIM(code_presentation)` | `code_presentation NVARCHAR(20) NOT NULL` | — |
 | `id_student` | 7 | `DT_I4` | — | `id_student INT NOT NULL` | — |
 | `id_site` | 6 | `DT_I4` | — | `id_site INT NOT NULL` | — |
-| `date` | 3 | `DT_I4` | **تعيين اسم العمود إلى `date_relative`** | `date_relative INT NOT NULL` | ⚠️ اختلاف اسم العمود بين CSV (`date`) وSQL (`date_relative`) |
-| `sum_click` | 2 *(في العينة)* | `DT_I4` | — | `sum_click INT NOT NULL` | Fast Load + Table Lock + 50MB Buffer |
+| `date` | 3 | `DT_I4` | **تعيين اسم العمود إلى `date_relative`** | `date_relative INT NOT NULL` | ⚠️ اختلاف اسم العمود بين CSV (`date`) وSQL (`date_relative`)؛ المدى من `-25` إلى `269` |
+| `sum_click` | 4 *(الكامل: 1–6,977)* | `DT_I4` | — | `sum_click INT NOT NULL` | **⛔ ممنوع عمل Deduplication** لـ `787,170` صف مكرر حفاظاً على إجمالي النقرات (`39,605,099`) |
 
 ---
 
-## 3. نقاط التوافق المعلّقة مع باقي الفريق (Pending Team Sign-Offs)
+## 3. حالة التوافق مع باقي الفريق (بعد دمج `BI-06` في `develop`)
 
-1. **اعتماد جداول Staging مع منذر (Monzer — SQL & DW):**
-   - `01_create_staging_tables.sql` يحتوي حالياً على `stg.studentVle` و`stg.studentRegistration` فقط.
-   - مطلوب من منذر إنشاء `stg.courses`, `stg.assessments`, `stg.vle`, `stg.studentInfo`, `stg.studentAssessment` (أو اعتماد جداول `stg.Dim*` المقترحة في `02_create_dimension_staging_tables.sql`) قبل تشغيل **BI-13**.
+1. **✅ تم الحسم من إبراهيم (`BI-06` المدمج في `docs/data_dictionary.md` و`docs/data_profiling_report.md`):**
+   - تحويل كافة قيم `"?"` إلى **`NULL`** بما فيها `studentAssessment.score` (*"Avoid treating missing scores as zero"*).
+   - توثيق `assessments.weight` كـ `DECIMAL(5,2)` بسبب وجود `14` قيمة عشرية.
+   - عدم حذف أي تكرارات في `studentVle.csv` (`10,655,280` صف، `39,605,099` نقرة).
+2. **⏳ المعلّق مع منذر (Monzer — SQL & DW):**
+   - إنشاء جداول `stg.courses`, `stg.assessments`, `stg.vle`, `stg.studentInfo`, `stg.studentAssessment` (أو اعتماد `stg.Dim*` في `02_create_dimension_staging_tables.sql`) قبل تشغيل **BI-13**.
+   - تأكيد معالجة السمات الثلاث المتغيرة لكل تسجيل (`num_of_prev_attempts`, `studied_credits`, `age_band`) في `FactEnrollment` بدلاً من الاكتفاء بصف واحد في `DimStudent`.
    - تأكيد **Connection String** الفعلي لـ SQL Server (حالياً القيمة الافتراضية `Data Source=localhost`).
-2. **اعتماد قاعدة `score = "?"` مع إبراهيم (Data Dictionary) ومنذر:**
-   - في `FactStudentAssessment` (`03_create_facts.sql`) العمود معرف كـ `DECIMAL(5,2) NULL`، بينما تشير مسودة القواعد إلى استبدال `"?"` بالرقم `0`. مطلوب حسم القرار قبل **BI-25** حتى لا تتأثر متوسطات الدرجات في Power BI.
-3. **اعتماد خطة الـ Mapping من مصطفى (Team Leader):**
-   - مراجعة هذه الوثيقة واعتمادها لإغلاق **BI-08** رسمياً.
+3. **⏳ المعلّق مع مصطفى (Team Leader):**
+   - مراجعة واعتماد هذه المصفوفة وتحديثات حزم SSIS لإغلاق **BI-08**.

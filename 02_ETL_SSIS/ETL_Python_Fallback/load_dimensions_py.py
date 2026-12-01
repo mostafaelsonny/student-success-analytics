@@ -6,8 +6,8 @@ Module: 02_ETL_SSIS/ETL_Python_Fallback
 Author: Febronia (SSIS & ETL Pipeline Engineer)
 
 Usage:
-    pip install pyodbc pandas
-    python load_dimensions_py.py [--server SERVERNAME]
+    pip install pyodbc
+    python load_dimensions_py.py [--server SERVERNAME] [--dry-run]
 
 Description:
     Loads dimension tables into StudentAnalytics_DW using the
@@ -23,8 +23,7 @@ import sys
 try:
     import pyodbc
 except ImportError:
-    print("ERROR: pyodbc not installed. Run: pip install pyodbc")
-    sys.exit(1)
+    pyodbc = None
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 RAW_DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw")
@@ -180,11 +179,11 @@ def load_dimension(cursor, conn, csv_path, stg_table, insert_sql, transform_fn, 
 # ─── Transform functions ──────────────────────────────────────────────────────
 
 def transform_course(r):
-    code_pres = r["code_presentation"].strip().strip('"')
-    yr   = int(code_pres[:4]) if len(code_pres) >= 4 else None
-    sess = code_pres[4:5]     if len(code_pres) >= 5 else None
+    code_pres = null_or(r["code_presentation"])
+    yr   = int(code_pres[:4]) if code_pres and len(code_pres) >= 4 else None
+    sess = code_pres[4:5]     if code_pres and len(code_pres) >= 5 else None
     length = null_or(r["module_presentation_length"], int)
-    return (r["code_module"].strip().strip('"'),
+    return (null_or(r["code_module"]),
             code_pres,
             length,
             yr,
@@ -199,12 +198,12 @@ VALUES (?,?,?,?,?)
 
 def transform_assessment(r):
     return (
-        int(r["id_assessment"]),
-        r["code_module"].strip().strip('"'),
-        r["code_presentation"].strip().strip('"'),
-        r["assessment_type"].strip().strip('"'),
+        null_or(r["id_assessment"], int),
+        null_or(r["code_module"]),
+        null_or(r["code_presentation"]),
+        null_or(r["assessment_type"]),
         null_or(r["date"], int),
-        float(r["weight"]),
+        null_or(r["weight"], float),
     )
 
 INSERT_DimAssessment = """
@@ -216,10 +215,10 @@ VALUES (?,?,?,?,?,?)
 
 def transform_vle(r):
     return (
-        int(r["id_site"]),
-        r["code_module"].strip().strip('"'),
-        r["code_presentation"].strip().strip('"'),
-        r["activity_type"].strip().strip('"'),
+        null_or(r["id_site"], int),
+        null_or(r["code_module"]),
+        null_or(r["code_presentation"]),
+        null_or(r["activity_type"]),
         null_or(r["week_from"], int),
         null_or(r["week_to"], int),
     )
@@ -232,16 +231,19 @@ VALUES (?,?,?,?,?,?)
 
 
 def transform_student(r):
+    # Note (BI-06 grain alignment): num_of_prev_attempts (1,474 diffs), studied_credits (1,199 diffs),
+    # and age_band (73 diffs) vary across enrollments for repeated id_student values.
+    # Coordinate with Monzer to keep enrollment-varying attributes on FactEnrollment.
     return (
-        int(r["id_student"]),
-        r["gender"].strip().strip('"') or None,
-        r["region"].strip().strip('"') or None,
-        r["highest_education"].strip().strip('"') or None,
+        null_or(r["id_student"], int),
+        null_or(r["gender"]),
+        null_or(r["region"]),
+        null_or(r["highest_education"]),
         null_or(r["imd_band"]),
-        r["age_band"].strip().strip('"') or None,
-        int(r["num_of_prev_attempts"]),
-        int(r["studied_credits"]),
-        r["disability"].strip().strip('"') or None,
+        null_or(r["age_band"]),
+        null_or(r["num_of_prev_attempts"], int),
+        null_or(r["studied_credits"], int),
+        null_or(r["disability"]),
     )
 
 INSERT_DimStudent = """
@@ -254,34 +256,29 @@ VALUES (?,?,?,?,?,?,?,?,?)
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
 
+def extract_and_transform(csv_path, stg_table, transform_fn):
+    rows = []
+    with open(csv_path, newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        seen = set()
+        for raw in reader:
+            row = transform_fn(raw)
+            if row is not None:
+                key = row[0]
+                if stg_table == "stg.DimStudent":
+                    # deduplicate on id_student (first occurrence wins)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                rows.append(row)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description="Load dimension tables into StudentAnalytics_DW")
     parser.add_argument("--server", default=DEFAULT_SERVER, help="SQL Server instance name")
+    parser.add_argument("--dry-run", action="store_true", help="Validate CSV transforms locally without SQL Server")
     args = parser.parse_args()
-
-    conn_str = (
-        f"Driver={{{DRIVER}}};"
-        f"Server={args.server};"
-        f"Database={DATABASE};"
-        f"Trusted_Connection=Yes;"
-    )
-
-    print(f"Connecting to: {args.server}\\{DATABASE} ...")
-    try:
-        conn = pyodbc.connect(conn_str, autocommit=False, timeout=10)
-    except pyodbc.Error as e:
-        print(f"\nERROR: Cannot connect to SQL Server.")
-        print(f"  Server   : {args.server}")
-        print(f"  Database : {DATABASE}")
-        print(f"  Detail   : {e}")
-        print("\nTips:")
-        print("  - Try --server .\\SQLEXPRESS  (for SQL Server Express)")
-        print("  - Ensure SQL Server is running (services.msc)")
-        print("  - Enable TCP/IP in SQL Server Configuration Manager")
-        sys.exit(1)
-
-    cursor = conn.cursor()
-    print("Connected ✓\n")
 
     tasks = [
         {
@@ -317,6 +314,44 @@ def main():
             "merge": MERGE_DimStudent,
         },
     ]
+
+    if args.dry_run:
+        print("=" * 60)
+        print("  DRY-RUN — Validating CSV Transforms Locally")
+        print("=" * 60)
+        for t in tasks:
+            rows = extract_and_transform(t["csv"], t["stg"], t["transform"])
+            print(f"  [OK] {t['name']:<18} transformed rows = {len(rows):,}")
+        print("\n✅ Dry-run validation passed!")
+        return
+
+    if pyodbc is None:
+        print("ERROR: pyodbc not installed. Run: pip install pyodbc")
+        sys.exit(1)
+
+    conn_str = (
+        f"Driver={{{DRIVER}}};"
+        f"Server={args.server};"
+        f"Database={DATABASE};"
+        f"Trusted_Connection=Yes;"
+    )
+
+    print(f"Connecting to: {args.server}\\{DATABASE} ...")
+    try:
+        conn = pyodbc.connect(conn_str, autocommit=False, timeout=10)
+    except pyodbc.Error as e:
+        print(f"\nERROR: Cannot connect to SQL Server.")
+        print(f"  Server   : {args.server}")
+        print(f"  Database : {DATABASE}")
+        print(f"  Detail   : {e}")
+        print("\nTips:")
+        print("  - Try --server .\\SQLEXPRESS  (for SQL Server Express)")
+        print("  - Ensure SQL Server is running (services.msc)")
+        print("  - Enable TCP/IP in SQL Server Configuration Manager")
+        sys.exit(1)
+
+    cursor = conn.cursor()
+    print("Connected ✓\n")
 
     for t in tasks:
         load_dimension(

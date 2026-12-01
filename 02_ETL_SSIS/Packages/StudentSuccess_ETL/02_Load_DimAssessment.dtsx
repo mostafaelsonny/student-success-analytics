@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 1:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{D2000000-0000-0000-0002-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="02_Load_DimAssessment" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D2000000-0000-0000-0002-0000000000099}">
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 1:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{D2000000-0000-0000-0002-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="02_Load_DimAssessment" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D2000000-0000-0000-0002-000000000099}">
   <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
   <ns0:Variables />
   <ns0:Executables>
-    <ns0:Executable ns0:refId="Package\SQL_Truncate_Staging" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Truncate staging table for idempotency" ns0:DTSID="{D2000000-0000-0000-0002-0000000000011}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Truncate_Staging" ns0:ThreadHint="0">
+    <ns0:Executable ns0:refId="Package\SQL_Truncate_Staging" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Truncate staging table for idempotency" ns0:DTSID="{D2000000-0000-0000-0002-000000000011}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Truncate_Staging" ns0:ThreadHint="0">
       <ns0:Variables />
       <ns0:ObjectData>
         <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="TRUNCATE TABLE [stg].[DimAssessment];" />
       </ns0:ObjectData>
     </ns0:Executable>
-    <ns0:Executable ns0:refId="Package\DFT_Load" ns0:CreationName="Microsoft.Pipeline" ns0:Description="Extract CSV, clean '?' nulls, and Fast Load into staging" ns0:DTSID="{D2000000-0000-0000-0002-0000000000012}" ns0:ExecutableType="Microsoft.Pipeline" ns0:LocaleID="-1" ns0:ObjectName="DFT_Load" ns0:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+    <ns0:Executable ns0:refId="Package\DFT_Load" ns0:CreationName="Microsoft.Pipeline" ns0:Description="Extract CSV, clean '?' nulls, and Fast Load into staging" ns0:DTSID="{D2000000-0000-0000-0002-000000000012}" ns0:ExecutableType="Microsoft.Pipeline" ns0:LocaleID="-1" ns0:ObjectName="DFT_Load" ns0:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <ns0:Variables />
       <ns0:ObjectData>
         <pipeline defaultBufferMaxRows="100000" defaultBufferSize="52428800" version="1">
@@ -131,7 +131,7 @@
         </pipeline>
       </ns0:ObjectData>
     </ns0:Executable>
-    <ns0:Executable ns0:refId="Package\SQL_Merge_Type1_SCD" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Type 1 SCD MERGE into Dimension table (generates Surrogate Keys)" ns0:DTSID="{D2000000-0000-0000-0002-0000000000013}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Merge_Type1_SCD" ns0:ThreadHint="0">
+    <ns0:Executable ns0:refId="Package\SQL_Merge_Type1_SCD" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Type 1 SCD MERGE into Dimension table (generates Surrogate Keys)" ns0:DTSID="{D2000000-0000-0000-0002-000000000013}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Merge_Type1_SCD" ns0:ThreadHint="0">
       <ns0:Variables />
       <ns0:ObjectData>
         <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="MERGE dbo.DimAssessment AS target USING stg.DimAssessment AS source   ON target.id_assessment = source.id_assessment WHEN MATCHED AND (     target.code_module &lt;&gt; source.code_module     OR target.code_presentation &lt;&gt; source.code_presentation     OR target.assessment_type &lt;&gt; source.assessment_type     OR ISNULL(target.date_due, -9999) &lt;&gt; ISNULL(source.date_due, -9999)     OR target.weight &lt;&gt; source.weight ) THEN     UPDATE SET         target.code_module = source.code_module,         target.code_presentation = source.code_presentation,         target.assessment_type = source.assessment_type,         target.date_due = source.date_due,         target.weight = source.weight WHEN NOT MATCHED BY TARGET THEN     INSERT (id_assessment, code_module, code_presentation, assessment_type, date_due, weight)     VALUES (source.id_assessment, source.code_module, source.code_presentation, source.assessment_type, source.date_due, source.weight);" />
@@ -139,7 +139,7 @@
     </ns0:Executable>
   </ns0:Executables>
   <ns0:PrecedenceConstraints>
-    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Trunc_To_DFT]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0002-0000000000021}" ns0:From="Package\SQL_Truncate_Staging" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Trunc_To_DFT" ns0:To="Package\DFT_Load" />
-    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_DFT_To_Merge]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0002-0000000000022}" ns0:From="Package\DFT_Load" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_DFT_To_Merge" ns0:To="Package\SQL_Merge_Type1_SCD" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Trunc_To_DFT]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0002-000000000021}" ns0:From="Package\SQL_Truncate_Staging" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Trunc_To_DFT" ns0:To="Package\DFT_Load" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_DFT_To_Merge]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0002-000000000022}" ns0:From="Package\DFT_Load" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_DFT_To_Merge" ns0:To="Package\SQL_Merge_Type1_SCD" />
   </ns0:PrecedenceConstraints>
 </ns0:Executable>
