@@ -159,7 +159,7 @@ def main() -> int:
     print(f"[PASS] studentRegistration.csv rows={sr:,}  reg_null={rn}  unreg_null={un}")
 
     sa, scn = validate_student_assessment()
-    print(f"[PASS] studentAssessment.csv   rows={sa:,}  score_null={scn} (pending rule: NULL vs 0)")
+    print(f"[PASS] studentAssessment.csv   rows={sa:,}  score_null={scn} (confirmed BI-06 rule: '?' -> NULL)")
 
     sv = validate_sample_vle()
     print(f"[PASS] sample_studentVle_10k   rows={sv:,}")
