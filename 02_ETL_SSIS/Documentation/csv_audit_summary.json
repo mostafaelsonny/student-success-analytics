@@ -1,0 +1,219 @@
+{
+  "csv_audit": {
+    "courses.csv": {
+      "exists": true,
+      "path": "data/raw/courses.csv",
+      "rows": 22,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "module_presentation_length"
+      ],
+      "question_mark_counts": {},
+      "empty_counts": {},
+      "max_lengths": {
+        "code_module": 3,
+        "code_presentation": 5,
+        "module_presentation_length": 3
+      }
+    },
+    "assessments.csv": {
+      "exists": true,
+      "path": "data/raw/assessments.csv",
+      "rows": 206,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_assessment",
+        "assessment_type",
+        "date",
+        "weight"
+      ],
+      "question_mark_counts": {
+        "date": 11
+      },
+      "empty_counts": {},
+      "max_lengths": {
+        "code_module": 3,
+        "code_presentation": 5,
+        "id_assessment": 5,
+        "assessment_type": 4,
+        "date": 3,
+        "weight": 4
+      }
+    },
+    "vle.csv": {
+      "exists": true,
+      "path": "data/raw/vle.csv",
+      "rows": 6364,
+      "columns": [
+        "id_site",
+        "code_module",
+        "code_presentation",
+        "activity_type",
+        "week_from",
+        "week_to"
+      ],
+      "question_mark_counts": {
+        "week_from": 5243,
+        "week_to": 5243
+      },
+      "empty_counts": {},
+      "max_lengths": {
+        "id_site": 7,
+        "code_module": 3,
+        "code_presentation": 5,
+        "activity_type": 14,
+        "week_from": 2,
+        "week_to": 2
+      }
+    },
+    "studentInfo.csv": {
+      "exists": true,
+      "path": "data/raw/studentInfo.csv",
+      "rows": 32593,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "gender",
+        "region",
+        "highest_education",
+        "imd_band",
+        "age_band",
+        "num_of_prev_attempts",
+        "studied_credits",
+        "disability",
+        "final_result"
+      ],
+      "question_mark_counts": {
+        "imd_band": 1111
+      },
+      "empty_counts": {},
+      "max_lengths": {
+        "code_module": 3,
+        "code_presentation": 5,
+        "id_student": 7,
+        "gender": 1,
+        "region": 20,
+        "highest_education": 27,
+        "imd_band": 7,
+        "age_band": 5,
+        "num_of_prev_attempts": 1,
+        "studied_credits": 3,
+        "disability": 1,
+        "final_result": 11
+      }
+    },
+    "studentRegistration.csv": {
+      "exists": true,
+      "path": "data/raw/studentRegistration.csv",
+      "rows": 32593,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "date_registration",
+        "date_unregistration"
+      ],
+      "question_mark_counts": {
+        "date_registration": 45,
+        "date_unregistration": 22521
+      },
+      "empty_counts": {},
+      "max_lengths": {
+        "code_module": 3,
+        "code_presentation": 5,
+        "id_student": 7,
+        "date_registration": 4,
+        "date_unregistration": 4
+      }
+    },
+    "studentAssessment.csv": {
+      "exists": true,
+      "path": "data/raw/studentAssessment.csv",
+      "rows": 173912,
+      "columns": [
+        "id_assessment",
+        "id_student",
+        "date_submitted",
+        "is_banked",
+        "score"
+      ],
+      "question_mark_counts": {
+        "score": 173
+      },
+      "empty_counts": {},
+      "max_lengths": {
+        "id_assessment": 5,
+        "id_student": 7,
+        "date_submitted": 3,
+        "is_banked": 1,
+        "score": 3
+      }
+    },
+    "sample_studentVle_10k.csv": {
+      "exists": true,
+      "path": "data/samples/sample_studentVle_10k.csv",
+      "rows": 10000,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "id_student",
+        "id_site",
+        "date",
+        "sum_click"
+      ],
+      "question_mark_counts": {},
+      "empty_counts": {},
+      "max_lengths": {
+        "code_module": 3,
+        "code_presentation": 5,
+        "id_student": 7,
+        "id_site": 6,
+        "date": 3,
+        "sum_click": 2
+      }
+    }
+  },
+  "full_studentVle_present": false,
+  "ssis_config_xml_check": {
+    "FF_Assessments.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_Courses.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_StudentAssessment.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_StudentInfo.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_StudentRegistration.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_StudentVle.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "FF_Vle.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "OLEDB_StudentAnalytics_DW.conmgr": {
+      "exists": true,
+      "valid_xml": true
+    },
+    "Project.params": {
+      "exists": true,
+      "valid_xml": true
+    }
+  },
+  "all_passed": true
+}

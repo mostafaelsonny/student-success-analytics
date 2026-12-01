@@ -27,3 +27,10 @@
 > **ملاحظة مهمة للخطوات القادمة (BI-08 / BI-13):**
 > في مرحلة Data Flow، نستخدم **Derived Column** لتحويل `"?"` إلى `NULL` قبل الإدخال في SQL Server، مثلاً:
 > `TRIM(date_registration) == "?" ? NULL(DT_I4) : (DT_I4)date_registration`
+
+---
+
+## 3. نقاط الاعتماد على باقي الفريق (Team Dependencies)
+- **`OLEDB_StudentAnalytics_DW.conmgr` و `Project.params`:** يحتويان حالياً على قيمة افتراضية `Data Source=localhost`. يجب تحديث اسم السيرفر/الـ Instance بالاتفاق مع **منذر (Monzer)** بمجرد جاهزية قاعدة البيانات الفعلية.
+- **التحقق التفاعلي في Visual Studio 2022:** الحزم المولدة برمجياً (`.dtsx`) يلزم فتحها وتشغيلها داخل مصمم SSIS في Visual Studio 2022 للتحقق من بيانات الاتصال الفعلية.
+- **البيانات الضخمة (`studentVle.csv`):** تم ربط `FF_StudentVle` مؤقتاً بعينة التطوير (`data/samples/sample_studentVle_10k.csv`) لأن الملف الكامل (10.65M صف) يُضاف محلياً وقت تشغيل BI-19.
