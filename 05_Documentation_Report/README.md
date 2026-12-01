@@ -8,9 +8,9 @@
 ---
 
 ## 🗂️ هيكل المجلد
-- `Data_Dictionary/`: قاموس البيانات الكامل ومواصفات كل عمود وشواذه.
+- `Data_Dictionary/`: يحتوي على مرجع إلى قاموس البيانات المعتمد في [`docs/data_dictionary.md`](../docs/data_dictionary.md)، لتجنب الاحتفاظ بنسختين مختلفتين.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
-- `Report_Drafts/`: مسودات التقرير الأكاديمي الشامل وفصوله بصيغة Word و PDF.
+- مسودة التقرير الفني الحالية في [`docs/technical_documentation_draft.md`](../docs/technical_documentation_draft.md)، وتقرير الفحص في [`docs/data_profiling_report.md`](../docs/data_profiling_report.md). هذا هو مسار المسودات المعتمد حاليًا.
 
 ---
 

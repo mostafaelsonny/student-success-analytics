@@ -2,9 +2,25 @@
 
 This dictionary covers all 43 source columns across the seven OULAD tables. “Type” describes the source meaning/type from `OULAD.names`; CSV parsers commonly read every field as text, so ETL should cast only after handling `?` as NULL. Day fields are relative to the start of a module presentation, not calendar dates.
 
+## Student attributes and enrollment grain
+
+`studentInfo` has one row per enrollment, not one row per person. In repeated `id_student` records checked for this project, `num_of_prev_attempts` varied in 1,474 cases, `studied_credits` in 1,199, and `age_band` in 73. These are enrollment-level attributes in this dataset and must not be stored as one fixed value per `id_student`. `gender`, `region`, `highest_education`, `imd_band`, and `disability` were consistent across repeated student records in the checked files. Treat this as an observed property of this dataset, not a general guarantee for future data.
+
+For the warehouse, keep the stable person attributes in `DimStudent`; store `num_of_prev_attempts`, `studied_credits`, and `age_band` on `FactEnrollment` or another table whose grain is the enrollment. This avoids the conflict with `UX_DimStudent_Id`, which permits only one dimension row per student. Confirm the final warehouse design with its owner before changing SQL DDL.
+
+## Warehouse naming alignment
+
+| OULAD source | Project warehouse name | Location / note |
+|---|---|---|
+| Database | `StudentAnalytics_DW` | Database name used in the project's SQL and SSIS scripts. |
+| `assessments.date` | `date_due` | Column in `dbo.DimAssessment`; source day offset is preserved as the due-date offset. |
+| `studentVle.date` | `date_relative` | Column in `stg.studentVle` and `dbo.FactStudentActivity`; source day offset. |
+
+These are warehouse aliases; the CSV headers remain `date`.
+
 ## File format, encoding, and SSIS sizing notes
 
-- **Encoding and delimiters (inspected CSVs):** All six complete CSV files and the 10k `studentVle` sample use pure ASCII / UTF-8 without a BOM (0 non-ASCII bytes observed), comma `,` column delimiters, and double quotes `"` as text qualifiers around every field. Configure SSIS Flat File Connection Managers with UTF-8/ASCII code page, `,` delimiter, and `"` text qualifier, and convert literal `?` strings to `NULL` before numeric casting.
+- **Encoding and delimiters (inspected CSVs):** The six complete CSV files under `data/raw/` use ASCII-compatible bytes without a BOM, comma `,` column delimiters, and double quotes `"` as text qualifiers around every field. Configure SSIS Flat File Connection Managers with UTF-8 (code page 65001), `,` delimiter, and `"` text qualifier, and convert literal `?` strings to `NULL` before numeric casting.
 - **Numeric precision note:** `assessments.weight` contains 14 non-integer decimal values in the inspected file despite being described as integer in `OULAD.names`; map it to `DECIMAL(5,2)` rather than `INT`. Non-missing `studentAssessment.score` values are whole integers in `0–100` (`DECIMAL(5,2)` or `INT` are both safe).
 - **Observed maximum string lengths (inspected CSVs):** `code_module` (3), `code_presentation` (5), `assessment_type` (4), `activity_type` (14), `gender` (1), `region` (20), `highest_education` (27), `imd_band` (7), `age_band` (5), `disability` (1), `final_result` (11). Leave comfortable SQL buffer lengths (e.g., `NVARCHAR(20)`–`NVARCHAR(100)`) in staging/dimension tables.
 
@@ -75,9 +91,9 @@ This dictionary covers all 43 source columns across the seven OULAD tables. “T
 | `is_banked` | Integer flag | Indicates a result carried over from a previous presentation. | Required; source flag (0/1). |
 | `score` | Numeric / points | Assessment score, on a 0–100 scale. | 173 `?`; observed nonmissing range 0–100. Missing is not zero. |
 
-## `studentVle.csv` — 10,655,280 reference rows, 6 columns
+## `studentVle.csv` — 10,655,280 rows, 6 columns
 
-The row count is the reference count in `OULAD.names`, not a locally verified complete-file count in this project checkout. The local sample has 10,000 rows.
+The full file at `data/samples/studentVle.csv` was profiled locally. It has no observed missing values; `date` ranges from -25 to 269 and `sum_click` from 1 to 6,977 (total 39,605,099). No orphan enrollment or resource references were found. A streaming fingerprint scan found 787,170 repeated full rows and 2,195,960 repeated occurrences of the proposed five-column key. Review source grain before deduplicating or imposing uniqueness; repeated keys may have different `sum_click` values.
 
 | Column | Source type | Meaning | Quality / handling |
 |---|---|---|---|
@@ -98,6 +114,6 @@ The row count is the reference count in `OULAD.names`, not a locally verified co
 | `studentInfo` | `(code_module, code_presentation, id_student)` — one enrollment |
 | `studentRegistration` | `(code_module, code_presentation, id_student)` — one enrollment |
 | `studentAssessment` | `(id_assessment, id_student)` — one student-assessment record |
-| `studentVle` | Source fields identify student, module presentation, site, and day; sample repeats this proposed key. Profile the complete source before imposing uniqueness. |
+| `studentVle` | Source fields identify student, module presentation, site, and day; full profiling found repeated keys. Review source grain before imposing uniqueness. |
 
 See [relationship map](relationships.md) and [profiling report](data_profiling_report.md) for joins, measured missingness, and limitations.

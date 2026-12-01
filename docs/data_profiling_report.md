@@ -5,7 +5,7 @@
 
 ## Scope and evidence
 
-The seven OULAD CSV tables are `courses`, `assessments`, `vle`, `studentInfo`, `studentRegistration`, `studentAssessment`, and `studentVle`. The checked-out project contains the first six complete CSVs and `data/samples/sample_studentVle_10k.csv`; it does **not** contain `data/raw/studentVle.csv`. Therefore, counts and quality results below are complete for six tables and sample-only for studentVle. Do not treat the sample's measurements as full-table measurements.
+The seven OULAD CSV tables are `courses`, `assessments`, `vle`, `studentInfo`, `studentRegistration`, `studentAssessment`, and `studentVle`. The six tables other than `studentVle` are under `data/raw/`. The complete activity file is available at `data/samples/studentVle.csv` (453,836,331 bytes). All seven tables were profiled for row counts and missing values. The full activity file was additionally checked for date/click ranges and orphan enrollment/resource keys.
 
 The files were inspected locally with PowerShell CSV parsing. Empty strings and the source missing-value marker `?` were counted as missing. Exact duplicate rows and candidate natural-key duplicates were counted separately. `OULAD.names` and the project notes supplied the source field meanings and expected reference counts. No source files were changed.
 
@@ -19,9 +19,9 @@ The files were inspected locally with PowerShell CSV parsing. Empty strings and 
 | `studentInfo.csv` | 32,593 | 12 | `imd_band`: 1,111 (`?`) | 0 | 0 (enrollment key) |
 | `studentRegistration.csv` | 32,593 | 5 | `date_registration`: 45 (`?`); `date_unregistration`: 22,521 (`?`) | 0 | 0 (enrollment key) |
 | `studentAssessment.csv` | 173,912 | 5 | `score`: 173 (`?`) | 0 | 0 (`id_assessment`, `id_student`) |
-| `studentVle.csv` (sample only) | 10,000 | 6 | None observed | 202 | 958 (`code_module`, `code_presentation`, `id_student`, `id_site`, `date`) |
+| `studentVle.csv` (`data/samples/studentVle.csv`) | 10,655,280 | 6 | None | 787,170 repeated rows | 2,195,960 repeated proposed keys |
 
-The complete-table row counts agree with the reference counts recorded in `data/raw/OULAD.names`. The published description gives 10,655,280 rows for the complete studentVle table, but that count was **not** verified against a local full file during this profiling run.
+All seven row counts agree with the reference counts recorded in `data/raw/OULAD.names`, including the locally available full `studentVle.csv`.
 
 ## Quality findings and interpretation
 
@@ -30,19 +30,21 @@ The complete-table row counts agree with the reference counts recorded in `data/
 3. **Assessment schedule dates can be missing.** Eleven assessment rows have `date = ?`; preserve this as NULL and do not infer a due date without a documented rule.
 4. **VLE calendar weeks are often unspecified.** 5,243 of 6,364 VLE resource rows have `week_from = ?` and `week_to = ?`. The associated `id_site` and `activity_type` remain populated in the inspected file.
 5. **A small number of scores are missing.** The 173 `score = ?` rows must not be treated as zero or as a failed assessment.
-6. **The sample has repeated interaction keys.** Besides 202 exact duplicate rows, 958 rows in the 10k sample share the proposed natural key when `sum_click` is excluded. This finding applies only to this sample. Before enforcing uniqueness or deduplicating a full load, inspect source behavior and aggregate only under an agreed rule; never silently discard clicks.
+6. **Full VLE activity file:** all 10,655,280 data rows parsed with six fields; no malformed or nonnumeric date/click rows and no missing values were observed. `date` ranges from `-25` to `269`; `sum_click` ranges from `1` to `6,977`, with total `39,605,099` clicks. A streaming 64-bit fingerprint scan found 787,170 repeated full rows and 2,195,960 rows repeating the proposed key `(code_module, code_presentation, id_student, id_site, date)`; counts are repeated occurrences beyond the first matching row/key. Fingerprint collisions are theoretically possible but negligibly likely at this volume. Treat these as records requiring source/grain review, not as permission to delete rows. Repeated keys can carry different `sum_click` values.
 7. **Observed numeric checks:** module presentation lengths range from 234 to 269 days; non-missing assessment dates range from day 12 to 261; assessment weights range from 0 to 100 (including 14 decimal weights); available VLE week values range from 0 to 29; scores range from 0 to 100. Registration days range from `-322` to `167` and unregistration days range from `-365` to `444` relative to presentation start, reflecting early registration or activity outside the teaching window. These ranges are observations, not automatic error rules.
-8. No exact duplicate rows were found in the six complete tables. The enrollment tables are unique on `(code_module, code_presentation, id_student)` and match 1-to-1 across all 32,593 rows; assessments are unique on `id_assessment`, and assessment submissions on `(id_assessment, id_student)` with zero orphan `id_assessment` or `id_student` keys against `assessments` and `studentInfo`.
+8. No exact duplicate rows were found in the six complete tables. The enrollment tables are unique on `(code_module, code_presentation, id_student)` and match 1-to-1 across all 32,593 rows; assessments are unique on `id_assessment`, and assessment submissions on `(id_assessment, id_student)`. Independent `id_assessment` and `id_student` references were found in their respective parent tables; validate the full enrollment composite key after resolving assessment module/presentation before claiming enrollment-level referential integrity.
 
 ## Enrollment grain, outcome baseline, and measures
 
 The central analytical unit is an **enrollment**: one student in one module presentation, keyed by `(code_module, code_presentation, id_student)`. `studentInfo` and `studentRegistration` each have 32,593 rows at this grain, representing **28,785 unique `id_student` values**. `id_student` alone is not a row key because the same person can take different modules or presentations.
 
+Repeated `studentInfo` records also show why the grain matters: `num_of_prev_attempts` differs across repeated student records in 1,474 cases, `studied_credits` in 1,199, and `age_band` in 73. These values belong with the enrollment. The inspected `gender`, `region`, `highest_education`, `imd_band`, and `disability` values were consistent across repeated records.
+
 Observed `final_result` baseline distribution across the 32,593 enrollments:
-- `Pass`: 12,361 (37.9%)
-- `Withdrawn`: 10,156 (31.2%)
-- `Fail`: 7,052 (21.6%)
-- `Distinction`: 3,024 (9.3%)
+- `Pass`: 12,361 (37.93%)
+- `Withdrawn`: 10,156 (31.16%)
+- `Fail`: 7,052 (21.64%)
+- `Distinction`: 3,024 (9.28%)
 - Combined `Fail + Withdrawn` (candidate at-risk baseline): **17,208 (52.8%)**
 
 Useful measures include enrollment count, withdrawals/final-result categories, assessment score and submission timing, and daily resource clicks. Counts at different grains must not be added together: one enrollment may have multiple assessment submissions and many VLE interactions. For click totals, use `sum_click`; the number of rows is not the number of clicks.
@@ -54,13 +56,13 @@ The repository frames the project as an education student-success and early-warn
 ## Handoff notes
 
 - **Aya / SSIS:** parse `?` to NULL; retain integer day offsets; preserve source files and log rejected conversions. Full `studentVle.csv` is needed for complete-volume profiling and load reconciliation.
-- **Monzer / warehouse:** use the enrollment composite key for the enrollment fact and as the bridge grain. Keep assessment and activity facts at their own lower grains.
+- **Monzer / warehouse:** use the enrollment composite key for the enrollment fact and as the bridge grain. Keep assessment and activity facts at their own lower grains. Avoid storing `num_of_prev_attempts`, `studied_credits`, or `age_band` only in `DimStudent` keyed by `id_student`; they vary by enrollment. Align documentation to the actual SQL names `StudentAnalytics_DW`, `DimAssessment.date_due`, and `date_relative` in `stg.studentVle` / `FactStudentActivity`.
 - **Febronio / ML:** use `final_result` as the candidate outcome source, and observe the day-28 feature cutoff. Avoid treating missing scores as zero.
 - **Rovan / Power BI:** label enrollment counts distinctly from unique student counts; avoid double-counting enrollments when joining one-to-many assessment or activity facts.
 
 ## Limitations and next profiling pass
 
-This is a local-source audit of the files present in the project directory. The full `studentVle.csv` is absent here, so its actual row count, nulls, duplicates, click distribution, and referential integrity remain unverified. The 10k sample is useful for pipeline smoke checks only. Once the complete file is available, repeat the same checks on the full file and reconcile the loaded row count to 10,655,280 before sign-off.
+This is a local-source audit of the files present in the project directory. The full `studentVle.csv` was available under `data/samples/` and its row count, missing values, date/click ranges, duplicate fingerprints, and enrollment/resource references were checked. Review the repeated activity rows with the source/ETL owner before imposing a unique constraint, aggregating, or deduplicating them. Confirm the large file remains excluded from Git.
 
 ## Source
 
