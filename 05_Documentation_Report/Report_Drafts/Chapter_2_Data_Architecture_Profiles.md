@@ -38,7 +38,7 @@ erDiagram
 - Join `studentAssessment` to `assessments` through `id_assessment`. Resolve the enrollment using `id_student` plus the assessment's module and presentation.
 - Join `studentVle` to `studentInfo` on the enrollment key. Join it to `vle` using `id_site` and validate module/presentation.
 - Aggregate one-to-many assessment and activity facts before combining them with enrollment results. Joining both raw child tables at once can multiply rows and inflate measures.
-- The database scripts use `StudentAnalytics_DW`. SQL aliases include `assessments.date` to `dbo.DimAssessment.date_due`, and `studentVle.date` to `stg.studentVle.date_relative` and `dbo.FactStudentActivity.date_relative`.
+- The database scripts use `StudentAnalytics_DW`. SQL aliases include `assessments.date` to `dbo.DimAssessment.date_due`. `studentVle.date` keeps the name `date` in `stg.studentVle` and maps to `dbo.FactStudentActivity.date_relative`.
 
 ## 2.4 Warehouse architecture
 

@@ -17,6 +17,12 @@
 - [تعريفات مؤشرات الأداء KPI](../docs/KPI_Definitions.md) — صيغ أولية للمراجعة والاعتماد.
 - [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md).
 
+## مراجع BI-06 المحفوظة
+- [قاموس بيانات BI-06](../docs/data_dictionary.md).
+- [تقرير فحص البيانات](../docs/data_profiling_report.md).
+- [مخطط العلاقات](../docs/relationships.md).
+- [مسودة التوثيق الفني](../docs/technical_documentation_draft.md).
+
 ---
 
 ## 🚀 قواعد الجودة لـ Ebrahim
