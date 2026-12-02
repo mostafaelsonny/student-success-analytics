@@ -1,10 +1,3 @@
--- =======================================================================
--- Script: 01_create_database.sql
--- Module: 01_DataWarehouse_SQL
--- Responsible Engineer: Monzer Hassan (SQL & DW Architect)
--- Description: Creates the Student Analytics Data Warehouse database with proper collation and filegroups
--- =======================================================================
-
 USE master;
 GO
 

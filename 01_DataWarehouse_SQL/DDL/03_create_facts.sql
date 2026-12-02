@@ -1,11 +1,3 @@
--- =======================================================================
--- Script: 03_create_facts.sql
--- Module: 01_DataWarehouse_SQL
--- Responsible Engineer: Monzer Hassan (SQL & DW Architect)
--- Description: DDL definitions for Fact Tables (Enrollment, Assessment, Activity)
--- Note: Grain for FactEnrollment is (StudentKey, CourseKey) = 1 row per registration!
--- =======================================================================
-
 USE StudentAnalytics_DW;
 GO
 

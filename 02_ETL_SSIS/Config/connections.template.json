@@ -1,6 +1,7 @@
+
 {
   "DataWarehouseConnection": "Data Source=localhost;Initial Catalog=StudentAnalytics_DW;Integrated Security=True;TrustServerCertificate=True;",
-  "FlatFileDirectory": "d:\\FACULTY\\Business Intelligence\\BI Project\\data\\raw\\",
+  "FlatFileDirectory": "D:\\FACULTY\\year 3\\year 3 first term\\BI\\project\\student-success-analytics\\data\\raw\\",
   "SSIS_Parameters": {
     "DefaultBufferMaxRows": 100000,
     "DefaultBufferSize": 52428800,
