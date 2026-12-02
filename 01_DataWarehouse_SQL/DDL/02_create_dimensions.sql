@@ -1,3 +1,10 @@
+-- =======================================================================
+-- Script: 02_create_dimensions.sql
+-- Module: 01_DataWarehouse_SQL
+-- Responsible Engineer: Monzer Hassan (SQL & DW Architect)
+-- Description: DDL definitions for Star Schema Dimension Tables
+-- =======================================================================
+
 USE StudentAnalytics_DW;
 GO
 
