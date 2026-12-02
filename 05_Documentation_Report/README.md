@@ -8,13 +8,25 @@
 ---
 
 ## 🗂️ هيكل المجلد
-- `Data_Dictionary/`: يحتوي على مرجع إلى قاموس البيانات المعتمد في [`docs/data_dictionary.md`](../docs/data_dictionary.md)، لتجنب الاحتفاظ بنسختين مختلفتين.
+- `Data_Dictionary/`: يحتوي ملفاً توجيهياً إلى القاموس النهائي المعتمد في `docs/Data_Dictionary_Final.xlsx`.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
-- مسودة التقرير الفني الحالية في [`docs/technical_documentation_draft.md`](../docs/technical_documentation_draft.md)، وتقرير الفحص في [`docs/data_profiling_report.md`](../docs/data_profiling_report.md). هذا هو مسار المسودات المعتمد حاليًا.
+- `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله. يتضمن هذا المجلد [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md).
+- مسودة التقرير الفني الحالية في [`docs/technical_documentation_draft.md`](../docs/technical_documentation_draft.md)، وتقرير الفحص في [`docs/data_profiling_report.md`](../docs/data_profiling_report.md).
+
+## الملفات المرجعية لـ BI-12
+- [قاموس البيانات النهائي](../docs/Data_Dictionary_Final.xlsx) — 7 جداول و43 حقلاً.
+- [تعريفات مؤشرات الأداء KPI](../docs/KPI_Definitions.md) — صيغ أولية للمراجعة والاعتماد.
+- [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md).
+
+## مراجع BI-06 المحفوظة
+- [قاموس بيانات BI-06](../docs/data_dictionary.md).
+- [تقرير فحص البيانات](../docs/data_profiling_report.md).
+- [مخطط العلاقات](../docs/relationships.md).
+- [مسودة التوثيق الفني](../docs/technical_documentation_draft.md).
 
 ---
 
-## 🚀 قواعد الجودة لـ Ebrahim:
-1. مطابقة الأرقام الإحصائية ومعدلات النجاح الواردة في متن التقرير بنسبة 100% مع أرقام SQL و Power BI.
-2. تدقيق الفهارس التلقائية (المحتويات، الأشكال، الجداول).
+## 🚀 قواعد الجودة لـ Ebrahim
+1. مطابقة الأرقام الإحصائية ومعدلات النتائج الواردة في متن التقرير مع المصدر.
+2. تدقيق الفهارس التلقائية (المحتويات، الأشكال، الجداول) في التقرير النهائي.
 3. تنسيق المراجع العلمية بنظام APA الأكاديمي.
