@@ -11,6 +11,7 @@
 - `Data_Dictionary/`: يحتوي ملفاً توجيهياً إلى القاموس النهائي المعتمد في `docs/Data_Dictionary_Final.xlsx`.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
 - `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله. يتضمن هذا المجلد [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md).
+- مسودة التقرير الفني الحالية في [`docs/technical_documentation_draft.md`](../docs/technical_documentation_draft.md)، وتقرير الفحص في [`docs/data_profiling_report.md`](../docs/data_profiling_report.md).
 
 ## الملفات المرجعية لـ BI-12
 - [قاموس البيانات النهائي](../docs/Data_Dictionary_Final.xlsx) — 7 جداول و43 حقلاً.
