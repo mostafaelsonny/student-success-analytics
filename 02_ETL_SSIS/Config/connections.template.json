@@ -1,7 +1,7 @@
 {
   "DataWarehouseConnection": "Data Source=localhost;Initial Catalog=StudentAnalytics_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;TrustServerCertificate=True;",
-  "FlatFileDirectory": "d:\\student-success-analytics\\data\\raw\\",
-  "SampleVleFilePath": "d:\\student-success-analytics\\data\\samples\\sample_studentVle_10k.csv",
+  "FlatFileDirectory": "..\\..\\data\\raw\\",
+  "SampleVleFilePath": "..\\..\\data\\samples\\sample_studentVle_10k.csv",
   "FlatFileFormat": {
     "Delimiter": ",",
     "TextQualifier": "\"",

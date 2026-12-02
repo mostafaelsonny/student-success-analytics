@@ -2,11 +2,12 @@
 -- Script: 02_create_dimension_staging_tables.sql
 -- Module: 02_ETL_SSIS (BI-08)
 -- Responsible Engineer: Febronia (SSIS & ETL Pipeline Engineer)
--- Status: DRAFT / PENDING MONZER SIGN-OFF (DDL Sign-off Gate)
--- Note: Monzer's original 01_create_staging_tables.sql only defines
---       stg.studentVle and stg.studentRegistration. Coordinate with Monzer
---       whether to adopt these stg.Dim* tables or use raw-named staging
---       tables (stg.courses, stg.assessments, stg.vle, stg.studentInfo).
+-- Status: Companion SCD Staging Tables (01_create_staging_tables.sql holds the 7 raw stg.* tables)
+-- Note: Monzer's updated 01_create_staging_tables.sql (BI-03) creates the 7 raw
+--       staging tables (stg.courses, stg.assessments, stg.vle, stg.studentInfo,
+--       stg.studentRegistration, stg.studentAssessment, stg.studentVle).
+--       This script creates the optional stg.Dim* tables used by 01..04_Load_Dim*.dtsx
+--       for Type 1 SCD MERGE operations into dbo.Dim*.
 -- Description: Staging tables for Dimension Type 1 SCD MERGE operations
 -- =======================================================================
 

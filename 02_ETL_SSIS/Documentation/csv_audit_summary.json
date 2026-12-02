@@ -176,7 +176,7 @@
       }
     }
   },
-  "full_studentVle_present": false,
+  "full_studentVle_present": true,
   "ssis_config_xml_check": {
     "FF_Assessments.conmgr": {
       "exists": true,

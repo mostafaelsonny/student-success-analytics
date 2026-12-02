@@ -9,7 +9,7 @@
 
 ## 🗂️ هيكل المجلد
 - `Packages/`: ملفات حزم الـ SSIS (`.dtsx`)، المشروع (`.dtproj`)، والـ Solution (`.sln`).
-- `Staging/`: سكربتات إنشاء جداول الـ Staging المؤقتة لتسريع الاستيراد.
+- `Staging/`: سكربتات إنشاء جداول الـ Staging المؤقتة لتسريع الاستيراد ([مواصفات Staging المعتمدة](STAGING_SCHEMA.md)).
 - `Config/`: قوالب إعدادات الاتصال ومعايير الـ Buffering.
 - `ETL_Python_Fallback/`: أدوات التحقق المحلية لبيانات CSV وسكربت Python البديل لتحميل الأبعاد.
 - `Documentation/`: دليل معمارية تدفق البيانات ومصفوفة التحويل (`etl_mapping_matrix.md`).
