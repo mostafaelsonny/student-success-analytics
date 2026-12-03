@@ -13,6 +13,7 @@
   - [`02_baseline_model.ipynb`](notebooks/02_baseline_model.ipynb): تدريب وتقييم نماذج خط الأساس (`DummyClassifier` مقابل `LogisticRegression`) وحفظ المقاييس والرسوم (`BI-16`).
   - [`03_model_evaluation.ipynb`](notebooks/03_model_evaluation.ipynb): مقارنة النماذج المتقدمة (`RandomForest`, `GradientBoosting`, `XGBoost`, `LightGBM`) ومصفوفات الارتباك (`BI-22`).
   - [`04_final_model_selection.ipynb`](notebooks/04_final_model_selection.ipynb): تقسيم `GroupKFold` على مستوى الطالب، اختيار النموذج النهائي (`LightGBM`)، وتوليد توقعات اليوم 28 (`BI-28`).
+  - [`Student_Early_Warning_ML.ipynb`](notebooks/Student_Early_Warning_ML.ipynb): الدفتر المجمّع النهائي للتسليم الأكاديمي والهندسي (`BI-52`).
 - `reports/`:
   - [`baseline_model_report.md`](reports/baseline_model_report.md): تقرير أداء نموذج خط الأساس المبدئي (`ROC-AUC = 0.8301`, `Recall@0.40 = 0.8141`).
   - `baseline_model_metrics.json`: ملف JSON للمقاييس الرقمية.
@@ -49,6 +50,8 @@
   - `baseline_logistic_regression.joblib`
   - `final_risk_model.joblib`
   - `early_warning_model.joblib`
+  - `feature_scaler.joblib`
+- `04_Machine_Learning.zip`: أرشيف التسليم النهائي المضغوط (`BI-52`).
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
 
 ## 📑 الوثائق المرتبطة
