@@ -62,13 +62,16 @@ Every page follows a consistent 4-zone executive layout:
 ---
 
 ## Page 4: Academic Risk (`Early Warning & Predictive Intervention Console`)
+*(Illustrative Mockup Placeholder — Final metrics, risk counts, and thresholds will be populated after ML model training/export (`BI-28` / `BI-31`) and SQL `ML_Predictions` schema sign-off (`BI-26` / `BI-32`).)*
+
 - **Business Questions Answered:**
   - Q6: Can early activity & assessment data up to **Day 28** identify students at risk of failing or withdrawing early enough for advisor intervention?
-- **KPI Cards:**
-  - `Intervention Required (Threshold >= 0.37)` (`19,266`), `Intervention Rate %`, `Critical Risk (>= 0.70)` (`8,838`), `Moderate Risk (0.40–0.69)` (`8,750`), `Avg Risk Score`
+- **KPI Cards (Illustrative Mockup Placeholders — Pending `BI-28` / `BI-31`):**
+  - `Intervention Required (prob >= 0.40)` (`[TBD — Pending BI-31]`), `Intervention Rate %` (`[TBD]`), `Critical Risk (>= 0.70)` (`[TBD]`), `Moderate Risk (0.40–0.69)` (`[TBD]`), `Safe / Low Risk (< 0.40)` (`[TBD]`), `Avg Risk Probability` (`[TBD]`)
+  - *Note:* Thresholds and tiers above are aligned with `04_Machine_Learning/src/inference.py` (`prob >= 0.40` for `requires_intervention = True`, `Critical Risk >= 0.70`, `Moderate Risk 0.40–0.69`, `Safe / Low Risk < 0.40`) pending final ML threshold tuning in `BI-28`/`BI-31`.
 - **Visuals:**
-  - **Donut / Gauge Chart:** Enrollment Distribution by `risk_tier` (`Critical Risk`, `Moderate Risk`, `Safe`).
+  - **Donut / Gauge Chart:** Enrollment Distribution by `risk_tier` (`Critical Risk`, `Moderate Risk`, `Safe / Low Risk`).
   - **Clustered Bar Chart:** Predicted At-Risk Rate % & Critical Risk Count by `code_module`.
-  - **Operational Advisor Risk Roster (Table):** `id_student`, `code_module`, `code_presentation`, `Day 28 Clicks`, `risk_score`, `risk_tier`, `requires_intervention`, `top_reasons` (Top-3 SHAP drivers), sorted descending by `risk_score`.
-  - **Administrative Disclaimer Banner:** Explicit note stating that predictions are Day-28 probabilistic LightGBM early-warning estimates (`AUC-ROC = 0.822`, `Recall = 0.801`) for proactive academic advising—not final grades.
+  - **Operational Advisor Risk Roster (Table):** `id_student`, `code_module`, `code_presentation`, `Day 28 Clicks`, `risk_probability` *(current `inference.py` key; or `risk_score` pending final `BI-26` / `BI-32` SQL table schema alignment between Monzer & Aya)*, `risk_tier`, `requires_intervention`, `top_reasons` (SHAP drivers when exported in `BI-31`), sorted descending by predicted risk probability.
+  - **Administrative Disclaimer Banner:** *Illustrative Mockup Placeholder — Final metrics & thresholds will be populated after `BI-28`/`BI-31`. Predictions are Day-28 probabilistic early-warning estimates to support proactive academic advising — not final academic outcomes.*
 - **Slicers:** `risk_tier`, `requires_intervention`, `code_module`, `code_presentation`.
