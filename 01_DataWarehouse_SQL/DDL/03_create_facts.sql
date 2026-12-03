@@ -42,6 +42,7 @@ BEGIN
     );
     CREATE INDEX IX_FactEnrollment_StudentKey ON dbo.FactEnrollment(StudentKey);
     CREATE INDEX IX_FactEnrollment_CourseKey ON dbo.FactEnrollment(CourseKey);
+    CREATE INDEX IX_FactEnrollment_FinalResult ON dbo.FactEnrollment(final_result) INCLUDE (StudentKey, CourseKey);
     PRINT 'Table FactEnrollment created successfully.';
 END
 ELSE
@@ -59,7 +60,9 @@ BEGIN
         ALTER TABLE dbo.FactEnrollment ADD CONSTRAINT UQ_FactEnrollment_StudentCourse UNIQUE (StudentKey, CourseKey);
     IF OBJECT_ID('dbo.CK_FactEnrollment_FinalResult', 'C') IS NULL
         ALTER TABLE dbo.FactEnrollment ADD CONSTRAINT CK_FactEnrollment_FinalResult CHECK (final_result IN (N'Pass', N'Distinction', N'Fail', N'Withdrawn'));
-    PRINT 'Table FactEnrollment verified/upgraded for BI-09.';
+    IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_FactEnrollment_FinalResult' AND object_id = OBJECT_ID('dbo.FactEnrollment'))
+        CREATE INDEX IX_FactEnrollment_FinalResult ON dbo.FactEnrollment(final_result) INCLUDE (StudentKey, CourseKey);
+    PRINT 'Table FactEnrollment verified/upgraded for BI-09/BI-14.';
 END
 GO
 
@@ -89,6 +92,7 @@ BEGIN
     CREATE INDEX IX_FactStudentAssessment_StudentKey ON dbo.FactStudentAssessment(StudentKey);
     CREATE INDEX IX_FactStudentAssessment_AssessmentKey ON dbo.FactStudentAssessment(AssessmentKey);
     CREATE INDEX IX_FactStudentAssessment_CourseKey ON dbo.FactStudentAssessment(CourseKey);
+    CREATE INDEX IX_FactStudentAssessment_DateSubmitted ON dbo.FactStudentAssessment(date_submitted) INCLUDE (StudentKey, AssessmentKey, CourseKey, score);
     PRINT 'Table FactStudentAssessment created successfully.';
 END
 ELSE
@@ -103,7 +107,9 @@ BEGIN
         ALTER TABLE dbo.FactStudentAssessment ADD CONSTRAINT FK_FactStudentAssessment_Date FOREIGN KEY (date_submitted) REFERENCES dbo.DimDate(DateKey);
     IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_FactStudentAssessment_CourseKey' AND object_id = OBJECT_ID('dbo.FactStudentAssessment'))
         CREATE INDEX IX_FactStudentAssessment_CourseKey ON dbo.FactStudentAssessment(CourseKey);
-    PRINT 'Table FactStudentAssessment verified/upgraded for BI-09.';
+    IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_FactStudentAssessment_DateSubmitted' AND object_id = OBJECT_ID('dbo.FactStudentAssessment'))
+        CREATE INDEX IX_FactStudentAssessment_DateSubmitted ON dbo.FactStudentAssessment(date_submitted) INCLUDE (StudentKey, AssessmentKey, CourseKey, score);
+    PRINT 'Table FactStudentAssessment verified/upgraded for BI-09/BI-14.';
 END
 GO
 
