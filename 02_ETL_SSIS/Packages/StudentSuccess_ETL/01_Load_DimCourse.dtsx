@@ -19,14 +19,14 @@
                 <property dataType="System.Boolean" name="RetainNulls">false</property>
               <property dataType="System.String" name="FileNameColumnName" /></properties>
               <connections>
-                <connection refId="Package\DFT_Load\FF_Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000002}" connectionManagerRefId="Project.ConnectionManagers[FF_Courses]" />
+                <connection refId="Package\DFT_Load\FF_Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000002}:external" connectionManagerRefId="Project.ConnectionManagers[FF_Courses]" />
               </connections>
               <outputs>
                 <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
                   <outputColumns>
-                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" name="code_module" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" />
-                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" name="code_presentation" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" />
-                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" name="module_presentation_length" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[module_presentation_length]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" name="code_module" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" name="code_presentation" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]" name="module_presentation_length" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[module_presentation_length]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[module_presentation_length]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
                   </outputColumns>
                   <externalMetadataColumns isUsed="True">
                     <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" />
@@ -82,6 +82,12 @@
             </component>
             <component refId="Package\DFT_Load\OLEDB_Dest_Staging" name="OLEDB_Dest_Staging" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination Fast Load" usesDispositions="true" version="4">
               <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowsetVariable" />
+                <property dataType="System.String" name="SqlCommand" />
+                <property dataType="System.String" name="SqlCommandVariable" />
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
                 <property dataType="System.Int32" name="AccessMode">3</property>
                 <property dataType="System.String" name="OpenRowset">[stg].[DimCourse]</property>
                 <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
@@ -90,7 +96,7 @@
                 <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">100000</property>
               </properties>
               <connections>
-                <connection refId="Package\DFT_Load\OLEDB_Dest_Staging.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000001}" connectionManagerRefId="Project.ConnectionManagers[OLEDB_StudentAnalytics_DW]" />
+                <connection refId="Package\DFT_Load\OLEDB_Dest_Staging.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000001}:external" connectionManagerRefId="Project.ConnectionManagers[OLEDB_StudentAnalytics_DW]" />
               </connections>
               <inputs>
                 <input refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true" errorRowDisposition="FailComponent">
