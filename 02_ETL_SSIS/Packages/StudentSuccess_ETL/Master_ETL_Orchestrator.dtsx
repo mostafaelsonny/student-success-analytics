@@ -1,8 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="12/03/2026 3:20:00 PM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia Adel" ns0:Description="BI-25: End-to-End Master ETL Orchestrator for idempotent staging truncation, core loads, heavy ingestion, and Type 1 SCD dimensions" ns0:DTSID="{D4000000-0000-0000-0000-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="Master_ETL_Orchestrator" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D4000000-0000-0000-0000-000000000099}">
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="12/03/2026 3:20:00 PM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia Adel" ns0:Description="BI-25 &amp; BI-37: End-to-End Master ETL Orchestrator with ETL_Log auditing, OnError EventHandler, idempotent truncation, core/heavy loads, and Type 1 SCD dimensions" ns0:DTSID="{D4000000-0000-0000-0000-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="Master_ETL_Orchestrator" ns0:PackageType="5" ns0:VersionBuild="2" ns0:VersionGUID="{D4000000-0000-0000-0000-000000000099}">
   <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
   <ns0:Variables />
   <ns0:Executables>
+    <ns0:Executable ns0:refId="Package\SEQ_00_Log_Pipeline_Start" ns0:CreationName="STOCK:SEQUENCE" ns0:Description="Step 0 (BI-37): Record pipeline START event in dbo.ETL_Log" ns0:DTSID="{D4000000-0000-0000-0000-000000000005}" ns0:ExecutableType="STOCK:SEQUENCE" ns0:LocaleID="-1" ns0:ObjectName="SEQ_00_Log_Pipeline_Start">
+      <ns0:Variables />
+      <ns0:Executables>
+        <ns0:Executable ns0:refId="Package\SEQ_00_Log_Pipeline_Start\SQL_Log_Start" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Log Master_ETL_Orchestrator START event into dbo.ETL_Log" ns0:DTSID="{D4000000-0000-0000-0000-000000000006}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Log_Start" ns0:ThreadHint="0">
+          <ns0:Variables />
+          <ns0:ObjectData>
+            <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="IF OBJECT_ID('dbo.sp_LogETLEvent', 'P') IS NOT NULL EXEC dbo.sp_LogETLEvent @PackageName=N'Master_ETL_Orchestrator', @TaskName=N'Pipeline_Start', @EventType=N'START', @Status=N'RUNNING';" />
+          </ns0:ObjectData>
+        </ns0:Executable>
+      </ns0:Executables>
+    </ns0:Executable>
     <ns0:Executable ns0:refId="Package\SEQ_01_Truncate_Staging" ns0:CreationName="STOCK:SEQUENCE" ns0:Description="Step 1: Idempotent TRUNCATE TABLE pre-load cleanup across all OULAD staging tables" ns0:DTSID="{D4000000-0000-0000-0000-000000000010}" ns0:ExecutableType="STOCK:SEQUENCE" ns0:LocaleID="-1" ns0:ObjectName="SEQ_01_Truncate_Staging">
       <ns0:Variables />
       <ns0:Executables>
@@ -101,10 +112,36 @@
         </ns0:Executable>
       </ns0:Executables>
     </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\SEQ_05_Log_Pipeline_Completion" ns0:CreationName="STOCK:SEQUENCE" ns0:Description="Step 5 (BI-37): Record total staging row count and SUCCESS event in dbo.ETL_Log" ns0:DTSID="{D4000000-0000-0000-0000-000000000045}" ns0:ExecutableType="STOCK:SEQUENCE" ns0:LocaleID="-1" ns0:ObjectName="SEQ_05_Log_Pipeline_Completion">
+      <ns0:Variables />
+      <ns0:Executables>
+        <ns0:Executable ns0:refId="Package\SEQ_05_Log_Pipeline_Completion\SQL_Log_Success" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Log total staging rows and SUCCEEDED status into dbo.ETL_Log" ns0:DTSID="{D4000000-0000-0000-0000-000000000046}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Log_Success" ns0:ThreadHint="0">
+          <ns0:Variables />
+          <ns0:ObjectData>
+            <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="DECLARE @TotalRows BIGINT = (&#xD;&#xA;    SELECT SUM(p.rows)&#xD;&#xA;    FROM sys.tables t&#xD;&#xA;    JOIN sys.schemas s ON t.schema_id = s.schema_id&#xD;&#xA;    JOIN sys.partitions p ON t.object_id = p.object_id AND p.index_id IN (0, 1)&#xD;&#xA;    WHERE s.name = 'stg' AND t.name IN ('courses','assessments','vle','studentInfo','studentRegistration','studentAssessment','studentVle')&#xD;&#xA;);&#xD;&#xA;IF OBJECT_ID('dbo.sp_LogETLEvent', 'P') IS NOT NULL&#xD;&#xA;    EXEC dbo.sp_LogETLEvent @PackageName=N'Master_ETL_Orchestrator', @TaskName=N'Pipeline_Complete', @EventType=N'SUCCESS', @Status=N'SUCCEEDED', @RowsRead=@TotalRows, @RowsInserted=@TotalRows;" />
+          </ns0:ObjectData>
+        </ns0:Executable>
+      </ns0:Executables>
+    </ns0:Executable>
   </ns0:Executables>
   <ns0:PrecedenceConstraints>
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Start_To_Truncate]" ns0:CreationName="" ns0:DTSID="{D4000000-0000-0000-0000-000000000050}" ns0:From="Package\SEQ_00_Log_Pipeline_Start" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Start_To_Truncate" ns0:To="Package\SEQ_01_Truncate_Staging" ns0:Value="0" />
     <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Truncate_To_Core]" ns0:CreationName="" ns0:DTSID="{D4000000-0000-0000-0000-000000000051}" ns0:From="Package\SEQ_01_Truncate_Staging" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Truncate_To_Core" ns0:To="Package\SEQ_02_Core_Staging_Loads" ns0:Value="0" />
     <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Core_To_Heavy]" ns0:CreationName="" ns0:DTSID="{D4000000-0000-0000-0000-000000000052}" ns0:From="Package\SEQ_02_Core_Staging_Loads" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Core_To_Heavy" ns0:To="Package\SEQ_03_Heavy_Staging_Loads" ns0:Value="0" />
     <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Heavy_To_Dims]" ns0:CreationName="" ns0:DTSID="{D4000000-0000-0000-0000-000000000053}" ns0:From="Package\SEQ_03_Heavy_Staging_Loads" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Heavy_To_Dims" ns0:To="Package\SEQ_04_Load_Dimensions_SCD" ns0:Value="0" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Dims_To_Log]" ns0:CreationName="" ns0:DTSID="{D4000000-0000-0000-0000-000000000054}" ns0:From="Package\SEQ_04_Load_Dimensions_SCD" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Dims_To_Log" ns0:To="Package\SEQ_05_Log_Pipeline_Completion" ns0:Value="0" />
   </ns0:PrecedenceConstraints>
+  <ns0:EventHandlers>
+    <ns0:EventHandler ns0:refId="Package.EventHandlers[OnError]" ns0:CreationName="OnError" ns0:DTSID="{D4000000-0000-0000-0000-000000000060}" ns0:EventID="0" ns0:EventName="OnError">
+      <ns0:Variables />
+      <ns0:Executables>
+        <ns0:Executable ns0:refId="Package.EventHandlers[OnError]\SQL_Log_Error" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Logs package/task errors into dbo.ETL_Log via dbo.sp_LogETLEvent" ns0:DTSID="{D4000000-0000-0000-0000-000000000061}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Log_Error" ns0:ThreadHint="0">
+          <ns0:Variables />
+          <ns0:ObjectData>
+            <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="IF OBJECT_ID('dbo.sp_LogETLEvent', 'P') IS NOT NULL EXEC dbo.sp_LogETLEvent @PackageName=N'Master_ETL_Orchestrator', @TaskName=N'OnError', @EventType=N'ERROR', @Status=N'FAILED', @ErrorCode=-1, @ErrorDescription=N'SSIS OnError triggered in Master_ETL_Orchestrator';" />
+          </ns0:ObjectData>
+        </ns0:Executable>
+      </ns0:Executables>
+    </ns0:EventHandler>
+  </ns0:EventHandlers>
 </ns0:Executable>

@@ -232,6 +232,31 @@ def load_table(
     }
 
 
+def log_etl_event(
+    conn,
+    execution_id: str,
+    package_name: str,
+    task_name: str,
+    event_type: str,
+    rows_read: int | None = None,
+    rows_inserted: int | None = None,
+    error_code: int | None = None,
+    error_desc: str | None = None,
+) -> None:
+    if conn is None:
+        return
+    cur = conn.cursor()
+    cur.execute("SELECT OBJECT_ID('dbo.sp_LogETLEvent', 'P');")
+    if cur.fetchone()[0] is None:
+        return
+    cur.execute(
+        "EXEC dbo.sp_LogETLEvent @ExecutionID=?, @PackageName=?, @TaskName=?, "
+        "@EventType=?, @RowsRead=?, @RowsInserted=?, @ErrorCode=?, @ErrorDescription=?;",
+        (execution_id, package_name, task_name, event_type, rows_read, rows_inserted, error_code, error_desc),
+    )
+    conn.commit()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Load OULAD CSVs into StudentAnalytics_DW [stg].* tables.")
     parser.add_argument("--server", default=DEFAULT_SERVER)
@@ -249,24 +274,40 @@ def main() -> int:
     ]
 
     conn = None if args.dry_run else connect_sql(args.server, args.database)
+    exec_id = f"py-{int(time.time())}"
     ok = True
     try:
         print("=" * 70)
         print(f"OULAD Staging Load (scope={args.scope}, dry_run={args.dry_run})")
         print("=" * 70)
         for name, spec in selected:
+            pkg_name = f"Load_{name[0].upper()}{name[1:]}"
             csv_path = resolve_csv_path(name, spec, args.vle_sample)
             if not csv_path.exists():
                 print(f"[FAIL] Missing CSV for {name}: {csv_path}")
+                log_etl_event(conn, exec_id, pkg_name, "Check_CSV", "ERROR", error_code=-1, error_desc=f"Missing CSV: {csv_path}")
                 ok = False
                 continue
 
+            log_etl_event(conn, exec_id, pkg_name, "DFT_Load", "START")
             res = load_table(conn, name, spec, csv_path, args.batch_size, args.dry_run)
             expected = 10_000 if (name == "studentVle" and args.vle_sample) else spec["expected_rows"]
             actual = res["rows_loaded"] if args.dry_run else res["sql_count"]
             match = actual == expected
             if not match:
                 ok = False
+
+            log_etl_event(
+                conn,
+                exec_id,
+                pkg_name,
+                "DFT_Load",
+                "SUCCESS" if match else "ERROR",
+                rows_read=res["rows_loaded"],
+                rows_inserted=actual,
+                error_code=None if match else -2,
+                error_desc=f"Loaded in {res['elapsed_sec']:.2f}s" if match else f"Count mismatch: {actual} vs {expected}",
+            )
 
             line = (
                 f"[{'OK' if match else 'MISMATCH'}] {spec['table']:<26} "
