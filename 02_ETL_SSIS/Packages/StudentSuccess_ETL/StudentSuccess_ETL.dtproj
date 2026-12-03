@@ -86,5 +86,8 @@
     <Package>
       <Name>Load_StudentVle.dtsx</Name>
     </Package>
+    <Package>
+      <Name>Master_ETL_Orchestrator.dtsx</Name>
+    </Package>
   </Packages>
 </Project>

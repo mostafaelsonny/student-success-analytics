@@ -284,6 +284,12 @@
       "duplicate_dtsids": [],
       "nested_execute_package_precedence": []
     },
+    "Master_ETL_Orchestrator.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
     "OLEDB_StudentAnalytics_DW.conmgr": {
       "exists": true,
       "valid_xml": true
