@@ -25,16 +25,19 @@
   - `baseline_model.py`: خط أنابيب تدريب وتقييم نماذج خط الأساس وتصدير النماذج والرسوم (`BI-16`).
   - `model_evaluation.py`: خط أنابيب مقارنة النماذج المتعددة وفحص الـ Overfitting (`BI-22`).
   - `train.py`: التدريب باستخدام `GroupKFold` على `id_student` واختيار النموذج النهائي وتوليد التوقعات (`BI-28`).
-  - `inference.py`: استخراج التنبؤات وفئات الخطورة.
+  - `inference.py`: استخراج التنبؤات وفئات الخطورة وأهم 3 أسباب عبر `SHAP` (`BI-31`).
+  - `export_predictions_to_sql.py`: تصدير جدول `ML_Predictions` إلى SQL Server عبر `sqlalchemy` (`method='multi', chunksize=5000`) مع التدقيق العددي (`BI-31`).
 - `tests/`: اختبارات التحقق البرمجي:
   - `test_feature_leakage.py`: اختبارات `pytest` لعازل اليوم 28 ومنع تسرب البيانات.
   - `test_baseline_model.py`: اختبارات ثبات النتائج (`random_state=42`) وعزل التدريب.
   - `test_model_evaluation.py`: اختبارات مقارنة النماذج ومصفوفات الارتباك.
   - `test_final_model_selection.py`: اختبارات عزل هوية الطالب في `GroupKFold` وصلاحية `predictions_day28.csv`.
+  - `test_sql_export.py`: اختبارات `SHAP` والتحقق من قيود التصدير والتدقيق العددي في SQL.
 - `data/`:
   - `interim/baseline_features.csv`: مصفوفة خصائص خط الأساس على مستوى التسجيل.
   - `processed/day28_feature_matrix.csv`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة.
   - `processed/predictions_day28.csv`: توقعات اليوم 28 (`32,593` تسجيل) جاهزة للتصدير إلى SQL Server.
+  - `processed/ml_predictions_sql_ready.csv`: التوقعات الكاملة مع أسباب `SHAP` جاهزة لجدول `ML_Predictions`.
 - `models/`: أوزان النماذج المحفوظة (`.joblib`):
   - `baseline_dummy_classifier.joblib`
   - `baseline_logistic_regression.joblib`
