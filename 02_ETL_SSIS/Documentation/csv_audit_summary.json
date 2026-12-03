@@ -242,6 +242,36 @@
       "exists": true,
       "valid_xml": true
     },
+    "Load_Assessments.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "Load_Courses.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "Load_StudentAssessment.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "Load_StudentInfo.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "Load_Vle.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
     "OLEDB_StudentAnalytics_DW.conmgr": {
       "exists": true,
       "valid_xml": true

@@ -65,5 +65,20 @@
     <Package>
       <Name>04_Load_DimStudent.dtsx</Name>
     </Package>
+    <Package>
+      <Name>Load_Courses.dtsx</Name>
+    </Package>
+    <Package>
+      <Name>Load_Assessments.dtsx</Name>
+    </Package>
+    <Package>
+      <Name>Load_Vle.dtsx</Name>
+    </Package>
+    <Package>
+      <Name>Load_StudentInfo.dtsx</Name>
+    </Package>
+    <Package>
+      <Name>Load_StudentAssessment.dtsx</Name>
+    </Package>
   </Packages>
 </Project>
