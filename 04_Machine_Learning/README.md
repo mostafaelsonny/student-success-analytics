@@ -26,6 +26,7 @@
   - `model_evaluation.py`: خط أنابيب مقارنة النماذج المتعددة وفحص الـ Overfitting (`BI-22`).
   - `train.py`: التدريب باستخدام `GroupKFold` على `id_student` واختيار النموذج النهائي وتوليد التوقعات (`BI-28`).
   - `inference.py`: استخراج التنبؤات وفئات الخطورة وأهم 3 أسباب عبر `SHAP` (`BI-31`).
+  - `inference_test.py`: اختبار استدلال عينة جديدة ومطابقة مفاتيح التوقعات (`BI-40`).
   - `export_predictions_to_sql.py`: تصدير جدول `ML_Predictions` إلى SQL Server عبر `sqlalchemy` (`method='multi', chunksize=5000`) مع التدقيق العددي (`BI-31`).
 - `tests/`: اختبارات التحقق البرمجي:
   - `test_feature_leakage.py`: اختبارات `pytest` لعازل اليوم 28 ومنع تسرب البيانات.
@@ -33,6 +34,7 @@
   - `test_model_evaluation.py`: اختبارات مقارنة النماذج ومصفوفات الارتباك.
   - `test_final_model_selection.py`: اختبارات عزل هوية الطالب في `GroupKFold` وصلاحية `predictions_day28.csv`.
   - `test_sql_export.py`: اختبارات `SHAP` والتحقق من قيود التصدير والتدقيق العددي في SQL.
+  - `test_reproducibility.py`: اختبارات تثبيت البذور العشوائية و`requirements.txt` ومطابقة المفاتيح (`BI-40`).
 - `data/`:
   - `interim/baseline_features.csv`: مصفوفة خصائص خط الأساس على مستوى التسجيل.
   - `processed/day28_feature_matrix.csv`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة.
