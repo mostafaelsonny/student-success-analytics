@@ -8,15 +8,18 @@
 ---
 
 ## 🗂️ هيكل المجلد
-- `DDL/`: سكربتات إنشاء قاعدة البيانات، جداول الأبعاد، وجداول الحقائق.
+- `STAR_SCHEMA_DESIGN.md`: الوثيقة المعمارية الكاملة لتعريف الـ Grain، حلول جودة البيانات، وتصميم الـ Star Schema (`BI-09`).
+- `DDL/`: سكربتات إنشاء قاعدة البيانات، جداول الأبعاد الخمسة (`DimStudent`, `DimCourse`, `DimAssessment`, `DimVleResource`, `DimDate`)، وجداول الحقائق الثلاثة (`FactEnrollment`, `FactStudentAssessment`, `FactStudentActivity`) مع القيود (`PK`, `UQ`, `FK`, `CK`).
 - `Indexes/`: سكربت الفهرس العمودي التجميعي (Clustered Columnstore) على جدول النشاط.
-- `Views/`: استعلامات الـ SQL Views لتغذية Power BI ونماذج الـ ML.
-- `Scripts/`: أدوات التحقق من التكامل المرجعي (Zero Orphan Records) والنسخ الاحتياطي.
+- `Views/`: استعلامات الـ SQL Views لتغذية Power BI ونماذج الـ ML (`BI-26`).
+- `Scripts/`: أدوات التحقق من التكامل المرجعي (Zero Orphan Records) وسلامة القيود والنسخ الاحتياطي.
+- مخطط ERD المرئي: [star_schema.png](../docs/database/star_schema.png) و [star_schema.pdf](../docs/database/star_schema.pdf).
 
 ---
 
-## 🚀 تعليمات البدء
+## 🚀 تعليمات البدء والتنفيذ بالترتيب
 1. نفذ `DDL/01_create_database.sql` أولاً.
-2. نفذ `DDL/02_create_dimensions.sql` لبناء جداول الأبعاد قبل أن تبدأ آية في الـ SSIS.
-3. نفذ `DDL/03_create_facts.sql` لتهيئة جداول الحقائق.
-4. **تحذير:** لا تشغل `Indexes/01_columnstore_indexes.sql` إلا بعد انتهاء آية من إدخال الـ 10.6M سجل بالكامل لتفادي بطء الإدخال!
+2. نفذ `DDL/02_create_dimensions.sql` لبناء جداول الأبعاد الخمسة وتعبئة `DimDate` (`-400..+650`).
+3. نفذ `DDL/03_create_facts.sql` لتهيئة/ترقية جداول الحقائق بالقيود والمفاتيح (`PK`, `UQ`, `FK`, `CK`).
+4. نفذ `Scripts/test_referential_integrity.sql` للتأكد من سلامة الهيكل والقيود وخلو البيانات من الـ Orphan Records.
+5. **تحذير:** لا تشغل `Indexes/01_columnstore_indexes.sql` إلا بعد انتهاء تحميل الـ `10.65M` سجل بالكامل لتفادي بطء الإدخال!
