@@ -266,6 +266,18 @@
       "duplicate_dtsids": [],
       "nested_execute_package_precedence": []
     },
+    "Load_StudentRegistration.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "Load_StudentVle.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
     "Load_Vle.dtsx": {
       "exists": true,
       "valid_xml": true,

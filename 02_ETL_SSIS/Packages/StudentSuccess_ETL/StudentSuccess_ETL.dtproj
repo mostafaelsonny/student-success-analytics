@@ -80,5 +80,11 @@
     <Package>
       <Name>Load_StudentAssessment.dtsx</Name>
     </Package>
+    <Package>
+      <Name>Load_StudentRegistration.dtsx</Name>
+    </Package>
+    <Package>
+      <Name>Load_StudentVle.dtsx</Name>
+    </Package>
   </Packages>
 </Project>
