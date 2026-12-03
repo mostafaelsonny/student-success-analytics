@@ -46,3 +46,5 @@ The team notes propose using `studentInfo.final_result` to define a candidate ou
 - Column meanings: [OULAD Data Dictionary](data_dictionary.md)
 - Table joins and grain: [OULAD Relationship Map](relationships.md)
 - Project assignment: [`PowerBI_Project_Description.pdf`](../PowerBI_Project_Description.pdf)
+- Initial load reconciliation & ETL audit (BI-17): [Initial Load Audit Report](audit_reports/initial_load_audit.md)
+- ETL & Data Warehouse chapter draft: [Chapter 3 — ETL Process & Data Warehouse Architecture](../05_Documentation_Report/Report_Drafts/Chapter_3_ETL_and_DataWarehouse.md)
