@@ -18,7 +18,9 @@
   - `baseline_model_metrics.json`: ملف JSON للمقاييس الرقمية.
   - `model_comparison_metrics.json`: نتائج مقارنة النماذج الخمسة ومصفوفات الارتباك.
   - `final_model_metrics.json`: نتائج `GroupKFold(n_splits=5)` للنموذج النهائي.
-  - `figures/`: الرسوم البيانية الاستكشافية والتقييمية (`target_distribution.png`, `withdrawal_timing_day28.png`, `demographics_by_target.png`, `early_assessments_day28.png`, `baseline_*.png`, `model_comparison_*.png`, `final_model_*.png`).
+  - [`ML_Model_Audit_Report.md`](reports/ML_Model_Audit_Report.md) / `ML_Model_Audit_Report.pdf`: تقرير التدقيق الفني ومنع التسرب وتحليل الأخطاء والعدالة (`BI-46`).
+  - `ml_model_audit_metrics.json`: مخرجات التدقيق الكاملة.
+  - `figures/`: الرسوم البيانية الاستكشافية والتقييمية (`target_distribution.png`, `withdrawal_timing_day28.png`, `demographics_by_target.png`, `early_assessments_day28.png`, `baseline_*.png`, `model_comparison_*.png`, `final_model_*.png`, `shap_feature_importance.png`, `audit_*.png`).
 - `src/`: كود الإنتاج النظيف:
   - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28 ومنع تسرب البيانات (`BI-11`).
   - `prepare_day28_dataset.py`: سكربت تجهيز وتوليد مصفوفة خصائص اليوم 28 (`32,593` تسجيل × `33` ميزة).
@@ -28,6 +30,7 @@
   - `inference.py`: استخراج التنبؤات وفئات الخطورة وأهم 3 أسباب عبر `SHAP` (`BI-31`).
   - `inference_test.py`: اختبار استدلال عينة جديدة ومطابقة مفاتيح التوقعات (`BI-40`).
   - `export_predictions_to_sql.py`: تصدير جدول `ML_Predictions` إلى SQL Server عبر `sqlalchemy` (`method='multi', chunksize=5000`) مع التدقيق العددي (`BI-31`).
+  - `audit_model.py`: التدقيق البرمجي لمانع التسرب، المعايرة، العدالة، وتوليد تقرير PDF (`BI-46`).
 - `tests/`: اختبارات التحقق البرمجي:
   - `test_feature_leakage.py`: اختبارات `pytest` لعازل اليوم 28 ومنع تسرب البيانات.
   - `test_baseline_model.py`: اختبارات ثبات النتائج (`random_state=42`) وعزل التدريب.
@@ -35,6 +38,7 @@
   - `test_final_model_selection.py`: اختبارات عزل هوية الطالب في `GroupKFold` وصلاحية `predictions_day28.csv`.
   - `test_sql_export.py`: اختبارات `SHAP` والتحقق من قيود التصدير والتدقيق العددي في SQL.
   - `test_reproducibility.py`: اختبارات تثبيت البذور العشوائية و`requirements.txt` ومطابقة المفاتيح (`BI-40`).
+  - `test_model_audit.py`: اختبارات التدقيق الفني وعتبات القبول وتوليد تقرير PDF (`BI-46`).
 - `data/`:
   - `interim/baseline_features.csv`: مصفوفة خصائص خط الأساس على مستوى التسجيل.
   - `processed/day28_feature_matrix.csv`: مصفوفة الخصائص المعالجة الجاهزة للنمذجة.
