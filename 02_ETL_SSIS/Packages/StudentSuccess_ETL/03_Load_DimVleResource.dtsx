@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Executable xmlns:ns0="www.microsoft.com/SqlServer/Dts" xmlns:ns1="www.microsoft.com/sqlserver/dts/tasks/sqltask" ns0:refId="Package" ns0:CreationDate="11/30/2026 1:00:00 AM" ns0:CreationName="Microsoft.Package" ns0:CreatorComputerName="WORKSTATION" ns0:CreatorName="Febronia" ns0:DTSID="{D2000000-0000-0000-0003-000000000001}" ns0:ExecutableType="Microsoft.Package" ns0:LastModifiedProductVersion="16.0.5035.3" ns0:LocaleID="1033" ns0:ObjectName="03_Load_DimVleResource" ns0:PackageType="5" ns0:VersionBuild="1" ns0:VersionGUID="{D2000000-0000-0000-0003-000000000099}">
+  <ns0:Property ns0:Name="PackageFormatVersion">8</ns0:Property>
+  <ns0:Variables />
+  <ns0:Executables>
+    <ns0:Executable ns0:refId="Package\SQL_Truncate_Staging" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Truncate staging table for idempotency" ns0:DTSID="{D2000000-0000-0000-0003-000000000011}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Truncate_Staging" ns0:ThreadHint="0">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="TRUNCATE TABLE [stg].[DimVleResource];" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\DFT_Load" ns0:CreationName="Microsoft.Pipeline" ns0:Description="Extract CSV, clean '?' nulls, and Fast Load into staging" ns0:DTSID="{D2000000-0000-0000-0003-000000000012}" ns0:ExecutableType="Microsoft.Pipeline" ns0:LocaleID="-1" ns0:ObjectName="DFT_Load" ns0:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <pipeline defaultBufferMaxRows="100000" defaultBufferSize="52428800" version="1">
+          <components>
+            <component refId="Package\DFT_Load\FF_Source" name="FF_Source" componentClassID="Microsoft.FlatFileSource" contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1" description="Flat File Source" localeId="1033" usesDispositions="true" version="1">
+              <properties>
+                <property dataType="System.Boolean" name="RetainNulls">false</property>
+              <property dataType="System.String" name="FileNameColumnName" /></properties>
+              <connections>
+                <connection refId="Package\DFT_Load\FF_Source.Connections[FlatFileConnection]" name="FlatFileConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000004}:external" connectionManagerRefId="Project.ConnectionManagers[FF_Vle]" />
+              </connections>
+              <outputs>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_site]" name="id_site" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[id_site]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_site]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" name="code_module" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" name="code_presentation" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[activity_type]" name="activity_type" dataType="wstr" length="100" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[activity_type]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[activity_type]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]" name="week_from" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[week_from]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]" name="week_to" dataType="wstr" length="20" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" externalMetadataColumnId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[week_to]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]"><properties><property dataType="System.Boolean" name="FastParse">false</property><property dataType="System.Boolean" name="UseBinaryFormat">false</property></properties></outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[id_site]" name="id_site" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[code_presentation]" name="code_presentation" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[activity_type]" name="activity_type" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[week_from]" name="week_from" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].ExternalColumns[week_to]" name="week_to" dataType="wstr" length="20" />
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output]" name="Flat File Source Error Output" isErrorOut="true">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" name="Flat File Source Error Output Column" dataType="text" codePage="65001" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT_Load\DC_Transform" name="DC_Transform" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Clean '?' nulls and derive dimension attributes" usesDispositions="true" version="0">
+              <inputs>
+                <input refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input].Columns[week_from]" cachedDataType="wstr" cachedLength="20" cachedName="week_from" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]" />
+                    <inputColumn refId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input].Columns[week_to]" cachedDataType="wstr" cachedLength="20" cachedName="week_to" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" name="Derived Column Output" exclusionGroup="1" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_from_clean]" name="week_from_clean" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_from_clean]">
+                      <properties>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]}) == "" ? NULL(DT_I4) : (DT_I4)TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(week_from) == "?" || TRIM(week_from) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_from)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_to_clean]" name="week_to_clean" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_to_clean]">
+                      <properties>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]}) == "" ? NULL(DT_I4) : (DT_I4)TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(week_to) == "?" || TRIM(week_to) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_to)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output]" name="Derived Column Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\DFT_Load\OLEDB_Dest_Staging" name="OLEDB_Dest_Staging" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination Fast Load" usesDispositions="true" version="4">
+              <properties>
+                <property dataType="System.Int32" name="CommandTimeout">0</property>
+                <property dataType="System.String" name="OpenRowsetVariable" />
+                <property dataType="System.String" name="SqlCommand" />
+                <property dataType="System.String" name="SqlCommandVariable" />
+                <property dataType="System.Int32" name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" name="AccessMode">3</property>
+                <property dataType="System.String" name="OpenRowset">[stg].[DimVleResource]</property>
+                <property dataType="System.Boolean" name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" name="FastLoadKeepNulls">true</property>
+                <property dataType="System.String" name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property dataType="System.Int32" name="FastLoadMaxInsertCommitSize">100000</property>
+              </properties>
+              <connections>
+                <connection refId="Package\DFT_Load\OLEDB_Dest_Staging.Connections[OleDbConnection]" name="OleDbConnection" connectionManagerID="{C1000000-0000-0000-0000-000000000001}:external" connectionManagerRefId="Project.ConnectionManagers[OLEDB_StudentAnalytics_DW]" />
+              </connections>
+              <inputs>
+                <input refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]" name="OLE DB Destination Input" hasSideEffects="true" errorRowDisposition="FailComponent">
+                  <inputColumns>
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[id_site]" cachedDataType="i4" cachedName="id_site" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[id_site]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[id_site]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[code_module]" cachedDataType="wstr" cachedLength="20" cachedName="code_module" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[code_module]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_module]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[code_presentation]" cachedDataType="wstr" cachedLength="20" cachedName="code_presentation" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[code_presentation]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[activity_type]" cachedDataType="wstr" cachedLength="100" cachedName="activity_type" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[activity_type]" lineageId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[activity_type]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[week_from]" cachedDataType="i4" cachedName="week_from_clean" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[week_from]" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_from_clean]" />
+                    <inputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].Columns[week_to]" cachedDataType="i4" cachedName="week_to_clean" externalMetadataColumnId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[week_to]" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_to_clean]" />
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[id_site]" name="id_site" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[code_module]" name="code_module" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[code_presentation]" name="code_presentation" dataType="wstr" length="20" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[activity_type]" name="activity_type" dataType="wstr" length="100" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[week_from]" name="week_from" dataType="i4" />
+                    <externalMetadataColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input].ExternalColumns[week_to]" name="week_to" dataType="i4" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output]" name="OLE DB Destination Error Output" exclusionGroup="1" isErrorOut="true" synchronousInputId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" dataType="i4" lineageId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" specialFlags="1" />
+                    <outputColumn refId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" dataType="i4" lineageId="Package\DFT_Load\OLEDB_Dest_Staging.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+
+                <path refId="Package\DFT_Load.Paths[Flat File Source Output]" name="Flat File Source Output" startId="Package\DFT_Load\FF_Source.Outputs[Flat File Source Output]" endId="Package\DFT_Load\DC_Transform.Inputs[Derived Column Input]" />
+                <path refId="Package\DFT_Load.Paths[Derived Column Output]" name="Derived Column Output" startId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output]" endId="Package\DFT_Load\OLEDB_Dest_Staging.Inputs[OLE DB Destination Input]" />
+          </paths>
+        </pipeline>
+      </ns0:ObjectData>
+    </ns0:Executable>
+    <ns0:Executable ns0:refId="Package\SQL_Merge_Type1_SCD" ns0:CreationName="Microsoft.ExecuteSQLTask" ns0:Description="Type 1 SCD MERGE into Dimension table (generates Surrogate Keys)" ns0:DTSID="{D2000000-0000-0000-0003-000000000013}" ns0:ExecutableType="Microsoft.ExecuteSQLTask" ns0:LocaleID="-1" ns0:ObjectName="SQL_Merge_Type1_SCD" ns0:ThreadHint="0">
+      <ns0:Variables />
+      <ns0:ObjectData>
+        <ns1:SqlTaskData ns1:Connection="{C1000000-0000-0000-0000-000000000001}" ns1:SqlStatementSource="MERGE dbo.DimVleResource AS target USING stg.DimVleResource AS source   ON target.id_site = source.id_site WHEN MATCHED AND (     target.code_module &lt;&gt; source.code_module     OR target.code_presentation &lt;&gt; source.code_presentation     OR target.activity_type &lt;&gt; source.activity_type     OR ISNULL(target.week_from, -9999) &lt;&gt; ISNULL(source.week_from, -9999)     OR ISNULL(target.week_to, -9999) &lt;&gt; ISNULL(source.week_to, -9999) ) THEN     UPDATE SET         target.code_module = source.code_module,         target.code_presentation = source.code_presentation,         target.activity_type = source.activity_type,         target.week_from = source.week_from,         target.week_to = source.week_to WHEN NOT MATCHED BY TARGET THEN     INSERT (id_site, code_module, code_presentation, activity_type, week_from, week_to)     VALUES (source.id_site, source.code_module, source.code_presentation, source.activity_type, source.week_from, source.week_to);" />
+      </ns0:ObjectData>
+    </ns0:Executable>
+  </ns0:Executables>
+  <ns0:PrecedenceConstraints>
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_Trunc_To_DFT]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0003-000000000021}" ns0:From="Package\SQL_Truncate_Staging" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_Trunc_To_DFT" ns0:To="Package\DFT_Load" />
+    <ns0:PrecedenceConstraint ns0:refId="Package.PrecedenceConstraints[Constraint_DFT_To_Merge]" ns0:CreationName="" ns0:DTSID="{D2000000-0000-0000-0003-000000000022}" ns0:From="Package\DFT_Load" ns0:LogicalAnd="True" ns0:ObjectName="Constraint_DFT_To_Merge" ns0:To="Package\SQL_Merge_Type1_SCD" />
+  </ns0:PrecedenceConstraints>
+</ns0:Executable>

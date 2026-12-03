@@ -1,7 +1,14 @@
-
 {
-  "DataWarehouseConnection": "Data Source=localhost;Initial Catalog=StudentAnalytics_DW;Integrated Security=True;TrustServerCertificate=True;",
+  "DataWarehouseConnection": "Data Source=localhost;Initial Catalog=StudentAnalytics_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;TrustServerCertificate=True;",
   "FlatFileDirectory": "..\\..\\data\\raw\\",
+  "SampleVleFilePath": "..\\..\\data\\samples\\sample_studentVle_10k.csv",
+  "FlatFileFormat": {
+    "Delimiter": ",",
+    "TextQualifier": "\"",
+    "CodePage": 65001,
+    "HeaderRow": true,
+    "NullMarker": "?"
+  },
   "SSIS_Parameters": {
     "DefaultBufferMaxRows": 100000,
     "DefaultBufferSize": 52428800,
