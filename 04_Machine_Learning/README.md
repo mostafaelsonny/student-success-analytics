@@ -8,13 +8,18 @@
 ---
 
 ## 🗂️ هيكل المجلد
-- `notebooks/`: دفاتر الأكواد الاستكشافية والتدريبية (EDA, Baselines, Final LightGBM).
+- `notebooks/`: دفاتر الأكواد الاستكشافية والتدريبية:
+  - [`01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb): استكشاف بيانات OULAD، توزيع `final_result` (52.80% At-Risk)، وتحديد عازل اليوم 28 (`BI-05`).
+- `reports/figures/`: الرسوم البيانية الاستكشافية (`target_distribution.png`, `withdrawal_timing_day28.png`, `demographics_by_target.png`, `early_assessments_day28.png`).
 - `src/`: كود الإنتاج النظيف:
   - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28.
   - `train.py`: التدريب باستخدام GroupKFold لمنع تسرب الهوية عبر الفصول.
   - `inference.py`: استخراج التنبؤات وفئات الخطورة.
 - `models/`: أوزان النماذج المحفوظة (`.joblib`).
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
+
+## 📑 الوثائق المرتبطة
+- 📖 [وثيقة صياغة مشكلة تعلم الآلة (docs/ml_problem_formulation.md)](../docs/ml_problem_formulation.md)
 
 ---
 
