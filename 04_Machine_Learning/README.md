@@ -12,14 +12,19 @@
   - [`01_data_exploration.ipynb`](notebooks/01_data_exploration.ipynb): استكشاف بيانات OULAD، توزيع `final_result` (52.80% At-Risk)، وتحديد عازل اليوم 28 (`BI-05`).
 - `reports/figures/`: الرسوم البيانية الاستكشافية (`target_distribution.png`, `withdrawal_timing_day28.png`, `demographics_by_target.png`, `early_assessments_day28.png`).
 - `src/`: كود الإنتاج النظيف:
-  - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28.
+  - `feature_engineering.py`: استخراج الميزات المبكرة مع فرض عازل اليوم 28 ومنع تسرب البيانات (`BI-11`).
+  - `prepare_day28_dataset.py`: سكربت تجهيز وتوليد مصفوفة خصائص اليوم 28 (`32,593` تسجيل × `33` ميزة).
   - `train.py`: التدريب باستخدام GroupKFold لمنع تسرب الهوية عبر الفصول.
   - `inference.py`: استخراج التنبؤات وفئات الخطورة.
+- `tests/`: اختبارات التحقق البرمجي:
+  - `test_feature_leakage.py`: اختبارات `pytest` لعازل اليوم 28 ومنع تسرب البيانات.
+- `data/processed/`: مصفوفة الخصائص المعالجة (`day28_feature_matrix.csv`).
 - `models/`: أوزان النماذج المحفوظة (`.joblib`).
 - `requirements.txt`: متطلبات بيئة بايثون الدقيقة.
 
 ## 📑 الوثائق المرتبطة
 - 📖 [وثيقة صياغة مشكلة تعلم الآلة (docs/ml_problem_formulation.md)](../docs/ml_problem_formulation.md)
+- 📖 [وثيقة مواصفات النموذج والخصائص (docs/ml_specification.md)](../docs/ml_specification.md)
 
 ---
 
