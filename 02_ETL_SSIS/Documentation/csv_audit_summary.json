@@ -178,6 +178,42 @@
   },
   "full_studentVle_present": true,
   "ssis_config_xml_check": {
+    "00_Connection_Test.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "00_Master_Load_Dimensions.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "01_Load_DimCourse.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "02_Load_DimAssessment.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "03_Load_DimVleResource.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
+    "04_Load_DimStudent.dtsx": {
+      "exists": true,
+      "valid_xml": true,
+      "duplicate_dtsids": [],
+      "nested_execute_package_precedence": []
+    },
     "FF_Assessments.conmgr": {
       "exists": true,
       "valid_xml": true

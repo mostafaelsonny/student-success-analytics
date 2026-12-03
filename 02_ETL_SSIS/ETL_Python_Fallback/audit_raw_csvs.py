@@ -67,14 +67,53 @@ def audit_csv(path: Path) -> dict:
 
 def check_ssis_xml_files() -> dict:
     checked = {}
-    targets = list(PACKAGES_DIR.glob("*.conmgr")) + [PACKAGES_DIR / "Project.params"]
+    targets = (
+        list(PACKAGES_DIR.glob("*.conmgr"))
+        + list(PACKAGES_DIR.glob("*.dtsx"))
+        + [PACKAGES_DIR / "Project.params"]
+    )
     for p in sorted(targets):
         if not p.exists():
             checked[p.name] = {"exists": False, "valid_xml": False}
             continue
         try:
-            ET.parse(p)
-            checked[p.name] = {"exists": True, "valid_xml": True}
+            tree = ET.parse(p)
+            root = tree.getroot()
+            entry: dict = {"exists": True, "valid_xml": True}
+            if p.suffix.lower() == ".dtsx":
+                dtsids = []
+                bad_precedence = []
+                for elem in root.iter():
+                    for k, v in elem.attrib.items():
+                        if k == "DTSID" or k.endswith("}DTSID"):
+                            dtsids.append(v)
+                    creation_name = next(
+                        (
+                            v
+                            for k, v in elem.attrib.items()
+                            if k == "CreationName" or k.endswith("}CreationName")
+                        ),
+                        "",
+                    )
+                    if creation_name == "Microsoft.ExecutePackageTask":
+                        for child in elem:
+                            if child.tag.endswith("PrecedenceConstraints"):
+                                bad_precedence.append(
+                                    elem.attrib.get(
+                                        "{www.microsoft.com/SqlServer/Dts}ObjectName",
+                                        "ExecutePackageTask",
+                                    )
+                                )
+                dups = sorted({d for d in dtsids if dtsids.count(d) > 1})
+                entry["duplicate_dtsids"] = dups
+                entry["nested_execute_package_precedence"] = bad_precedence
+                if dups or bad_precedence:
+                    entry["valid_xml"] = False
+                    entry["error"] = (
+                        f"duplicate_dtsids={dups}, "
+                        f"nested_execute_package_precedence={bad_precedence}"
+                    )
+            checked[p.name] = entry
         except ET.ParseError as exc:
             checked[p.name] = {"exists": True, "valid_xml": False, "error": str(exc)}
     return checked

@@ -65,14 +65,14 @@
                   <outputColumns>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_from_clean]" name="week_from_clean" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_from_clean]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">TRIM(week_from) == "?" || TRIM(week_from) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_from)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">TRIM(week_from) == "?" || TRIM(week_from) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_from)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]}) == "" ? NULL(DT_I4) : (DT_I4)TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_from]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(week_from) == "?" || TRIM(week_from) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_from)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_to_clean]" name="week_to_clean" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[week_to_clean]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">TRIM(week_to) == "?" || TRIM(week_to) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_to)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">TRIM(week_to) == "?" || TRIM(week_to) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_to)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]}) == "" ? NULL(DT_I4) : (DT_I4)TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[week_to]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(week_to) == "?" || TRIM(week_to) == "" ? NULL(DT_I4) : (DT_I4)TRIM(week_to)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>

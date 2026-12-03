@@ -58,14 +58,14 @@
                   <outputColumns>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_year]" name="presentation_year" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_year]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">(DT_I4)SUBSTRING(code_presentation, 1, 4)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">(DT_I4)SUBSTRING(code_presentation, 1, 4)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">(DT_I4)SUBSTRING(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]}, 1, 4)</property>
+                        <property dataType="System.String" name="FriendlyExpression">(DT_I4)SUBSTRING(code_presentation, 1, 4)</property>
                       </properties>
                     </outputColumn>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_session]" name="presentation_session" dataType="wstr" length="10" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[presentation_session]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">SUBSTRING(code_presentation, 5, 1)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">SUBSTRING(code_presentation, 5, 1)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">SUBSTRING(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[code_presentation]}, 5, 1)</property>
+                        <property dataType="System.String" name="FriendlyExpression">SUBSTRING(code_presentation, 5, 1)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>

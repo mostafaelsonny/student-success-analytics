@@ -64,8 +64,8 @@
                   <outputColumns>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[date_due_clean]" name="date_due_clean" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[date_due_clean]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">TRIM(date) == "?" || TRIM(date) == "" ? NULL(DT_I4) : (DT_I4)TRIM(date)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">TRIM(date) == "?" || TRIM(date) == "" ? NULL(DT_I4) : (DT_I4)TRIM(date)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[date]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[date]}) == "" ? NULL(DT_I4) : (DT_I4)TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[date]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(date) == "?" || TRIM(date) == "" ? NULL(DT_I4) : (DT_I4)TRIM(date)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>

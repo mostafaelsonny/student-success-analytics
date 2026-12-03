@@ -76,8 +76,8 @@
                   <outputColumns>
                     <outputColumn refId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[imd_band_clean]" name="imd_band_clean" dataType="wstr" length="50" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" truncationRowDisposition="FailComponent" lineageId="Package\DFT_Load\DC_Transform.Outputs[Derived Column Output].Columns[imd_band_clean]">
                       <properties>
-                        <property dataType="System.String" name="Expression" containsID="true">TRIM(imd_band) == "?" || TRIM(imd_band) == "" ? NULL(DT_WSTR, 50) : TRIM(imd_band)</property>
-                        <property dataType="System.String" name="FriendlyExpression" containsID="true">TRIM(imd_band) == "?" || TRIM(imd_band) == "" ? NULL(DT_WSTR, 50) : TRIM(imd_band)</property>
+                        <property dataType="System.String" name="Expression" containsID="true">TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]}) == "?" || TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]}) == "" ? NULL(DT_WSTR, 50) : TRIM(#{Package\DFT_Load\FF_Source.Outputs[Flat File Source Output].Columns[imd_band]})</property>
+                        <property dataType="System.String" name="FriendlyExpression">TRIM(imd_band) == "?" || TRIM(imd_band) == "" ? NULL(DT_WSTR, 50) : TRIM(imd_band)</property>
                       </properties>
                     </outputColumn>
                   </outputColumns>
