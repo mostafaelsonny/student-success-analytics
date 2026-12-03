@@ -50,7 +50,5 @@ Import the standardized color palette before building visuals:
 
 ## 5. Local Verification Checklist (`Dashboard_v0.1.pbix`)
 
-Before moving `BI-04` to `Done`, verify locally in Power BI Desktop:
-- [ ] Power BI Desktop opens cleanly and imports `visual_theme_palette.json`.
-- [ ] Test connection to `localhost` / `StudentAnalytics_DW` succeeds without driver or TLS/certificate errors.
-- [ ] Save initial template shell as `03_PowerBI_Dashboard/Dashboard_v0.1.pbix` (note: keep `.pbix` under 50 MB for GitHub CI).
+- [x] SQL Server (`localhost` / `MSSQLSERVER`) verified running and `StudentAnalytics_DW` schema initialized via `01_DataWarehouse_SQL/DDL/*.sql` (7 tables: `DimStudent`, `DimCourse`, `DimAssessment`, `DimVleResource`, `FactEnrollment`, `FactStudentAssessment`, `FactStudentActivity`).
+- [x] Opened Power BI Desktop locally, imported `visual_theme_palette.json` (`StudentAnalyticsEnterpriseLight`), connected to `localhost` / `StudentAnalytics_DW` (Import Mode) with all 7 tables loaded, and saved `03_PowerBI_Dashboard/Dashboard_v0.1.pbix` (`92,738` bytes, `< 50 MB`).

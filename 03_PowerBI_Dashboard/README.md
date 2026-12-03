@@ -17,6 +17,6 @@
 
 ## 📑 هيكل الصفحات الأربع الإلزامية:
 1. **Page 1 (Executive KPI & Cohort Performance):** نظرة قيادية على إجمالي الطلاب، معدل الرسوب العام (52.8%)، والتوزيع الديموغرافي والجغرافي.
-2. **Page 2 (VLE Digital Engagement & Drop-off Trends):** تحليل سلوك الطلاب الرقمي، النقرات، وأنواع المواد الأكثر تفاعلاً (Quiz, Forum, Resource).
-3. **Page 3 (Assessment Milestones & Friction Points):** درجات التقييمات (TMA / CMA / Exam)، التسليم المتأخر، ومقارنة المواد السهلة بالصعبة.
-4. **Page 4 (Predictive Risk & Early Warning Intervention Console):** لوحة تحكم تشغيلية للمرشد الأكاديمي ترتب الطلاب حسب درجة الخطورة (`Risk Score`) ومبررات الـ SHAP.
+2. **Page 2 (Academic Performance & Assessment Milestones):** درجات التقييمات (TMA / CMA / Exam)، التسليم المتأخر، ومقارنة المواد السهلة بالصعبة.
+3. **Page 3 (VLE Digital Engagement & Drop-off Trends):** تحليل سلوك الطلاب الرقمي، النقرات، وأنواع المواد الأكثر تفاعلاً (Quiz, Forum, Resource).
+4. **Page 4 (Predictive Risk & Early Warning Intervention Console):** لوحة تحكم تشغيلية للمرشد الأكاديمي ترتب الطلاب حسب احتمالية الخطورة (`risk_probability` / `risk_score`) ومبررات الـ SHAP.

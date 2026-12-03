@@ -62,21 +62,21 @@
 ---
 
 ### Page 4 — Academic Risk (`Early Warning & Predictive Intervention Console`)
-*(Dependent on Day 6 `ML_Predictions` / `vw_AcademicRiskAnalytics` integration at enrollment grain)*
+*(Dependent on `BI-26` / `BI-28` / `BI-31` / `BI-32` — thresholds aligned with `04_Machine_Learning/src/inference.py` pending final ML model & SQL schema sign-off)*
 
 | KPI / Measure | Planned DAX Logic | Source Table(s) | Notes |
 | :--- | :--- | :--- | :--- |
-| `At-Risk / Intervention Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[requires_intervention] = 1)` | `ML_Predictions` | Tuned LightGBM threshold `>= 0.37` |
+| `At-Risk / Intervention Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[requires_intervention] = TRUE())` | `ML_Predictions` | Aligned with `inference.py` (`prob >= 0.40`; pending final `BI-28/BI-31` sign-off) |
 | `Intervention Rate %` | `DIVIDE([At-Risk / Intervention Count], [Total Enrollments])` | `ML_Predictions` / `FactEnrollment` | Share flagged for advisor outreach |
-| `Critical Risk Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Critical Risk")` | `ML_Predictions` | `risk_score >= 0.70` |
-| `Moderate Risk Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Moderate Risk")` | `ML_Predictions` | `0.40 <= risk_score < 0.70` |
-| `Safe Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Safe")` | `ML_Predictions` | `risk_score < 0.40` |
-| `Avg Risk Score` | `AVERAGE('ML_Predictions'[risk_score])` | `ML_Predictions` | Mean predicted probability |
+| `Critical Risk Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Critical Risk")` | `ML_Predictions` | `risk_probability >= 0.70` |
+| `Moderate Risk Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Moderate Risk")` | `ML_Predictions` | `0.40 <= risk_probability < 0.70` |
+| `Safe / Low Risk Count` | `CALCULATE(COUNTROWS('ML_Predictions'), 'ML_Predictions'[risk_tier] = "Safe / Low Risk")` | `ML_Predictions` | `risk_probability < 0.40` |
+| `Avg Risk Probability` | `AVERAGE('ML_Predictions'[risk_probability])` | `ML_Predictions` | Current `inference.py` field (`risk_probability` / `risk_score` pending `BI-26`) |
 
 ---
 
-## 3. Open Alignment Notes for Data Warehouse & Team Lead
+## 3. Alignment Notes for Data Warehouse & Team Lead
 
 1. **Enrollment-varying attributes (`docs/relationships.md`):** `num_of_prev_attempts`, `studied_credits`, and `age_band` vary across enrollments for the same student (`1,474`, `1,199`, and `73` cases) and are currently in `dbo.DimStudent` (`UX_DimStudent_Id`). Confirm with Monzer (`BI-09`) whether they will be moved to `dbo.FactEnrollment` before building demographic slicers.
 2. **Warehouse naming alignment:** SQL DDL uses database `StudentAnalytics_DW`, dimension `dbo.DimVleResource`, and column `FactStudentActivity[date_relative]`. All Power BI model references and DAX measures will use these exact SQL names.
-3. **Page 2 / Page 3 ordering:** Confirm with Mostafa & Ebrahim whether Page 2 is *Academic Performance* and Page 3 is *Student Engagement* (matching Trello `BI-10/21/27/51`) or vice versa (`03_PowerBI_Dashboard/README.md`).
+3. **Page 2 / Page 3 ordering (Confirmed):** Aligned across `03_PowerBI_Dashboard/README.md`, `BI-10`, and Trello: **Page 2 = Academic Performance & Assessment Milestones**, **Page 3 = VLE Digital Engagement & Drop-off Trends**.
