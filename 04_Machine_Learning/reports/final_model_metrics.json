@@ -1,0 +1,70 @@
+{
+  "n_splits": 5,
+  "group_key": "id_student",
+  "unique_students": 28785,
+  "total_enrollments": 32593,
+  "selected_model": "LightGBM",
+  "intervention_threshold": 0.4,
+  "cv_comparison": [
+    {
+      "model": "GradientBoosting",
+      "oof_roc_auc": 0.8397,
+      "oof_pr_auc": 0.8753,
+      "recall_at_0_40": 0.8081,
+      "precision_at_0_40": 0.7322,
+      "f1_at_0_40": 0.7683,
+      "accuracy_at_0_40": 0.7426,
+      "f1_at_0_50": 0.7577,
+      "accuracy_at_0_50": 0.758,
+      "tn_0_40": 10299,
+      "fp_0_40": 5086,
+      "fn_0_40": 3303,
+      "tp_0_40": 13905
+    },
+    {
+      "model": "XGBoost",
+      "oof_roc_auc": 0.8413,
+      "oof_pr_auc": 0.877,
+      "recall_at_0_40": 0.7842,
+      "precision_at_0_40": 0.753,
+      "f1_at_0_40": 0.7683,
+      "accuracy_at_0_40": 0.7503,
+      "f1_at_0_50": 0.7516,
+      "accuracy_at_0_50": 0.7586,
+      "tn_0_40": 10959,
+      "fp_0_40": 4426,
+      "fn_0_40": 3713,
+      "tp_0_40": 13495
+    },
+    {
+      "model": "LightGBM",
+      "oof_roc_auc": 0.8406,
+      "oof_pr_auc": 0.8765,
+      "recall_at_0_40": 0.7852,
+      "precision_at_0_40": 0.7526,
+      "f1_at_0_40": 0.7685,
+      "accuracy_at_0_40": 0.7503,
+      "f1_at_0_50": 0.7514,
+      "accuracy_at_0_50": 0.7579,
+      "tn_0_40": 10944,
+      "fp_0_40": 4441,
+      "fn_0_40": 3697,
+      "tp_0_40": 13511
+    },
+    {
+      "model": "RandomForest",
+      "oof_roc_auc": 0.8309,
+      "oof_pr_auc": 0.8674,
+      "recall_at_0_40": 0.8033,
+      "precision_at_0_40": 0.7259,
+      "f1_at_0_40": 0.7626,
+      "accuracy_at_0_40": 0.736,
+      "f1_at_0_50": 0.7358,
+      "accuracy_at_0_50": 0.746,
+      "tn_0_40": 10165,
+      "fp_0_40": 5220,
+      "fn_0_40": 3385,
+      "tp_0_40": 13823
+    }
+  ]
+}

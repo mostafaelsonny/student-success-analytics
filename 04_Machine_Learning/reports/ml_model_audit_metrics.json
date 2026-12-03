@@ -1,0 +1,96 @@
+{
+  "leakage_audit": {
+    "forbidden_columns_in_X": [],
+    "min_days_since_last_click": 0.0,
+    "max_implied_vle_day": 28,
+    "groupkfold_splits": 5,
+    "max_student_overlap": 0,
+    "leakage_audit_passed": true
+  },
+  "performance_at_0_40": {
+    "roc_auc": 0.8406,
+    "pr_auc": 0.8765,
+    "recall": 0.7853,
+    "precision": 0.7526,
+    "f1": 0.7686,
+    "brier_score": 0.1607
+  },
+  "confusion_matrix_0_40": {
+    "tn": 10943,
+    "fp": 4442,
+    "fn": 3695,
+    "tp": 13513
+  },
+  "false_negative_analysis": {
+    "fn_count": 3695,
+    "fn_median_clicks": 308.0,
+    "tp_median_clicks": 54.0,
+    "fn_fail_count": 2004,
+    "fn_withdrawn_count": 1691
+  },
+  "subgroup_fairness": [
+    {
+      "attribute": "gender",
+      "subgroup": "F",
+      "count": 14718,
+      "at_risk_rate": 0.5156,
+      "roc_auc": 0.8299,
+      "recall": 0.7598,
+      "precision": 0.7413
+    },
+    {
+      "attribute": "gender",
+      "subgroup": "M",
+      "count": 17875,
+      "at_risk_rate": 0.5381,
+      "roc_auc": 0.8485,
+      "recall": 0.8054,
+      "precision": 0.7612
+    },
+    {
+      "attribute": "age_band",
+      "subgroup": "0-35",
+      "count": 22944,
+      "at_risk_rate": 0.5497,
+      "roc_auc": 0.8409,
+      "recall": 0.8038,
+      "precision": 0.753
+    },
+    {
+      "attribute": "age_band",
+      "subgroup": "35-55",
+      "count": 9433,
+      "at_risk_rate": 0.4784,
+      "roc_auc": 0.8341,
+      "recall": 0.7343,
+      "precision": 0.7525
+    },
+    {
+      "attribute": "age_band",
+      "subgroup": "55<=",
+      "count": 216,
+      "at_risk_rate": 0.3843,
+      "roc_auc": 0.8627,
+      "recall": 0.7349,
+      "precision": 0.6932
+    },
+    {
+      "attribute": "disability",
+      "subgroup": "N",
+      "count": 29429,
+      "at_risk_rate": 0.5182,
+      "roc_auc": 0.84,
+      "recall": 0.7774,
+      "precision": 0.75
+    },
+    {
+      "attribute": "disability",
+      "subgroup": "Y",
+      "count": 3164,
+      "at_risk_rate": 0.6185,
+      "roc_auc": 0.8362,
+      "recall": 0.8467,
+      "precision": 0.7714
+    }
+  ]
+}
