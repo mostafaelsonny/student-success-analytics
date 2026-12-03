@@ -1,0 +1,37 @@
+{
+  "dataset": {
+    "total_rows": 32593,
+    "train_rows": 26074,
+    "test_rows": 6519,
+    "n_features": 33,
+    "at_risk_rate": 0.528,
+    "random_state": 42
+  },
+  "dummy_most_frequent": {
+    "threshold": 0.5,
+    "accuracy": 0.528,
+    "precision": 0.528,
+    "recall": 1.0,
+    "f1": 0.6911,
+    "roc_auc": 0.5,
+    "pr_auc": 0.528
+  },
+  "logistic_regression_thr_0_50": {
+    "threshold": 0.5,
+    "accuracy": 0.7469,
+    "precision": 0.8003,
+    "recall": 0.6938,
+    "f1": 0.7432,
+    "roc_auc": 0.8301,
+    "pr_auc": 0.8647
+  },
+  "logistic_regression_thr_0_40": {
+    "threshold": 0.4,
+    "accuracy": 0.7374,
+    "precision": 0.7233,
+    "recall": 0.8141,
+    "f1": 0.766,
+    "roc_auc": 0.8301,
+    "pr_auc": 0.8647
+  }
+}
