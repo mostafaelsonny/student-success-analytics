@@ -7,11 +7,9 @@
 --   Compressed Full Backup with CHECKSUM, and RESTORE VERIFYONLY
 --   for StudentAnalytics_DW.
 --
--- Usage (sqlcmd):
---   sqlcmd -S localhost -E -b -v BackupFilePath="D:\StudentDW_Final_Backup.bak" -i "01_DataWarehouse_SQL\Scripts\07_Backup_And_Integrity_Check.sql"
+-- Usage (sqlcmd — BackupFilePath is required):
+--   sqlcmd -S localhost -E -b -v BackupFilePath="C:\Backup\StudentDW_Final_Backup.bak" -i "01_DataWarehouse_SQL\Scripts\07_Backup_And_Integrity_Check.sql"
 -- =======================================================================
-
-:setvar BackupFilePath "D:\FACULTY\year 3\year 3 first term\BI\project\student-success-analytics\StudentDW_Final_Backup.bak"
 
 USE master;
 GO
@@ -21,7 +19,10 @@ PRINT 'BI-38: STEP 1 - DATABASE INTEGRITY CHECK (DBCC CHECKDB)';
 PRINT '=================================================================';
 
 DBCC CHECKDB (N'StudentAnalytics_DW') WITH NO_INFOMSGS, ALL_ERRORMSGS;
-PRINT 'DBCC CHECKDB PASSED: 0 allocation or consistency errors.';
+IF @@ERROR = 0
+    PRINT 'DBCC CHECKDB PASSED: 0 allocation or consistency errors.';
+ELSE
+    RAISERROR('DBCC CHECKDB reported errors. Review output above.', 16, 1);
 GO
 
 PRINT '=================================================================';
