@@ -56,14 +56,14 @@ The processed feature matrix ([`day28_feature_matrix.csv`](../04_Machine_Learnin
 | **F1-Score** | **0.7686** | — | ✅ Passed |
 | **Brier Score (Calibration)** | **0.1607** | `< 0.25` | ✅ Passed |
 
+> **Metric source note:** The figures in the final-model table and confusion matrix are sourced from [`ml_model_audit_metrics.json`](../04_Machine_Learning/reports/ml_model_audit_metrics.json) (`BI-46` audit). The earlier CV model-selection artifact [`final_model_metrics.json`](../04_Machine_Learning/reports/final_model_metrics.json) (`BI-28`) records `Recall = 0.7852`, `F1 = 0.7685`, `TP = 13,511`, `TN = 10,944`, `FP = 4,441`, and `FN = 3,697`, compared with `0.7853`, `0.7686`, `13,513`, `10,943`, `4,442`, and `3,695` in the audit artifact. The small difference reflects separate OOF evaluation runs; both artifacts report the same model and similar performance.
+
 ### 5.3.3 Confusion matrix (`OOF LightGBM @ 0.40`, `n = 32,593`)
 
 | Actual \ Predicted | Predicted Safe (`0`) | Predicted At-Risk (`1`) |
 |---|---:|---:|
 | **Actual Safe (`0`)** | `TN = 10,943` | `FP = 4,442` |
 | **Actual At-Risk (`1`)** | `FN = 3,695` | `TP = 13,513` |
-
-> **Metric Source Note:** The primary audit figures above (`Recall = 0.7853`, `F1 = 0.7686`, `TP = 13,513`, `TN = 10,943`, `FP = 4,442`, `FN = 3,695`, `Brier = 0.1607`) are sourced from [`ml_model_audit_metrics.json`](../04_Machine_Learning/reports/ml_model_audit_metrics.json) (`BI-46` audit). The earlier CV model-selection artifact [`final_model_metrics.json`](../04_Machine_Learning/reports/final_model_metrics.json) (`BI-28`) records `Recall = 0.7852`, `F1 = 0.7685`, `TP = 13,511`, `TN = 10,944`, `FP = 4,441`, `FN = 3,697` — a `0.0001` (2-row) difference due to separate OOF evaluation runs, with both files confirming the same model performance.
 
 ### 5.3.4 Subgroup fairness summary (`@ 0.40`)
 
