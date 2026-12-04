@@ -18,7 +18,12 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from baseline_model import build_preprocessor  # noqa: E402
-from export_predictions_to_sql import export_dataframe_to_sql  # noqa: E402
+from export_predictions_to_sql import (  # noqa: E402
+    detect_sqlserver_driver,
+    export_dataframe_to_sql,
+    load_features_from_sql,
+    prepare_and_export,
+)
 from feature_engineering import get_feature_columns  # noqa: E402
 from inference import build_sql_predictions_dataframe, score_student  # noqa: E402
 
@@ -93,3 +98,123 @@ def test_build_sql_predictions_and_export_with_reconciliation(tmp_path):
     single = score_student(X.iloc[0].to_dict(), model_path=str(model_path))
     assert 0.0 <= single["risk_probability"] <= 1.0
     assert single["predicted_class"] in {"At-Risk", "Successful"}
+
+
+def test_bidirectional_sql_pull_score_and_push_roundtrip(tmp_path):
+    """
+    Verifies full round-trip: pull Day 28 features from SQL (vw_ML_Features_Day28),
+    score with early_warning_model.joblib + SHAP, and push back to ML_Predictions.
+    """
+    ml_dir = Path(__file__).resolve().parent.parent
+    real_matrix = pd.read_csv(ml_dir / "data" / "processed" / "day28_feature_matrix.csv").head(25).copy()
+    # Inject a forbidden column in SQL source to verify load_features_from_sql strips it
+    real_matrix["date_unregistration"] = 45
+
+    engine = create_engine(f"sqlite:///{tmp_path / 'roundtrip_dw.db'}")
+    real_matrix.to_sql("vw_ML_Features_Day28", con=engine, index=False, if_exists="replace")
+
+    pulled = load_features_from_sql(engine, view_name="dbo.vw_ML_Features_Day28")
+    assert len(pulled) == 25
+    assert "date_unregistration" not in pulled.columns
+
+    # Prepare temporary ml_dir mirror pointing to the real saved model
+    temp_ml = tmp_path / "ml_pkg"
+    (temp_ml / "models").mkdir(parents=True)
+    (temp_ml / "data" / "processed").mkdir(parents=True)
+    (temp_ml / "reports" / "figures").mkdir(parents=True)
+    model_bytes = (ml_dir / "models" / "early_warning_model.joblib").read_bytes()
+    (temp_ml / "models" / "early_warning_model.joblib").write_bytes(model_bytes)
+
+    exported_df = prepare_and_export(ml_dir=temp_ml, source="sql", dry_run=False, engine=engine)
+    assert len(exported_df) == 25
+    assert exported_df["risk_probability"].between(0.0, 1.0).all()
+    assert exported_df["top_reasons"].notnull().all()
+
+    written = pd.read_sql("SELECT * FROM ML_Predictions", con=engine)
+    assert len(written) == 25
+    assert isinstance(detect_sqlserver_driver(), str)
+
+
+def test_fallback_star_schema_sql_extraction(tmp_path):
+    """
+    Verifies the Star Schema fallback path in load_features_from_sql() when
+    vw_ML_Features_Day28 does not exist:
+    - DimAssessment uses date_due (and has NO CourseKey).
+    - FactEnrollment provides per-enrollment age_band, num_of_prev_attempts, studied_credits.
+    - Post-Day-28 activity and assessments are excluded.
+    """
+    engine = create_engine(f"sqlite:///{tmp_path / 'star_schema_dw.db'}")
+
+    pd.DataFrame(
+        [
+            {
+                "StudentKey": 1,
+                "id_student": 7001,
+                "gender": "F",
+                "region": "London",
+                "highest_education": "HE Qualification",
+                "imd_band": "50-60%",
+                "age_band": "0-35",
+                "num_of_prev_attempts": 0,
+                "studied_credits": 60,
+                "disability": "N",
+            }
+        ]
+    ).to_sql("DimStudent", con=engine, index=False)
+
+    pd.DataFrame(
+        [{"CourseKey": 1, "code_module": "AAA", "code_presentation": "2013J"}]
+    ).to_sql("DimCourse", con=engine, index=False)
+
+    # DimAssessment intentionally has NO CourseKey and uses date_due per DDL
+    pd.DataFrame(
+        [
+            {"AssessmentKey": 1, "id_assessment": 100, "code_module": "AAA", "code_presentation": "2013J", "assessment_type": "TMA", "date_due": 20, "weight": 10.0},
+            {"AssessmentKey": 2, "id_assessment": 101, "code_module": "AAA", "code_presentation": "2013J", "assessment_type": "TMA", "date_due": 60, "weight": 20.0},
+        ]
+    ).to_sql("DimAssessment", con=engine, index=False)
+
+    pd.DataFrame(
+        [{"VleResourceKey": 1, "id_site": 500, "code_module": "AAA", "code_presentation": "2013J", "activity_type": "forumng"}]
+    ).to_sql("DimVleResource", con=engine, index=False)
+
+    # FactEnrollment holds the authoritative per-enrollment values differing from DimStudent
+    pd.DataFrame(
+        [
+            {
+                "EnrollmentKey": 1,
+                "StudentKey": 1,
+                "CourseKey": 1,
+                "date_registration": -12,
+                "date_unregistration": None,
+                "age_band": "35-55",
+                "num_of_prev_attempts": 2,
+                "studied_credits": 120,
+                "final_result": "Pass",
+            }
+        ]
+    ).to_sql("FactEnrollment", con=engine, index=False)
+
+    pd.DataFrame(
+        [
+            {"ActivityKey": 1, "StudentKey": 1, "VleResourceKey": 1, "CourseKey": 1, "date_relative": 10, "sum_click": 25},
+            {"ActivityKey": 2, "StudentKey": 1, "VleResourceKey": 1, "CourseKey": 1, "date_relative": 45, "sum_click": 999},
+        ]
+    ).to_sql("FactStudentActivity", con=engine, index=False)
+
+    pd.DataFrame(
+        [
+            {"StudentAssessmentKey": 1, "StudentKey": 1, "AssessmentKey": 1, "CourseKey": 1, "date_submitted": 18, "score": 84.0},
+            {"StudentAssessmentKey": 2, "StudentKey": 1, "AssessmentKey": 2, "CourseKey": 1, "date_submitted": 55, "score": 99.0},
+        ]
+    ).to_sql("FactStudentAssessment", con=engine, index=False)
+
+    pulled = load_features_from_sql(engine, view_name="dbo.vw_ML_Features_Day28")
+    assert len(pulled) == 1
+    row = pulled.iloc[0]
+    assert row["age_band"] == "35-55"
+    assert row["num_of_prev_attempts"] == 2
+    assert row["studied_credits"] == 120
+    assert row["total_clicks_day28"] == 25
+    assert row["avg_early_score"] == 84.0
+    assert row["target_at_risk"] == 0
