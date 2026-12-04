@@ -89,7 +89,7 @@ Database `StudentAnalytics_DW` (`Latin1_General_100_CI_AS_SC_UTF8`) uses a **Sta
 | `dbo.FactEnrollment` | `EnrollmentKey` | `(StudentKey, CourseKey)` (`UQ_FactEnrollment_StudentCourse`) | 32,593 | `age_band`, `num_of_prev_attempts`, `studied_credits`, `date_registration`, `date_unregistration`, `registration_duration_days`, `final_result`, `is_passed`, `is_distinction`, `is_failed`, `is_withdrawn` |
 | `dbo.FactStudentAssessment` | `StudentAssessmentKey` | `(StudentKey, AssessmentKey)` (`UQ_FactStudentAssessment_StudentAssessment`) | 173,912 | `date_submitted` (FK `DimDate`), `is_banked`, `score` (`NULL` preserved), `is_missing_score`, `weighted_score`, `is_submitted_late`, `days_late` |
 | `dbo.FactStudentActivity` | `ActivityKey` | Raw interaction log *(no dedup)* | 10,655,280 | `date_relative` (FK `DimDate`), `sum_click`, `is_before_day_0`, `is_before_day_28`; indexed post-load with `CCIX_FactStudentActivity` |
-| `dbo.ML_Predictions` | `PredictionKey` | `(id_student, code_module, code_presentation)` | 32,593 | `risk_probability`, `predicted_at_risk`, `risk_tier` (`Critical`/`Moderate`/`Safe`), `top_reasons` (SHAP), `model_version` |
+| `dbo.ML_Predictions` | `PK_ML_Predictions` on `(id_student, code_module, code_presentation)` | `(id_student, code_module, code_presentation)` | 32,593 | `cutoff_day`, `predicted_class` (`At-Risk` / `Successful`), `risk_probability`, `risk_tier` (`Critical Risk` / `Moderate Risk` / `Safe / Low Risk`), `requires_intervention` (`BIT`), `top_reasons`, `model_version`, `created_at` |
 
 #### Analytical SQL views (`01_create_analytical_views.sql` — `BI-26`)
 1. `dbo.vw_PowerBI_EnrollmentSummary` (Page 1, 32,593 rows)
