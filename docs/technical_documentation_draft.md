@@ -48,3 +48,4 @@ The team notes propose using `studentInfo.final_result` to define a candidate ou
 - Project assignment: [`PowerBI_Project_Description.pdf`](../PowerBI_Project_Description.pdf)
 - Initial load reconciliation & ETL audit (BI-17): [Initial Load Audit Report](audit_reports/initial_load_audit.md)
 - ETL & Data Warehouse chapter draft: [Chapter 3 — ETL Process & Data Warehouse Architecture](../05_Documentation_Report/Report_Drafts/Chapter_3_ETL_and_DataWarehouse.md)
+- Expanded 4-chapter report draft (BI-29): [Student Success Analytics — Technical Report Draft v0.5](Draft_Report_v0.5.md)

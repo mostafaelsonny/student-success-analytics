@@ -31,7 +31,7 @@ Before numeric casting, SSIS `Derived Column` transformations trim text and conv
 - **Dimension Loading (`BI-08`):** `01_Load_DimCourse.dtsx` (derives `presentation_year` and `presentation_session`), `02_Load_DimAssessment.dtsx` (maps `date` to `date_due`), `03_Load_DimVleResource.dtsx`, `04_Load_DimStudent.dtsx` (uses `Sort` with `EliminateDuplicates = true` on `id_student`), and `00_Master_Load_Dimensions.dtsx`.
 - **Master Orchestration (`BI-25`):** `Master_ETL_Orchestrator.dtsx` runs four sequential stages: `SEQ_01_Truncate_Staging` ➔ `SEQ_02_Core_Staging_Loads` ➔ `SEQ_03_Heavy_Staging_Loads` ➔ `SEQ_04_Load_Dimensions_SCD`. Every staging load begins with `TRUNCATE TABLE` and dimensions use set-based `T-SQL MERGE` (`Type 1 SCD`), making full reruns idempotent.
 
-Because command-line `DTExec /Execute` requires a licensed SSIS runtime service (`0xC000F427`) or interactive Visual Studio SSDT execution, all 14 packages were validated via `DTExec.exe /Validate` while local database population and benchmarking in `StudentAnalytics_DW` were verified with the parity Python loaders (`load_staging_py.py` and `load_dimensions_py.py`). Full reconciliation counts are documented in [Initial Load Reconciliation & ETL Audit Report](../../docs/audit_reports/initial_load_audit.md).
+Because command-line `DTExec /Execute` requires a licensed SSIS runtime service (`0xC000F427`) or interactive Visual Studio SSDT execution, all 14 packages were validated via `DTExec.exe /Validate`, packaged into `02_ETL_SSIS/Deployment/StudentAnalytics_ETL.ispac` (`BI-37`) with audit logging to `dbo.ETL_Log` (`01_create_etl_log_table.sql`), and verified locally against `StudentAnalytics_DW` using the parity Python loaders (`load_staging_py.py` and `load_dimensions_py.py`). Full reconciliation counts are documented in [Initial Load Reconciliation & ETL Audit Report](../../docs/audit_reports/initial_load_audit.md).
 
 ---
 
@@ -55,22 +55,26 @@ Created by `01_create_staging_tables.sql` (7 raw landing tables matching CSV str
 
 | Table | Surrogate PK | Business Key (Unique Index) | Grain & Meaning | Key Attributes & Transformations |
 |---|---|---|---|---|
-| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | One unique student (`28,785` expected rows) | `gender`, `region`, `highest_education`, `imd_band` (`?` ➔ `NULL`), `age_band`, `num_of_prev_attempts`, `studied_credits`, `disability`, `IsActive`, `CreatedDate` |
+| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | One unique student (`28,785` expected rows) | `gender`, `region`, `highest_education`, `imd_band` (`?` ➔ `NULL`), `disability`, `IsActive`, `CreatedDate` |
 | `dbo.DimCourse` | `CourseKey` | `(code_module, code_presentation)` (`UX_DimCourse_ModulePres`) | One module presentation (`22` expected rows) | `module_presentation_length`, derived `presentation_year` (`INT`), derived `presentation_session` (`B`/`J`) |
 | `dbo.DimAssessment` | `AssessmentKey` | `id_assessment` (`UX_DimAssessment_Id`) | One scheduled assessment (`206` expected rows) | `code_module`, `code_presentation`, `assessment_type`, `date_due` (from `assessments.date`, 11 `NULL`s), `weight` (`DECIMAL(5,2)`) |
 | `dbo.DimVleResource` | `VleResourceKey` | `id_site` (`UX_DimVleResource_Id`) | One VLE learning resource (`6,364` expected rows) | `code_module`, `code_presentation`, `activity_type`, `week_from`, `week_to` (`5,243` `NULL`s each) |
+| `dbo.DimDate` | `DateKey` | `date_relative` (`UX_DimDate_DateRelative`) | One relative academic day (`-400..+650`, `1,051` rows) | `week_number`, `academic_phase`, `is_before_day_0`, `is_day_28_window` (`BI-09`) |
 
-### Fact tables (`dbo.Fact*`, defined in `03_create_facts.sql`)
+### Fact, ML & View layers (`03_create_facts.sql`, `04_create_ml_predictions.sql`, `01_create_analytical_views.sql`)
 
-| Table | Surrogate PK | Defined Grain | Expected Rows | Foreign Keys | Measures & Analytical Flags |
-|---|---|---|---|---|---|
-| `dbo.FactEnrollment` | `EnrollmentKey` (`BIGINT`) | One student registration in one module presentation (`StudentKey`, `CourseKey`) | `32,593` | `DimStudent`, `DimCourse` | `date_registration`, `date_unregistration`, `final_result`, derived flags `is_withdrawn`, `is_passed`, `is_distinction`, `is_failed` |
-| `dbo.FactStudentAssessment` | `StudentAssessmentKey` (`BIGINT`) | One student assessment submission record | `173,912` | `DimStudent`, `DimAssessment`, `DimCourse` | `date_submitted`, `is_banked`, `score` (`DECIMAL(5,2) NULL`), derived `weighted_score`, `is_submitted_late`, `days_late` |
-| `dbo.FactStudentActivity` | `ActivityKey` (`BIGINT`) | One student–VLE resource–relative day record | `10,655,280` | `DimStudent`, `DimVleResource`, `DimCourse` | `date_relative` (from `stg.studentVle.date`), `sum_click`, derived Day-0/Day-28 flags `is_before_day_0`, `is_before_day_28` |
+| Table / View | PK / Grain | Expected Rows | Foreign Keys / Purpose | Measures & Analytical Flags |
+|---|---|---:|---|---|
+| `dbo.FactEnrollment` | `EnrollmentKey` / `(StudentKey, CourseKey)` (`UQ_FactEnrollment_StudentCourse`) | `32,593` | `DimStudent`, `DimCourse` | Enrollment-level `age_band`, `num_of_prev_attempts`, `studied_credits`, `date_registration`, `date_unregistration`, `registration_duration_days`, `final_result`, `is_withdrawn`, `is_passed`, `is_distinction`, `is_failed` |
+| `dbo.FactStudentAssessment` | `StudentAssessmentKey` / `(StudentKey, AssessmentKey)` (`UQ_FactStudentAssessment_StudentAssessment`) | `173,912` | `DimStudent`, `DimAssessment`, `DimCourse`, `DimDate` | `date_submitted`, `is_banked`, `score` (`DECIMAL(5,2) NULL`), `is_missing_score`, `weighted_score`, `is_submitted_late`, `days_late` |
+| `dbo.FactStudentActivity` | `ActivityKey` / Raw interaction log *(no dedup)* | `10,655,280` | `DimStudent`, `DimVleResource`, `DimCourse`, `DimDate` | `date_relative`, `sum_click`, `is_before_day_0`, `is_before_day_28`; post-load `CCIX_FactStudentActivity` |
+| `dbo.ML_Predictions` | `PredictionKey` / `(id_student, code_module, code_presentation)` | `32,593` | `DimStudent`, `DimCourse` (`BI-26`) | `risk_probability`, `predicted_at_risk`, `risk_tier`, `top_reasons` (SHAP), `model_version` |
+
+Five analytical views (`dbo.vw_PowerBI_EnrollmentSummary`, `dbo.vw_PowerBI_AssessmentPerformance`, `dbo.vw_PowerBI_VLE_Engagement_Summary`, `dbo.vw_ML_Features_Day28`, and `dbo.vw_PowerBI_EarlyWarning_Risk`) expose pre-aligned Star Schema grains to Power BI Pages 1–4 and the ML Day-28 pipeline without raw Fact-to-Fact joins.
 
 ---
 
-## 3.4 Architectural alignment notes (Open for DW & Fact sign-off)
+## 3.4 Architectural alignment status (`BI-09`, `BI-14`, `BI-20`, `BI-26`)
 
-1. **Enrollment-varying attributes on `DimStudent`:** Data profiling (`BI-06`) confirmed that `num_of_prev_attempts` (1,474 cases), `studied_credits` (1,199 cases), and `age_band` (73 cases) vary across repeated enrollments for the same `id_student`. Because `DimStudent` enforces a unique `id_student` index (`UX_DimStudent_Id`), `04_Load_DimStudent.dtsx` deduplicates by keeping the first occurrence. Before loading `FactEnrollment` (`BI-20`), the DW architect should confirm moving or duplicating these three enrollment-level attributes onto `FactEnrollment`.
-2. **Fact uniqueness & loading completion:** Staging and dimension loads are complete and reconciled (`BI-13`, `BI-19`, `BI-25`); loading the three `dbo.Fact*` tables (`BI-20`), enforcing `(StudentKey, CourseKey)` uniqueness on `FactEnrollment`, creating `CCIX_FactStudentActivity`, and running an expanded `test_referential_integrity.sql` remain open for final DW sign-off.
+1. **Resolved — Enrollment-varying attributes (`BI-09` & `BI-20`):** `age_band`, `num_of_prev_attempts`, and `studied_credits` are now stored at enrollment grain on `dbo.FactEnrollment` (populated in `05_LoadDimensionsAndFacts.sql`), while retained on `dbo.DimStudent` for backward compatibility with `04_Load_DimStudent.dtsx`.
+2. **Resolved — Integrity & Analytical Views (`BI-14` & `BI-26`):** `UQ_FactEnrollment_StudentCourse`, `UQ_FactStudentAssessment_StudentAssessment`, `DimDate` FKs, `test_referential_integrity.sql`, `test_joins.sql`, and all 5 views are implemented on `develop`. Live Power BI dashboard ingestion (`BI-21` / `BI-27`) and cross-system Power BI-to-SQL reconciliation (`BI-23`) remain the next milestone.
