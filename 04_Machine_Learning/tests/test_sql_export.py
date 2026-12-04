@@ -18,7 +18,12 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from baseline_model import build_preprocessor  # noqa: E402
-from export_predictions_to_sql import export_dataframe_to_sql  # noqa: E402
+from export_predictions_to_sql import (  # noqa: E402
+    detect_sqlserver_driver,
+    export_dataframe_to_sql,
+    load_features_from_sql,
+    prepare_and_export,
+)
 from feature_engineering import get_feature_columns  # noqa: E402
 from inference import build_sql_predictions_dataframe, score_student  # noqa: E402
 
@@ -93,3 +98,38 @@ def test_build_sql_predictions_and_export_with_reconciliation(tmp_path):
     single = score_student(X.iloc[0].to_dict(), model_path=str(model_path))
     assert 0.0 <= single["risk_probability"] <= 1.0
     assert single["predicted_class"] in {"At-Risk", "Successful"}
+
+
+def test_bidirectional_sql_pull_score_and_push_roundtrip(tmp_path):
+    """
+    Verifies full round-trip: pull Day 28 features from SQL (vw_ML_Features_Day28),
+    score with early_warning_model.joblib + SHAP, and push back to ML_Predictions.
+    """
+    ml_dir = Path(__file__).resolve().parent.parent
+    real_matrix = pd.read_csv(ml_dir / "data" / "processed" / "day28_feature_matrix.csv").head(25).copy()
+    # Inject a forbidden column in SQL source to verify load_features_from_sql strips it
+    real_matrix["date_unregistration"] = 45
+
+    engine = create_engine(f"sqlite:///{tmp_path / 'roundtrip_dw.db'}")
+    real_matrix.to_sql("vw_ML_Features_Day28", con=engine, index=False, if_exists="replace")
+
+    pulled = load_features_from_sql(engine, view_name="dbo.vw_ML_Features_Day28")
+    assert len(pulled) == 25
+    assert "date_unregistration" not in pulled.columns
+
+    # Prepare temporary ml_dir mirror pointing to the real saved model
+    temp_ml = tmp_path / "ml_pkg"
+    (temp_ml / "models").mkdir(parents=True)
+    (temp_ml / "data" / "processed").mkdir(parents=True)
+    (temp_ml / "reports" / "figures").mkdir(parents=True)
+    model_bytes = (ml_dir / "models" / "early_warning_model.joblib").read_bytes()
+    (temp_ml / "models" / "early_warning_model.joblib").write_bytes(model_bytes)
+
+    exported_df = prepare_and_export(ml_dir=temp_ml, source="sql", dry_run=False, engine=engine)
+    assert len(exported_df) == 25
+    assert exported_df["risk_probability"].between(0.0, 1.0).all()
+    assert exported_df["top_reasons"].notnull().all()
+
+    written = pd.read_sql("SELECT * FROM ML_Predictions", con=engine)
+    assert len(written) == 25
+    assert isinstance(detect_sqlserver_driver(), str)
