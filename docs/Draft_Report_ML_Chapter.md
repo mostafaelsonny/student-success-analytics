@@ -63,6 +63,8 @@ The processed feature matrix ([`day28_feature_matrix.csv`](../04_Machine_Learnin
 | **Actual Safe (`0`)** | `TN = 10,943` | `FP = 4,442` |
 | **Actual At-Risk (`1`)** | `FN = 3,695` | `TP = 13,513` |
 
+> **Metric Source Note:** The primary audit figures above (`Recall = 0.7853`, `F1 = 0.7686`, `TP = 13,513`, `TN = 10,943`, `FP = 4,442`, `FN = 3,695`, `Brier = 0.1607`) are sourced from [`ml_model_audit_metrics.json`](../04_Machine_Learning/reports/ml_model_audit_metrics.json) (`BI-46` audit). The earlier CV model-selection artifact [`final_model_metrics.json`](../04_Machine_Learning/reports/final_model_metrics.json) (`BI-28`) records `Recall = 0.7852`, `F1 = 0.7685`, `TP = 13,511`, `TN = 10,944`, `FP = 4,441`, `FN = 3,697` — a `0.0001` (2-row) difference due to separate OOF evaluation runs, with both files confirming the same model performance.
+
 ### 5.3.4 Subgroup fairness summary (`@ 0.40`)
 
 All evaluated demographic subgroups exceed both `ROC-AUC > 0.75` and `Recall > 0.70`:
@@ -116,4 +118,4 @@ Each record in `dbo.ML_Predictions` stores `(id_student, code_module, code_prese
 - Explainability: [`shap_feature_importance.png`](../04_Machine_Learning/reports/figures/shap_feature_importance.png)
 
 ### Pending Power BI Page 4 screenshots
-- High-resolution screenshots of the Power BI **Academic Risk / Early Warning Console** (`BI-32`) will be embedded in the assembled report (`BI-41` / `BI-53`) once the Power BI dashboard pages are finalized and merged onto `develop`.
+- High-resolution screenshots of the Power BI **Academic Risk / Early Warning Console** (`BI-33`) will be embedded in the assembled report (`BI-41` / `BI-53`) once the Power BI dashboard pages are finalized and merged onto `develop`.
