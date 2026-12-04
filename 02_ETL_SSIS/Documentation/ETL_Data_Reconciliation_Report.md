@@ -2,8 +2,8 @@
 
 - **المسؤولة:** فيبرونيا عادل (Febronia Adel) — SSIS & ETL Pipeline Engineer
 - **المهمة:** `[Day 8] BI-43: Strict ETL Stress Testing & Reconciliation`
-- **أداة التدقيق الآلية:** [reconcile_source_to_dw.py](../ETL_Python_Fallback/reconcile_source_to_dw.py) | **ملف النتائج الخام:** [bi43_reconciliation_metrics.json](bi43_reconciliation_metrics.json)
-- **الحالة النهائية:** ✅ **نسبة التطابق `100.00%`** عبر المصادر السبعة ➔ Staging ➔ Star Schema DW ➔ `dbo.ML_Predictions` (`Orphans = 0`, `Duplicates = 0`)
+- **أداة التدقيق الآلية:** [reconcile_source_to_dw.py](../ETL_Python_Fallback/reconcile_source_to_dw.py) (المتطلبات: [requirements.txt](../ETL_Python_Fallback/requirements.txt)) | **ملف اللقطة المرجعي:** [bi43_reconciliation_metrics.json](bi43_reconciliation_metrics.json) (يُحدَّث اختيارياً عبر `--out`)
+- **الحالة النهائية:** ✅ **نسبة التطابق `100.00%`** عبر المصادر السبعة ➔ Staging ➔ Star Schema DW ➔ `dbo.ML_Predictions` (`Orphans = 0`, `Duplicates = 0`, `19` فحص مطابقة ثلاثي `CSV == STG == DW`)
 
 ---
 
@@ -54,7 +54,8 @@
 
 ## 4. فحص الإجهاد، الأداء، وتكامل المفاتيح (`Stress Test & Integrity`)
 - **سلامة المفاتيح والتكرار:** إجمالي الـ Orphan Records عبر كل مسارات `Fact ➔ Dim` = **`0`**؛ وتكرار الحبيبية (`StudentKey, CourseKey` و `StudentKey, AssessmentKey`) = **`0`**.
-- **زمن التنفيذ وقياس الأداء:**
-  - مسح ومطابقة الـ 7 ملفات CSV (بما فيها `studentVle.csv` بحجم `453.8 MB` / `10.65M` صف): **`16.45s`**.
-  - التدقيق الإحصائي الكامل على SQL Server (Staging + DW + Integrity + `ML_Predictions`): **`3.33s`**.
+- **زمن التنفيذ وقياس الأداء (أحدث تشغيل بعد التعديلات):**
+  - مسح ومطابقة الـ 7 ملفات CSV (بما فيها `studentVle.csv` بحجم `453.8 MB` / `10.65M` صف): **`17.59s`**.
+  - التدقيق الإحصائي الكامل على SQL Server (Staging + DW + Integrity + `ML_Predictions`): **`5.33s`**.
   - تم تسجيل حدث إتمام `BI-43_Reconciliation` بنجاح داخل `dbo.ETL_Log` عبر `dbo.sp_LogETLEvent`.
+  - التشغيل الافتراضي (`python 02_ETL_SSIS/ETL_Python_Fallback/reconcile_source_to_dw.py`) لا يكتب ملف JSON تلقائياً لتجنب تعديل الملفات المرفوعة في Git، ويمكن تمرير `--out <path>` عند الحاجة.

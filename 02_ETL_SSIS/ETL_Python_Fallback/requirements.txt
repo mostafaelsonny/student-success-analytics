@@ -1,0 +1,2 @@
+# Python requirements for 02_ETL_SSIS/ETL_Python_Fallback scripts
+pyodbc>=5.0.0
