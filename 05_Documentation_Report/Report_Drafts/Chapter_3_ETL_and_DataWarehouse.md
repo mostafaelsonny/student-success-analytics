@@ -55,7 +55,7 @@ Created by `01_create_staging_tables.sql` (7 raw landing tables matching CSV str
 
 | Table | Surrogate PK | Business Key (Unique Index) | Grain & Meaning | Key Attributes & Transformations |
 |---|---|---|---|---|
-| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | One unique student (`28,785` expected rows) | `gender`, `region`, `highest_education`, `imd_band` (`?` ➔ `NULL`), `disability`, `IsActive`, `CreatedDate` |
+| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | One unique student (`28,785` expected rows) | `gender`, `region`, `highest_education`, `imd_band` (`?` ➔ `NULL`), `age_band`, `num_of_prev_attempts`, `studied_credits`, `disability`, `IsActive`, `CreatedDate` *(last three enrollment-varying columns retained for backward compatibility with `04_Load_DimStudent.dtsx`; authoritative analysis uses `dbo.FactEnrollment`)* |
 | `dbo.DimCourse` | `CourseKey` | `(code_module, code_presentation)` (`UX_DimCourse_ModulePres`) | One module presentation (`22` expected rows) | `module_presentation_length`, derived `presentation_year` (`INT`), derived `presentation_session` (`B`/`J`) |
 | `dbo.DimAssessment` | `AssessmentKey` | `id_assessment` (`UX_DimAssessment_Id`) | One scheduled assessment (`206` expected rows) | `code_module`, `code_presentation`, `assessment_type`, `date_due` (from `assessments.date`, 11 `NULL`s), `weight` (`DECIMAL(5,2)`) |
 | `dbo.DimVleResource` | `VleResourceKey` | `id_site` (`UX_DimVleResource_Id`) | One VLE learning resource (`6,364` expected rows) | `code_module`, `code_presentation`, `activity_type`, `week_from`, `week_to` (`5,243` `NULL`s each) |

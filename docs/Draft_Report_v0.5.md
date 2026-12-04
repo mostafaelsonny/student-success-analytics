@@ -70,14 +70,14 @@ The ETL layer targets **SQL Server 2022** under the **Project Deployment Model**
 Database `StudentAnalytics_DW` (`Latin1_General_100_CI_AS_SC_UTF8`) uses a **Star Schema** documented in [`STAR_SCHEMA_DESIGN.md`](../01_DataWarehouse_SQL/STAR_SCHEMA_DESIGN.md) and [`star_schema.png`](database/star_schema.png):
 
 - **Why Star Schema:** Isolates three distinct OULAD grains (`FactEnrollment`, `FactStudentAssessment`, `FactStudentActivity`) so 1:N child rows never multiply enrollment metrics; enforces single-direction `Dimension (1) ➔ Fact (*)` filtering in Power BI; and enables Clustered Columnstore compression (`CCIX_FactStudentActivity`) on the 10.65M-row activity fact.
-- **Architectural Resolution (`BI-09` & `BI-20`):** Enrollment-varying attributes (`age_band`, `num_of_prev_attempts`, `studied_credits`, plus `registration_duration_days`) were placed directly on `dbo.FactEnrollment` at the `(StudentKey, CourseKey)` grain, while `dbo.DimStudent` retains person-level attributes at the `28,785` unique-student grain.
+- **Architectural Resolution (`BI-09` & `BI-20`):** Enrollment-varying attributes (`age_band`, `num_of_prev_attempts`, `studied_credits`, plus `registration_duration_days`) were placed directly on `dbo.FactEnrollment` at the `(StudentKey, CourseKey)` grain, while `dbo.DimStudent` remains at the `28,785` unique-student grain (retaining `age_band`, `num_of_prev_attempts`, and `studied_credits` only for backward compatibility with `04_Load_DimStudent.dtsx`; authoritative analysis uses the values on `dbo.FactEnrollment`).
 
 ### 3.3 Warehouse tables, grains & analytical views
 
 #### Dimension tables (`02_create_dimensions.sql` — 5 Dimensions)
 | Table | PK | Business Key (`UNIQUE`) | Expected Rows | Grain & Role |
 |---|---|---|---:|---|
-| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | 28,785 | Unique student person (`gender`, `region`, `highest_education`, `imd_band`, `disability`) |
+| `dbo.DimStudent` | `StudentKey` | `id_student` (`UX_DimStudent_Id`) | 28,785 | Unique student person (`gender`, `region`, `highest_education`, `imd_band`, `age_band`, `num_of_prev_attempts`, `studied_credits`, `disability`; *the three enrollment-varying columns are retained for backward compatibility with `04_Load_DimStudent.dtsx`, while authoritative analysis uses `dbo.FactEnrollment`*) |
 | `dbo.DimCourse` | `CourseKey` | `(code_module, code_presentation)` | 22 | Module presentation (`module_presentation_length`, derived `presentation_year`, `presentation_session`) |
 | `dbo.DimAssessment` | `AssessmentKey` | `id_assessment` | 206 | Scheduled assessment (`assessment_type`, `date_due`, `weight DECIMAL(5,2)`) |
 | `dbo.DimVleResource` | `VleResourceKey` | `id_site` | 6,364 | VLE resource (`activity_type`, `week_from`, `week_to`) |
