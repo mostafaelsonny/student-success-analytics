@@ -133,3 +133,88 @@ def test_bidirectional_sql_pull_score_and_push_roundtrip(tmp_path):
     written = pd.read_sql("SELECT * FROM ML_Predictions", con=engine)
     assert len(written) == 25
     assert isinstance(detect_sqlserver_driver(), str)
+
+
+def test_fallback_star_schema_sql_extraction(tmp_path):
+    """
+    Verifies the Star Schema fallback path in load_features_from_sql() when
+    vw_ML_Features_Day28 does not exist:
+    - DimAssessment uses date_due (and has NO CourseKey).
+    - FactEnrollment provides per-enrollment age_band, num_of_prev_attempts, studied_credits.
+    - Post-Day-28 activity and assessments are excluded.
+    """
+    engine = create_engine(f"sqlite:///{tmp_path / 'star_schema_dw.db'}")
+
+    pd.DataFrame(
+        [
+            {
+                "StudentKey": 1,
+                "id_student": 7001,
+                "gender": "F",
+                "region": "London",
+                "highest_education": "HE Qualification",
+                "imd_band": "50-60%",
+                "age_band": "0-35",
+                "num_of_prev_attempts": 0,
+                "studied_credits": 60,
+                "disability": "N",
+            }
+        ]
+    ).to_sql("DimStudent", con=engine, index=False)
+
+    pd.DataFrame(
+        [{"CourseKey": 1, "code_module": "AAA", "code_presentation": "2013J"}]
+    ).to_sql("DimCourse", con=engine, index=False)
+
+    # DimAssessment intentionally has NO CourseKey and uses date_due per DDL
+    pd.DataFrame(
+        [
+            {"AssessmentKey": 1, "id_assessment": 100, "code_module": "AAA", "code_presentation": "2013J", "assessment_type": "TMA", "date_due": 20, "weight": 10.0},
+            {"AssessmentKey": 2, "id_assessment": 101, "code_module": "AAA", "code_presentation": "2013J", "assessment_type": "TMA", "date_due": 60, "weight": 20.0},
+        ]
+    ).to_sql("DimAssessment", con=engine, index=False)
+
+    pd.DataFrame(
+        [{"VleResourceKey": 1, "id_site": 500, "code_module": "AAA", "code_presentation": "2013J", "activity_type": "forumng"}]
+    ).to_sql("DimVleResource", con=engine, index=False)
+
+    # FactEnrollment holds the authoritative per-enrollment values differing from DimStudent
+    pd.DataFrame(
+        [
+            {
+                "EnrollmentKey": 1,
+                "StudentKey": 1,
+                "CourseKey": 1,
+                "date_registration": -12,
+                "date_unregistration": None,
+                "age_band": "35-55",
+                "num_of_prev_attempts": 2,
+                "studied_credits": 120,
+                "final_result": "Pass",
+            }
+        ]
+    ).to_sql("FactEnrollment", con=engine, index=False)
+
+    pd.DataFrame(
+        [
+            {"ActivityKey": 1, "StudentKey": 1, "VleResourceKey": 1, "CourseKey": 1, "date_relative": 10, "sum_click": 25},
+            {"ActivityKey": 2, "StudentKey": 1, "VleResourceKey": 1, "CourseKey": 1, "date_relative": 45, "sum_click": 999},
+        ]
+    ).to_sql("FactStudentActivity", con=engine, index=False)
+
+    pd.DataFrame(
+        [
+            {"StudentAssessmentKey": 1, "StudentKey": 1, "AssessmentKey": 1, "CourseKey": 1, "date_submitted": 18, "score": 84.0},
+            {"StudentAssessmentKey": 2, "StudentKey": 1, "AssessmentKey": 2, "CourseKey": 1, "date_submitted": 55, "score": 99.0},
+        ]
+    ).to_sql("FactStudentAssessment", con=engine, index=False)
+
+    pulled = load_features_from_sql(engine, view_name="dbo.vw_ML_Features_Day28")
+    assert len(pulled) == 1
+    row = pulled.iloc[0]
+    assert row["age_band"] == "35-55"
+    assert row["num_of_prev_attempts"] == 2
+    assert row["studied_credits"] == 120
+    assert row["total_clicks_day28"] == 25
+    assert row["avg_early_score"] == 84.0
+    assert row["target_at_risk"] == 0

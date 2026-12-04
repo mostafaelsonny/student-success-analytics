@@ -153,42 +153,43 @@ def load_features_from_sql(
         return df
 
     logger.info("%s not found; extracting Day 28 features from DW Fact/Dim tables.", view_name)
-    enroll_sql = """
+    prefix = "dbo." if dialect == "mssql" else ""
+
+    enroll_sql = f"""
         SELECT s.id_student, c.code_module, c.code_presentation,
-               s.gender, s.region, s.highest_education, s.imd_band, s.age_band,
-               s.num_of_prev_attempts, s.studied_credits, s.disability,
+               s.gender, s.region, s.highest_education, s.imd_band,
+               fe.age_band, fe.num_of_prev_attempts, fe.studied_credits, s.disability,
                fe.date_registration, fe.final_result
-        FROM dbo.FactEnrollment fe
-        JOIN dbo.DimStudent s ON fe.StudentKey = s.StudentKey
-        JOIN dbo.DimCourse c ON fe.CourseKey = c.CourseKey
+        FROM {prefix}FactEnrollment fe
+        JOIN {prefix}DimStudent s ON fe.StudentKey = s.StudentKey
+        JOIN {prefix}DimCourse c ON fe.CourseKey = c.CourseKey
     """
     enroll_df = pd.read_sql(text(enroll_sql), con=engine)
 
-    vle_sql = """
+    vle_sql = f"""
         SELECT s.id_student, c.code_module, c.code_presentation,
                v.id_site, v.activity_type, fa.date_relative AS date, fa.sum_click
-        FROM dbo.FactStudentActivity fa
-        JOIN dbo.DimStudent s ON fa.StudentKey = s.StudentKey
-        JOIN dbo.DimCourse c ON fa.CourseKey = c.CourseKey
-        JOIN dbo.DimVleResource v ON fa.VleResourceKey = v.VleResourceKey
+        FROM {prefix}FactStudentActivity fa
+        JOIN {prefix}DimStudent s ON fa.StudentKey = s.StudentKey
+        JOIN {prefix}DimCourse c ON fa.CourseKey = c.CourseKey
+        JOIN {prefix}DimVleResource v ON fa.VleResourceKey = v.VleResourceKey
         WHERE fa.date_relative <= :cutoff
     """
     vle_df = pd.read_sql(text(vle_sql), con=engine, params={"cutoff": DAY_28_CUTOFF})
     vle_meta = vle_df[["id_site", "activity_type"]].drop_duplicates("id_site")
 
-    assess_sql = """
-        SELECT a.id_assessment, c.code_module, c.code_presentation, a.due_date AS date
-        FROM dbo.DimAssessment a
-        JOIN dbo.DimCourse c ON a.CourseKey = c.CourseKey
-        WHERE a.due_date <= :cutoff
+    assess_sql = f"""
+        SELECT a.id_assessment, a.code_module, a.code_presentation, a.date_due AS date
+        FROM {prefix}DimAssessment a
+        WHERE a.date_due <= :cutoff
     """
     assess_df = pd.read_sql(text(assess_sql), con=engine, params={"cutoff": DAY_28_CUTOFF})
 
-    sa_sql = """
+    sa_sql = f"""
         SELECT a.id_assessment, s.id_student, fsa.date_submitted, fsa.score
-        FROM dbo.FactStudentAssessment fsa
-        JOIN dbo.DimStudent s ON fsa.StudentKey = s.StudentKey
-        JOIN dbo.DimAssessment a ON fsa.AssessmentKey = a.AssessmentKey
+        FROM {prefix}FactStudentAssessment fsa
+        JOIN {prefix}DimStudent s ON fsa.StudentKey = s.StudentKey
+        JOIN {prefix}DimAssessment a ON fsa.AssessmentKey = a.AssessmentKey
         WHERE fsa.date_submitted <= :cutoff
     """
     sa_df = pd.read_sql(text(sa_sql), con=engine, params={"cutoff": DAY_28_CUTOFF})
@@ -198,7 +199,7 @@ def load_features_from_sql(
     return extract_day28_features(
         student_info_df=student_info,
         student_reg_df=student_reg,
-        student_vle_df=vle_df,
+        student_vle_df=vle_df.drop(columns=["activity_type"]),
         vle_df=vle_meta,
         assessments_df=assess_df,
         student_assessment_df=sa_df,
