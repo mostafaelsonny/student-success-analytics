@@ -27,10 +27,15 @@ REQUIRED_PATHS = [
     BASE_DIR / "Packages" / "StudentSuccess_ETL" / "StudentSuccess_ETL.dtproj",
     BASE_DIR / "Packages" / "StudentSuccess_ETL" / "Master_ETL_Orchestrator.dtsx",
     BASE_DIR / "Deployment" / "StudentAnalytics_ETL.ispac",
+    BASE_DIR / "Deployment" / "02_ETL_SSIS.zip",
     BASE_DIR / "Documentation" / "README_ETL_Deployment.md",
+    BASE_DIR / "Documentation" / "ETL_Data_Reconciliation_Report.md",
+    BASE_DIR / "Documentation" / "DEPLOYMENT_MANIFEST.md",
     BASE_DIR / "ETL_Python_Fallback" / "build_ispac.ps1",
     BASE_DIR / "ETL_Python_Fallback" / "null_rules_validator.py",
     BASE_DIR / "ETL_Python_Fallback" / "load_staging_py.py",
+    BASE_DIR / "ETL_Python_Fallback" / "reconcile_source_to_dw.py",
+    BASE_DIR / "ETL_Python_Fallback" / "package_delivery_archive.py",
 ]
 
 DISALLOWED_DIRS = {".vs", "bin", "obj"}
