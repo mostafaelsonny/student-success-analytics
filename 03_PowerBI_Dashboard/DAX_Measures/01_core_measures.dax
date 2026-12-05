@@ -2,53 +2,225 @@
 // File: 01_core_measures.dax
 // Module: 03_PowerBI_Dashboard
 // Responsible Engineer: Rovan (Power BI Developer & DAX Specialist)
+// Model: StudentSuccess_BI_Working.pbix
 // =======================================================================
 
-// 1. Total Student Enrollments
+// Enrollment outcomes (denominator excludes missing final results).
 Total Enrollments = COUNTROWS('FactEnrollment')
 
-// 2. Passed Students Count (Pass + Distinction)
-Passed Students = 
+Unique Students = DISTINCTCOUNT('FactEnrollment'[StudentKey])
+
+Enrollments with Result =
+CALCULATE(
+    COUNTROWS('FactEnrollment'),
+    NOT ISBLANK('FactEnrollment'[final_result])
+)
+
+Passed Enrollments =
 CALCULATE(
     COUNTROWS('FactEnrollment'),
     'FactEnrollment'[final_result] IN {"Pass", "Distinction"}
 )
 
-// 3. Failed Students Count
-Failed Students = 
+Failed Enrollments =
 CALCULATE(
     COUNTROWS('FactEnrollment'),
     'FactEnrollment'[final_result] = "Fail"
 )
 
-// 4. Withdrawn Students Count
-Withdrawn Students = 
+Withdrawn Enrollments =
 CALCULATE(
     COUNTROWS('FactEnrollment'),
     'FactEnrollment'[final_result] = "Withdrawn"
 )
 
-// 5. Official Pass Rate %
-Pass Rate % = 
-DIVIDE([Passed Students], [Total Enrollments], 0)
+Pass Rate % = DIVIDE([Passed Enrollments], [Enrollments with Result])
 
-// 6. Attrition / Dropout Rate % (Non-passing rate: 52.8% baseline)
-Dropout & Failure Rate % = 
-DIVIDE([Failed Students] + [Withdrawn Students], [Total Enrollments], 0)
+Failure Rate % = DIVIDE([Failed Enrollments], [Enrollments with Result])
 
-// 7. Total VLE Clicks (Aggregated Activity)
-Total Clicks = SUM('FactStudentActivity'[sum_click])
+Withdrawal Rate % = DIVIDE([Withdrawn Enrollments], [Enrollments with Result])
 
-// 8. Early Clicks (Before Day 0 - Registration Engagement)
-Early Clicks = 
+Dropout & Failure Rate % =
+DIVIDE([Failed Enrollments] + [Withdrawn Enrollments], [Enrollments with Result])
+
+// Assessment KPIs. Missing scores remain excluded from the mean and visible separately.
+Assessment Records = COUNTROWS('FactStudentAssessment')
+
+Average Recorded Assessment Score = AVERAGE('FactStudentAssessment'[score])
+
+Average Weighted Assessment Score = AVERAGE('FactStudentAssessment'[weighted_score])
+
+Missing Assessment Scores =
 CALCULATE(
-    SUM('FactStudentActivity'[sum_click]),
-    'FactStudentActivity'[is_before_day_0] = TRUE()
+    COUNTROWS('FactStudentAssessment'),
+    'FactStudentAssessment'[is_missing_score] = TRUE()
 )
 
-// 9. Day 28 Engagement Clicks (Cutoff Window)
-Day 28 Clicks = 
+Late Assessments =
 CALCULATE(
-    SUM('FactStudentActivity'[sum_click]),
-    'FactStudentActivity'[is_before_day_28] = TRUE()
+    COUNTROWS('FactStudentAssessment'),
+    'FactStudentAssessment'[is_submitted_late] = TRUE()
+)
+
+// The ETL marks lateness only where a due date exists and the assessment is not banked.
+// A percentage still needs an agreed eligible-submission denominator.
+
+// VLE engagement. These respect the current dimensions and date filters.
+Total Clicks = SUM('FactStudentActivity'[sum_click])
+
+Early Clicks =
+CALCULATE([Total Clicks], 'FactStudentActivity'[is_before_day_0] = TRUE())
+
+Day 28 Clicks =
+CALCULATE([Total Clicks], 'FactStudentActivity'[is_before_day_28] = TRUE())
+
+Active VLE Students = DISTINCTCOUNT('FactStudentActivity'[StudentKey])
+
+Active Learning Days = DISTINCTCOUNT('FactStudentActivity'[date_relative])
+
+Clicks per Active Student = DIVIDE([Total Clicks], [Active VLE Students])
+
+Average Clicks per Enrollment = DIVIDE([Total Clicks], [Total Enrollments])
+
+// Outcome-specific engagement uses distinct StudentKey + CourseKey enrollment pairs.
+// This avoids an incorrect cross-product of independently filtered students and courses.
+Day 28 Clicks - Pass =
+VAR EnrollmentPairs =
+    CALCULATETABLE(
+        SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey]),
+        'FactEnrollment'[final_result] = "Pass"
+    )
+RETURN
+    CALCULATE(
+        [Day 28 Clicks],
+        TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+    )
+
+Day 28 Clicks - Distinction =
+VAR EnrollmentPairs =
+    CALCULATETABLE(
+        SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey]),
+        'FactEnrollment'[final_result] = "Distinction"
+    )
+RETURN
+    CALCULATE(
+        [Day 28 Clicks],
+        TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+    )
+
+Day 28 Clicks - Fail =
+VAR EnrollmentPairs =
+    CALCULATETABLE(
+        SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey]),
+        'FactEnrollment'[final_result] = "Fail"
+    )
+RETURN
+    CALCULATE(
+        [Day 28 Clicks],
+        TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+    )
+
+Day 28 Clicks - Withdrawn =
+VAR EnrollmentPairs =
+    CALCULATETABLE(
+        SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey]),
+        'FactEnrollment'[final_result] = "Withdrawn"
+    )
+RETURN
+    CALCULATE(
+        [Day 28 Clicks],
+        TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+    )
+
+// ML_Predictions is disconnected in the current model. Apply shared dimension filters explicitly.
+Total Predictions =
+CALCULATE(
+    COUNTROWS('ML_Predictions'),
+    KEEPFILTERS(TREATAS(VALUES('DimStudent'[id_student]), 'ML_Predictions'[id_student])),
+    KEEPFILTERS(TREATAS(VALUES('DimCourse'[code_module]), 'ML_Predictions'[code_module])),
+    KEEPFILTERS(TREATAS(VALUES('DimCourse'[code_presentation]), 'ML_Predictions'[code_presentation]))
+)
+
+At-Risk Predictions =
+CALCULATE([Total Predictions], 'ML_Predictions'[predicted_class] = "At-Risk")
+
+Intervention Caseload =
+CALCULATE([Total Predictions], 'ML_Predictions'[requires_intervention] = TRUE())
+
+Critical Risk Students =
+CALCULATE([Total Predictions], 'ML_Predictions'[risk_tier] = "Critical Risk")
+
+Moderate Risk Students =
+CALCULATE([Total Predictions], 'ML_Predictions'[risk_tier] = "Moderate Risk")
+
+Safe / Low Risk Students =
+CALCULATE([Total Predictions], 'ML_Predictions'[risk_tier] = "Safe / Low Risk")
+
+Average Risk Probability =
+CALCULATE(
+    AVERAGE('ML_Predictions'[risk_probability]),
+    KEEPFILTERS(TREATAS(VALUES('DimStudent'[id_student]), 'ML_Predictions'[id_student])),
+    KEEPFILTERS(TREATAS(VALUES('DimCourse'[code_module]), 'ML_Predictions'[code_module])),
+    KEEPFILTERS(TREATAS(VALUES('DimCourse'[code_presentation]), 'ML_Predictions'[code_presentation]))
+)
+
+Risk Rate % = DIVIDE([At-Risk Predictions], [Total Predictions])
+
+Intervention Rate % = DIVIDE([Intervention Caseload], [Total Predictions])
+
+-- ============================================================================
+-- 5. CROSS-FILTERED OUTCOME & ADVISOR ROSTER MEASURES (TREATAS STAR-SCHEMA)
+-- ============================================================================
+
+Late Submission Rate % = DIVIDE([Late Assessments], [Assessment Records])
+
+Outcome Avg Assessment Score =
+VAR EnrollmentPairs =
+    SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey])
+RETURN
+    CALCULATE(
+        [Average Recorded Assessment Score],
+        TREATAS(EnrollmentPairs, 'FactStudentAssessment'[StudentKey], 'FactStudentAssessment'[CourseKey])
+    )
+
+Outcome Late Submission Rate % =
+VAR EnrollmentPairs =
+    SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey])
+RETURN
+    CALCULATE(
+        [Late Submission Rate %],
+        TREATAS(EnrollmentPairs, 'FactStudentAssessment'[StudentKey], 'FactStudentAssessment'[CourseKey])
+    )
+
+Avg Day 28 Clicks per Enrollment = DIVIDE([Day 28 Clicks], [Total Enrollments])
+
+Outcome Clicks =
+VAR EnrollmentPairs =
+    SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey])
+RETURN
+    CALCULATE(
+        [Total Clicks],
+        TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+    )
+
+Outcome Avg Clicks per Enrollment = DIVIDE([Outcome Clicks], [Total Enrollments])
+
+Outcome Avg Day 28 Clicks =
+VAR EnrollmentPairs =
+    SUMMARIZE('FactEnrollment', 'FactEnrollment'[StudentKey], 'FactEnrollment'[CourseKey])
+RETURN
+    DIVIDE(
+        CALCULATE(
+            [Day 28 Clicks],
+            TREATAS(EnrollmentPairs, 'FactStudentActivity'[StudentKey], 'FactStudentActivity'[CourseKey])
+        ),
+        [Total Enrollments]
+    )
+
+Student Day 28 Clicks =
+CALCULATE(
+    [Day 28 Clicks],
+    TREATAS(VALUES('ML_Predictions'[id_student]), 'DimStudent'[id_student]),
+    TREATAS(VALUES('ML_Predictions'[code_module]), 'DimCourse'[code_module]),
+    TREATAS(VALUES('ML_Predictions'[code_presentation]), 'DimCourse'[code_presentation])
 )
