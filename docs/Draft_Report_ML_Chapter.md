@@ -1,3 +1,5 @@
+> **[Superseded]** This draft (`BI-35`) is superseded by the official ML chapter: [`05_Documentation_Report/Report_Drafts/Chapter_4_Machine_Learning_Early_Warning.md`](../05_Documentation_Report/Report_Drafts/Chapter_4_Machine_Learning_Early_Warning.md).
+
 # Chapter 5. Machine Learning Methodology, Evaluation & Integration (`BI-35`)
 
 - **Owner:** Ebrahim — Data Analyst & Documentation Specialist

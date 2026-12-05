@@ -1,5 +1,7 @@
 # Chapter 4: Machine Learning & Day 28 Early Warning System
 
+> **Official ML Chapter** in `05_Documentation_Report/Report_Drafts/` (supersedes [`docs/Draft_Report_ML_Chapter.md`](../../docs/Draft_Report_ML_Chapter.md)).
+
 **Track:** `04_Machine_Learning` (Machine Learning & Predictive Analytics)  
 **Author:** Aya (`@Ayataha26`)  
 **Related Deliverables:** `Student_Early_Warning_ML.ipynb`, `ML_Model_Audit_Report.pdf`, `early_warning_model.joblib`, `04_Machine_Learning.zip`  
@@ -17,16 +19,16 @@ The predictive modeling task is framed as a **binary early-warning classificatio
 | `Withdrawn` | 10,156 | 31.16% | `1` (At-Risk) |
 | **Total** | **32,593** | **100.00%** | **52.80% At-Risk / 47.20% Successful** |
 
-- **Day 28 Cutoff (`DAY_28_CUTOFF = 28`):** Observation is locked at the end of Week 4. Analysis of `studentRegistration.date_unregistration` confirms that **49.8% (5,016)** of all withdrawals occur **after Day 28**, making Day 28 both informative and actionable for academic advisor intervention.
+- **Day 28 Cutoff (`DAY_28_CUTOFF = 28`):** Observation is locked at the end of Week 4. Analysis of `studentRegistration.date_unregistration` (`10,072` non-null unregistration dates in `studentRegistration.csv`) confirms that **49.81% (5,017)** occur **after Day 28**, making Day 28 both informative and actionable for academic advisor intervention.
 
 ---
 
 ## 4.2 Zero Data Leakage & Feature Engineering (`33` Features)
 Implemented in `04_Machine_Learning/src/feature_engineering.py` and `prepare_day28_dataset.py` (`day28_feature_matrix.csv`, `32,593 × 38`):
-1. **Temporal Cutoff Gate:** Streams `10,655,280` raw `studentVle` records and retains only `2,847,851` interactions with `date <= 28`. Early assessments are filtered to `assessments.date <= 28` AND `studentAssessment.date_submitted <= 28`.
+1. **Temporal Cutoff Gate:** `prepare_day28_dataset.py` streams `studentVle.csv` (`10,655,280` raw rows from OULAD) in chunks and retains `2,847,851` interactions with `date <= 28` to produce `04_Machine_Learning/data/processed/day28_feature_matrix.csv`. Early assessments are filtered to `assessments.date <= 28` AND `studentAssessment.date_submitted <= 28`.
 2. **Forbidden Columns Excluded from `X`:** `date_unregistration`, `final_result`, `raw_final_result`, `target_at_risk`.
 3. **Feature Groups:**
-   - *VLE Engagement (`<= Day 28`):* `clicks_before_day0`, `total_clicks_day28`, `active_days_day28`, `clicks_per_active_day`, `days_since_last_click`, `clicks_week1_2`, `clicks_week3_4`, `engagement_trend_ratio`, and activity-type clicks (`forumng`, `oucontent`, `homepage`, `quiz`, `subpage`, `resource`, `url`, `other`).
+   - *VLE Engagement (`<= Day 28`):* `clicks_before_day0`, `total_clicks_day28`, `active_days_day28`, `clicks_per_active_day`, `days_since_last_click`, `clicks_week1_2`, `clicks_week3_4`, `engagement_trend_ratio`, and activity-type clicks (`clicks_forumng`, `clicks_oucontent`, `clicks_homepage`, `clicks_quiz`, `clicks_subpage`, `clicks_resource`, `clicks_url`, `clicks_other`).
    - *Early Assessments (`<= Day 28`):* `early_assessments_available`, `early_assessments_submitted`, `early_submission_rate`, `avg_early_score` (`?` preserved as `NaN`), `early_score_missing_count`.
    - *Demographics & Registration:* `date_registration`, `num_of_prev_attempts`, `studied_credits`, `highest_education_ord`, `age_band_ord`, `disability_flag`, `gender`, `region`, `imd_band`.
 
@@ -68,7 +70,7 @@ Because `28,785` unique students span `32,593` enrollments, `04_Machine_Learning
 ## 4.6 Practical Recommendations & Deliverables Navigation (Rubric Item 8)
 1. **Trigger Advisor Outreach at `risk_probability >= 0.40`:** Prioritize `Critical Risk (>= 0.70)` first, using `SHAP top_reasons` in Power BI Page 4 to tailor outreach (e.g., low `clicks_oucontent`, missed `early_submission_rate`).
 2. **File Navigation Checklist for Evaluation:**
-   - **Original Datasets:** `data/raw/` (`studentInfo.csv`, `studentRegistration.csv`, `assessments.csv`, `studentAssessment.csv`, `courses.csv`, `vle.csv`, plus `studentVle.csv`).
+   - **Original Datasets:** The 6 core OULAD CSVs (`studentInfo.csv`, `studentRegistration.csv`, `assessments.csv`, `studentAssessment.csv`, `courses.csv`, `vle.csv`) are in `data/raw/`. The full `studentVle.csv` (`10,655,280` rows, sourced from OULAD) is excluded via `.gitignore` (`data/raw/studentVle.csv`) due to GitHub's file size limit; the repository includes a 10k review sample at `data/samples/sample_studentVle_10k.csv`.
    - **ML Notebooks:** `04_Machine_Learning/notebooks/Student_Early_Warning_ML.ipynb` (consolidated) and `01`–`04` stage notebooks.
    - **Production Code & Tests:** `04_Machine_Learning/src/` & `04_Machine_Learning/tests/` (`19/19` passing).
    - **Saved Models & Archive:** `04_Machine_Learning/models/` & `04_Machine_Learning/04_Machine_Learning.zip`.
