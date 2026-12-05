@@ -11,6 +11,9 @@
 - `Data_Dictionary/`: يحتوي ملفاً توجيهياً إلى القاموس النهائي المعتمد في `docs/Data_Dictionary_Final.xlsx`.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
 - `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله:
+  - **[التقرير النهائي المعتمد (BI-53): Student_Success_Analytics_Final_Report.pdf](Student_Success_Analytics_Final_Report.pdf)** ([النسخة القابلة للتحرير](Student_Success_Analytics_Final_Report.md))
+  - [تقرير المراجعة النهائية (BI-47): Project_Report_RC1.pdf](Report_Drafts/Project_Report_RC1.pdf) و [سجل تدقيق الأرقام والمراجع](Report_Drafts/BI47_Metric_Citation_Audit.md)
+  - [مسودة التقرير المجمعة v1 (BI-41)](Report_Drafts/Project_Report_Draft_v1.md)
   - [مسودة التقرير الموسعة v0.5 (الفصول 1–4 — BI-29)](../docs/Draft_Report_v0.5.md)
   - [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md)
   - [الفصل الثالث: ETL Process & Data Warehouse Architecture](Report_Drafts/Chapter_3_ETL_and_DataWarehouse.md)

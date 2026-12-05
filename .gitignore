@@ -69,3 +69,9 @@ desktop.ini
 04_Machine_Learning/models/*.pth
 04_Machine_Learning/models/*.onnx
 04_Machine_Learning/models/*.bin
+
+# Local Packaging & Rendered PDF/Zip Staging Outputs
+output/
+*.zip
+!01_DataWarehouse_SQL/01_DataWarehouse_SQL.zip
+!04_Machine_Learning/04_Machine_Learning.zip
