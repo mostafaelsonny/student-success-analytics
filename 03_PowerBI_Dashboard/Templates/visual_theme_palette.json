@@ -13,10 +13,32 @@
   "background": "#FFFFFF",
   "foreground": "#0F172A",
   "tableAccent": "#0284c7",
+  "good": "#10b981",
+  "neutral": "#f59e0b",
+  "bad": "#ef4444",
   "visualStyles": {
     "*": {
       "*": {
-        "outspace": [{ "color": { "solid": { "color": "#F8FAFC" } } }]
+        "outspace": [{ "color": { "solid": { "color": "#F8FAFC" } } }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 8, "width": 1 }],
+        "visualHeader": [{
+          "show": true,
+          "background": { "solid": { "color": "#FFFFFF" } },
+          "border": { "solid": { "color": "#E2E8F0" } },
+          "foreground": { "solid": { "color": "#475569" } }
+        }]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "*": [
+          {
+            "$id": "default",
+            "displayUnits": 1,
+            "valueDisplayUnits": 1
+          }
+        ]
       }
     }
   }
