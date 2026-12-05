@@ -10,6 +10,7 @@
 ## 🗂️ هيكل المجلد
 - `Data_Dictionary/`: يحتوي ملفاً توجيهياً إلى القاموس النهائي المعتمد في `docs/Data_Dictionary_Final.xlsx`.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
+- `Final_Report/`: تجميع التقرير النهائي BI-53 بصيغ [PDF](Final_Report/Student_Success_Analytics_Final_Report.pdf) و[Word المحدّث القابل للتعديل](Final_Report/Student_Success_Analytics_Final_Report_Updated.docx)، مع [نسخة Markdown](Final_Report/Student_Success_Analytics_Final_Report.md).
 - `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله:
   - [مسودة التقرير الموسعة v0.5 (الفصول 1–4 — BI-29)](../docs/Draft_Report_v0.5.md)
   - [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md)
