@@ -10,7 +10,11 @@
 ## 🗂️ هيكل المجلد
 - `Data_Dictionary/`: يحتوي ملفاً توجيهياً إلى القاموس النهائي المعتمد في `docs/Data_Dictionary_Final.xlsx`.
 - `Business_Rules/`: قواعد الأعمال الأكاديمية ومبررات الـ Day 28 Cutoff.
-- `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله. يتضمن هذا المجلد [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md).
+- `Report_Drafts/`: مسودات التقرير الأكاديمي وفصوله:
+  - [مسودة التقرير الموسعة v0.5 (الفصول 1–4 — BI-29)](../docs/Draft_Report_v0.5.md)
+  - [الفصل الثاني: Data Architecture & Profiles](Report_Drafts/Chapter_2_Data_Architecture_Profiles.md)
+  - [الفصل الثالث: ETL Process & Data Warehouse Architecture](Report_Drafts/Chapter_3_ETL_and_DataWarehouse.md)
+- تقرير مطابقة التحميل الأولي (BI-17): [`docs/audit_reports/initial_load_audit.md`](../docs/audit_reports/initial_load_audit.md).
 - مسودة التقرير الفني الحالية في [`docs/technical_documentation_draft.md`](../docs/technical_documentation_draft.md)، وتقرير الفحص في [`docs/data_profiling_report.md`](../docs/data_profiling_report.md).
 
 ## الملفات المرجعية لـ BI-12

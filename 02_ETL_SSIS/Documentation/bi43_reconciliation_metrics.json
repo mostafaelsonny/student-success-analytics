@@ -1,0 +1,114 @@
+{
+  "csv": {
+    "courses": {
+      "rows": 22,
+      "missing_counts": {}
+    },
+    "assessments": {
+      "rows": 206,
+      "missing_counts": {
+        "date": 11
+      }
+    },
+    "vle": {
+      "rows": 6364,
+      "missing_counts": {
+        "week_from": 5243,
+        "week_to": 5243
+      }
+    },
+    "studentInfo": {
+      "rows": 32593,
+      "unique_students": 28785,
+      "missing_counts": {
+        "imd_band": 1111
+      },
+      "outcomes": {
+        "Pass": 12361,
+        "Withdrawn": 10156,
+        "Fail": 7052,
+        "Distinction": 3024
+      }
+    },
+    "studentRegistration": {
+      "rows": 32593,
+      "missing_counts": {
+        "date_registration": 45,
+        "date_unregistration": 22521
+      },
+      "unreg_non_null": 10072,
+      "unreg_present_and_withdrawn": 10063,
+      "withdrawn_without_unreg_date": 93,
+      "unreg_present_not_withdrawn": 9
+    },
+    "studentAssessment": {
+      "rows": 173912,
+      "missing_counts": {
+        "score": 173
+      }
+    },
+    "studentVle": {
+      "rows": 10655280,
+      "total_clicks": 39605099
+    }
+  },
+  "sql": {
+    "staging": {
+      "courses": 22,
+      "assessments": 206,
+      "assessments_null_date": 11,
+      "vle": 6364,
+      "vle_null_week_from": 5243,
+      "vle_null_week_to": 5243,
+      "studentInfo": 32593,
+      "studentInfo_null_imd": 1111,
+      "studentInfo_withdrawn": 10156,
+      "studentRegistration": 32593,
+      "studentReg_null_reg": 45,
+      "studentReg_null_unreg": 22521,
+      "studentReg_unreg_non_null": 10072,
+      "studentReg_unreg_and_withdrawn": 10063,
+      "studentReg_withdrawn_no_unreg_date": 93,
+      "studentAssessment": 173912,
+      "studentAssessment_null_score": 173,
+      "studentVle": 10655280,
+      "studentVle_clicks": 39605099
+    },
+    "dw": {
+      "DimCourse": 22,
+      "DimAssessment": 206,
+      "DimAssessment_null_due": 11,
+      "DimVleResource": 6364,
+      "DimVleResource_null_week_from": 5243,
+      "DimVleResource_null_week_to": 5243,
+      "DimStudent": 28785,
+      "DimDate": 1051,
+      "FactEnrollment": 32593,
+      "FactEnrollment_unique_students": 28785,
+      "FactEnrollment_null_reg": 45,
+      "FactEnrollment_null_unreg": 22521,
+      "FactEnrollment_withdrawn": 10156,
+      "FactEnrollment_unreg_non_null": 10072,
+      "FactEnrollment_unreg_and_withdrawn": 10063,
+      "FactEnrollment_withdrawn_no_unreg_date": 93,
+      "FactEnrollment_unreg_not_withdrawn": 9,
+      "FactStudentAssessment": 173912,
+      "FactStudentAssessment_missing_score": 173,
+      "FactStudentAssessment_null_score": 173,
+      "FactStudentActivity": 10655280,
+      "FactStudentActivity_clicks": 39605099,
+      "ML_Predictions": 32593
+    },
+    "integrity": {
+      "orphan_enrollment_student": 0,
+      "orphan_enrollment_course": 0,
+      "orphan_assess_student": 0,
+      "orphan_assess_assessment": 0,
+      "orphan_activity_student": 0,
+      "orphan_activity_vle": 0,
+      "dup_fact_enrollment_grain": 0,
+      "dup_fact_assess_grain": 0
+    }
+  },
+  "all_passed": true
+}
