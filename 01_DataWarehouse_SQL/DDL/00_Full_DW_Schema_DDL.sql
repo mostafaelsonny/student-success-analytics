@@ -13,6 +13,7 @@
 
 :r 01_DataWarehouse_SQL\DDL\01_create_database.sql
 :r 02_ETL_SSIS\Staging\01_create_staging_tables.sql
+:r 02_ETL_SSIS\Staging\02_create_dimension_staging_tables.sql
 :r 02_ETL_SSIS\Config\01_create_etl_log_table.sql
 :r 01_DataWarehouse_SQL\DDL\02_create_dimensions.sql
 :r 01_DataWarehouse_SQL\DDL\03_create_facts.sql
